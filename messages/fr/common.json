@@ -10,6 +10,7 @@
     "howItWorks": "Comment fonctionne Orixs",
     "platform": "Plateforme",
     "useCases": "Cas d'usage",
+    "docs": "Documentation",
     "contact": "Contact",
     "requestDemo": "Demander une démo",
     "openMenu": "Ouvrir le menu de navigation",
@@ -31,7 +32,8 @@
     "terms": "Conditions",
     "builtWith": "Copilote IA pour l'excellence opérationnelle, conçu avec",
     "regions": "USA | KSA | SINGAPOUR",
-    "rights": "© 2026 Orixs. Tous droits réservés."
+    "rights": "© 2026 Orixs. Tous droits réservés.",
+    "docs": "Documentation"
   },
   "actions": {
     "save": "Enregistrer",

@@ -8,6 +8,7 @@ import legal from './legal.json';
 import content from './content.json';
 import payment from './payment.json';
 import copilot from './copilot.json';
+import docs from './docs.json';
 
 const messages = {
   Meta: meta,
@@ -19,6 +20,7 @@ const messages = {
   Content: content,
   Payment: payment,
   Copilot: copilot,
+  Docs: docs,
 };
 
 export default messages;
