@@ -8,6 +8,7 @@ import legal from './legal.json';
 import content from './content.json';
 import payment from './payment.json';
 import copilot from './copilot.json';
+import features from './features.json';
 import docs from './docs.json';
 
 const messages = {
@@ -20,6 +21,7 @@ const messages = {
   Content: content,
   Payment: payment,
   Copilot: copilot,
+  Features: features,
   Docs: docs,
 };
 
