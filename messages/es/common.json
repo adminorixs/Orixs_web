@@ -10,6 +10,7 @@
     "howItWorks": "Cómo funciona Orixs",
     "platform": "Plataforma",
     "features": "Funciones",
+    "docs": "Documentación",
     "contact": "Contacto",
     "login": "Iniciar sesión",
     "requestDemo": "Solicitar una demostración",
@@ -32,7 +33,8 @@
     "terms": "Términos",
     "builtWith": "Copiloto de IA para la excelencia empresarial, creado con",
     "regions": "EE. UU. | ARABIA SAUDÍ | SINGAPUR",
-    "rights": "© 2026 Orixs. Todos los derechos reservados."
+    "rights": "© 2026 Orixs. Todos los derechos reservados.",
+    "docs": "Documentación"
   },
   "actions": {
     "save": "Guardar",

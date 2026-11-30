@@ -10,6 +10,7 @@
     "howItWorks": "How Orixs Works",
     "platform": "Platform",
     "features": "Features",
+    "docs": "Docs",
     "contact": "Contact",
     "login": "Login",
     "requestDemo": "Request a demo",
@@ -32,7 +33,8 @@
     "terms": "Terms",
     "builtWith": "AI Copilot for Business Excellence, built with",
     "regions": "USA | KSA | SINGAPORE",
-    "rights": "© 2026 Orixs. All rights reserved."
+    "rights": "© 2026 Orixs. All rights reserved.",
+    "docs": "Documentation"
   },
   "actions": {
     "save": "Save",
