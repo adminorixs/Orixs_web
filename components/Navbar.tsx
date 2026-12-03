@@ -15,7 +15,6 @@ export function Navbar() {
     { label: t('howItWorks'), href: '/#how-it-works' },
     { label: t('platform'), href: '/#platform' },
     { label: t('features'), href: '/#features' },
-    { label: t('docs'), href: '/docs' },
     { label: t('contact'), href: '/#contact' },
   ];
 
