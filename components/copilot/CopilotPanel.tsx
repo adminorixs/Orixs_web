@@ -119,7 +119,7 @@ export default function CopilotPanel() {
     <AnimatePresence>
       {isOpen && (
         <motion.aside
-          className={cn('fixed end-0 top-0 z-40 flex h-screen w-[var(--copilot-sidebar-width)] flex-col overflow-hidden border-s border-gray-100 bg-white shadow-[-6px_0_24px_rgba(15,23,42,0.08)]')}
+          className={cn('fixed end-0 top-0 z-[60] flex h-screen w-[var(--copilot-sidebar-width)] flex-col overflow-hidden border-s border-gray-100 bg-white shadow-[-6px_0_24px_rgba(15,23,42,0.08)]')}
           initial={{ x: '100%', opacity: 0.98 }}
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: '100%', opacity: 0.98 }}

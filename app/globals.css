@@ -11,6 +11,10 @@
   transition: margin-inline-end 280ms ease;
 }
 
+.orixs-site-header {
+  transition: inset-inline-end 280ms ease;
+}
+
 @media (min-width: 1024px) {
   body.orixs-copilot-docked {
     overflow-x: clip;
@@ -20,9 +24,9 @@
     margin-inline-end: var(--copilot-sidebar-width);
   }
 
-  body.orixs-copilot-docked nav {
+  /* The fixed site header must stop where the docked copilot panel starts, otherwise it covers the panel's title and close button. */
+  body.orixs-copilot-docked .orixs-site-header {
     inset-inline-end: var(--copilot-sidebar-width);
-    transition: inset-inline-end 280ms ease;
   }
 }
 

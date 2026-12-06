@@ -21,7 +21,7 @@ export function Navbar() {
   const closeMenu = () => setMobileMenuOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+    <header className="orixs-site-header fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <nav aria-label={t('primary')} className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
         <Link href="/" aria-label={t('home')} className="flex shrink-0 items-center" onClick={closeMenu}>
           <Image src="/orixs-logo.png" alt="Orixs" width={240} height={80} priority className="h-auto w-[112px]" />
