@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import {
   ArrowRight,
@@ -59,27 +58,22 @@ export function OnePageProductSections() {
       </section>
 
       <section id="platform" className="scroll-mt-20 bg-[#10304a] py-16 text-white sm:py-20" aria-labelledby="platform-title">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:px-8">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#beb5ec]">{t('platform.eyebrow')}</p>
-            <h2 id="platform-title" className="mt-4 max-w-xl text-3xl font-semibold leading-tight sm:text-4xl">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#7fd6b8]">{t('platform.eyebrow')}</p>
+            <h2 id="platform-title" className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
               {t('platform.title')}
             </h2>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-slate-300">{t('platform.description')}</p>
-            <div className="mt-8 grid gap-6">
-              {capabilityDefs.map(({ id, icon: Icon }) => (
-                <div key={id} className="grid grid-cols-[32px_1fr] gap-4">
-                  <Icon aria-hidden="true" size={22} className="mt-1 text-[#d8d1ff]" />
-                  <div>
-                    <h3 className="text-lg font-semibold text-white">{t(`platform.capabilities.${id}.title`)}</h3>
-                    <p className="mt-1 leading-7 text-slate-300">{t(`platform.capabilities.${id}.description`)}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p className="mt-5 text-lg leading-8 text-slate-300">{t('platform.description')}</p>
           </div>
-          <div className="mx-auto w-full max-w-[560px] overflow-hidden rounded-lg border border-white/15 bg-white shadow-2xl shadow-black/20 lg:justify-self-end">
-            <Image src="/orixs-all-in-one-platform.png" alt={t('platform.imageAlt')} width={1774} height={887} className="h-auto w-full" />
+          <div className="mt-10 grid gap-8 border-t border-white/15 pt-10 md:grid-cols-3 md:gap-10">
+            {capabilityDefs.map(({ id, icon: Icon }) => (
+              <div key={id}>
+                <Icon aria-hidden="true" size={26} className="text-[#7fd6b8]" />
+                <h3 className="mt-4 text-lg font-semibold text-white">{t(`platform.capabilities.${id}.title`)}</h3>
+                <p className="mt-2 leading-7 text-slate-300">{t(`platform.capabilities.${id}.description`)}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
