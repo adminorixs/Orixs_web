@@ -4,3 +4,14 @@
 
 # Public docs screenshots are plain files so the server serves real images even without Git LFS.
 public/docs-screens/**/*.png -filter -diff -merge -text
+
+# Brand icons are stored as plain files (not LFS): the production server has no git-lfs, so LFS pointers
+# would be deployed instead of images and break the Next.js build (metadata icons) and the logos.
+app/icon.png -filter -diff -merge -text
+app/apple-icon.png -filter -diff -merge -text
+public/orixs-logo.png -filter -diff -merge -text
+public/images/logo.png -filter -diff -merge -text
+public/icon-512.png -filter -diff -merge -text
+public/img/orixs-copilot-icon.png -filter -diff -merge -text
+public/img/orixs-copilot-icon@2x.png -filter -diff -merge -text
+public/img/orixs-copilot-icon-512.png -filter -diff -merge -text
