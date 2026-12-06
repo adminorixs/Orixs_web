@@ -9,7 +9,7 @@ import { copilotEventBus } from '@/lib/copilot/eventBus';
 import { featureMenus, featureStats } from './featuresData';
 
 const TOUR_STEP_MS = 4500;
-const tileColors = ['bg-[#7564b6]', 'bg-emerald-500', 'bg-amber-500'];
+const tileColors = ['bg-[#1f567d]', 'bg-emerald-500', 'bg-amber-500'];
 const HASH_PATTERN = /^#features-([A-Za-z]+)(?:-([A-Za-z]+))?$/;
 
 // An interactive tour of the real Orixs menus. Clicking a menu opens its modules, clicking a feature shows what is inside.
@@ -123,7 +123,7 @@ export function FeaturesTour() {
       ref={sectionRef}
       id="features"
       data-copilot-section="use-cases"
-      className="scroll-mt-20 bg-[#fbfafc] py-16 sm:py-20"
+      className="scroll-mt-20 bg-[#f8fbfc] py-16 sm:py-20"
       aria-labelledby="features-title"
     >
       {/* Old /#use-cases links keep landing here. */}
@@ -131,8 +131,8 @@ export function FeaturesTour() {
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#7564b6]">{t('eyebrow')}</p>
-            <h2 id="features-title" className="mt-4 text-3xl font-semibold leading-tight text-[#1e1a2e] sm:text-4xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#1f567d]">{t('eyebrow')}</p>
+            <h2 id="features-title" className="mt-4 text-3xl font-semibold leading-tight text-[#102a3f] sm:text-4xl">
               {t('title')}
             </h2>
           </div>
@@ -144,7 +144,7 @@ export function FeaturesTour() {
             <div key={stat.label} className="rounded-lg border border-slate-200 bg-white px-4 py-4">
               <dt className="sr-only">{stat.label}</dt>
               <dd>
-                <span className="block text-3xl font-semibold text-[#2f275a]">{stat.value}</span>
+                <span className="block text-3xl font-semibold text-[#017f58]">{stat.value}</span>
                 <span className="mt-1 block text-sm text-slate-500">{stat.label}</span>
               </dd>
             </div>
@@ -160,7 +160,7 @@ export function FeaturesTour() {
             <button
               type="button"
               onClick={() => setPlaying((value) => !value)}
-              className="ms-auto inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#2f275a] hover:bg-slate-50"
+              className="ms-auto inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#017f58] hover:bg-slate-50"
               aria-pressed={playing}
             >
               {playing ? <Pause aria-hidden="true" size={14} /> : <Play aria-hidden="true" size={14} />}
@@ -184,10 +184,10 @@ export function FeaturesTour() {
                   onClick={() => chooseMenu(index)}
                   onKeyDown={(event) => onTabKeyDown(event, index)}
                   className={`flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                    active ? 'bg-white text-[#2f275a] shadow-sm ring-1 ring-[#d8d1ff]' : 'text-slate-600 hover:bg-white/70'
+                    active ? 'bg-white text-[#017f58] shadow-sm ring-1 ring-[#d8d1ff]' : 'text-slate-600 hover:bg-white/70'
                   }`}
                 >
-                  <Icon aria-hidden="true" size={16} className={active ? 'text-[#7564b6]' : 'text-slate-400'} />
+                  <Icon aria-hidden="true" size={16} className={active ? 'text-[#1f567d]' : 'text-slate-400'} />
                   {t(`menus.${entry.id}.name`)}
                   <span className={`rounded-full px-1.5 text-[11px] ${active ? 'bg-[#efeaff] text-[#5b4a9e]' : 'bg-slate-200/70 text-slate-500'}`}>
                     {entry.modules.length}
@@ -199,7 +199,7 @@ export function FeaturesTour() {
 
           <div id="features-panel" role="tabpanel" aria-labelledby={`features-tab-${menu.id}`} className="grid lg:grid-cols-[18rem_1fr]">
             <nav aria-label={t('modulesLabel')} className="border-b border-slate-200 bg-white p-3 lg:border-b-0 lg:border-e">
-              <p className="px-2 pb-1 text-sm font-semibold text-[#1e1a2e]">{t(`menus.${menu.id}.name`)}</p>
+              <p className="px-2 pb-1 text-sm font-semibold text-[#102a3f]">{t(`menus.${menu.id}.name`)}</p>
               <p className="px-2 pb-3 text-xs text-slate-500">{t('moduleCount', { count: menu.modules.length })}</p>
               <ul className="grid gap-1">
                 {menu.modules.map((entry, index) => {
@@ -212,10 +212,10 @@ export function FeaturesTour() {
                         onClick={() => chooseModule(index)}
                         aria-current={active ? 'true' : undefined}
                         className={`flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-start text-sm transition-colors ${
-                          active ? 'bg-[#efeaff] font-semibold text-[#2f275a]' : 'text-slate-700 hover:bg-slate-50'
+                          active ? 'bg-[#efeaff] font-semibold text-[#017f58]' : 'text-slate-700 hover:bg-slate-50'
                         }`}
                       >
-                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md ${active ? 'bg-white text-[#7564b6]' : 'bg-slate-100 text-slate-500'}`}>
+                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md ${active ? 'bg-white text-[#1f567d]' : 'bg-slate-100 text-slate-500'}`}>
                           <Icon aria-hidden="true" size={16} />
                         </span>
                         <span className="flex-1">{t(`modules.${entry.id}.name`)}</span>
@@ -236,7 +236,7 @@ export function FeaturesTour() {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7564b6]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#1f567d]">
                     {t('openIn')} {t(`menus.${menu.id}.name`)}
                   </p>
                   <div className="mt-3 flex items-start gap-4">
@@ -244,7 +244,7 @@ export function FeaturesTour() {
                       <ModuleIcon aria-hidden="true" size={24} />
                     </span>
                     <div>
-                      <h3 className="text-2xl font-semibold leading-tight text-[#1e1a2e]">{t(`modules.${feature.id}.name`)}</h3>
+                      <h3 className="text-2xl font-semibold leading-tight text-[#102a3f]">{t(`modules.${feature.id}.name`)}</h3>
                       <p className="mt-2 max-w-xl leading-7 text-slate-600">{t(`modules.${feature.id}.description`)}</p>
                     </div>
                   </div>
@@ -261,7 +261,7 @@ export function FeaturesTour() {
                   <div aria-hidden="true" className="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <div className="flex items-center justify-between">
                       <div className="h-2.5 w-28 rounded bg-slate-300" />
-                      <div className="h-6 w-20 rounded bg-[#2f275a]" />
+                      <div className="h-6 w-20 rounded bg-[#017f58]" />
                     </div>
                     <div className="mt-3 grid grid-cols-3 gap-2">
                       {tileColors.map((color, index) => (
@@ -275,7 +275,7 @@ export function FeaturesTour() {
                     <div className="mt-3 grid gap-2">
                       {items.slice(0, 4).map((item, index) => (
                         <div key={item} className="flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2">
-                          <ModuleIcon size={13} className="shrink-0 text-[#7564b6]" />
+                          <ModuleIcon size={13} className="shrink-0 text-[#1f567d]" />
                           <span className="text-xs font-medium text-slate-700">{item}</span>
                           <span className="ms-auto h-1.5 rounded bg-slate-200" style={{ width: `${64 - index * 10}px` }} />
                         </div>
@@ -286,7 +286,7 @@ export function FeaturesTour() {
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                     <Link
                       href="/get-started/business"
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#2f275a] px-5 text-sm font-semibold text-white transition hover:bg-[#241d47]"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#017f58] px-5 text-sm font-semibold text-white transition hover:bg-[#241d47]"
                     >
                       {t('cta')}
                       <ArrowRight aria-hidden="true" size={16} className="rtl:rotate-180" />

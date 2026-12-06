@@ -21,8 +21,8 @@ export default function CopilotButton() {
         aria-expanded={isOpen}
       >
         <img
-          src="/img/chatbot-icon.png?v=20260917b"
-          srcSet="/img/chatbot-icon@2x.png?v=20260917b 2x"
+          src="/img/orixs-copilot-icon.png?v=20261206b"
+          srcSet="/img/orixs-copilot-icon@2x.png?v=20261206b 2x"
           alt=""
           aria-hidden="true"
           className="h-20 w-20 object-contain"

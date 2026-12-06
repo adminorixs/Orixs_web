@@ -18,7 +18,7 @@
     "pageType": "pricing",
     "title": "Pricing",
     "sections": ["pricing-plans", "footer"],
-    "description": "Shows pricing tabs for Orixs/RINI, Insurance, Intern Africa, Construction, and Scene One. Includes currency and billing filters and plan cards from the live Master API."
+    "description": "Shows pricing tabs for Orixs, Insurance, Intern Africa, Construction, and Scene One. Includes currency and billing filters and plan cards from the live Master API."
   },
   {
     "route": "/get-started/business",

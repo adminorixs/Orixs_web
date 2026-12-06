@@ -20,6 +20,10 @@ const config: Config = {
         sm: 'calc(var(--radius) - 4px)',
       },
       colors: {
+        // Orixs brand: purple/violet/indigo utilities resolve to the logo emerald ramp (500 = logo green #01986B).
+        purple: { '50':'#e8f8f2','100':'#c9efe1','200':'#96dfc6','300':'#5ccaa6','400':'#1fb184','500':'#01986b','600':'#017f58','700':'#01694a','800':'#02543c','900':'#034232','950':'#022a21' },
+        violet: { '50':'#e8f8f2','100':'#c9efe1','200':'#96dfc6','300':'#5ccaa6','400':'#1fb184','500':'#01986b','600':'#017f58','700':'#01694a','800':'#02543c','900':'#034232','950':'#022a21' },
+        indigo: { '50':'#e8f8f2','100':'#c9efe1','200':'#96dfc6','300':'#5ccaa6','400':'#1fb184','500':'#01986b','600':'#017f58','700':'#01694a','800':'#02543c','900':'#034232','950':'#022a21' },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

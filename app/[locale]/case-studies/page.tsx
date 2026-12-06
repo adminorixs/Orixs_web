@@ -17,7 +17,7 @@ export default function CaseStudiesPage() {
 
       {/* ─── Hero ─── */}
       <section className="relative pt-28 sm:pt-32 md:pt-36 lg:pt-44 pb-16 sm:pb-20 md:pb-24 lg:pb-28 px-4 sm:px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(120,80,220,0.12),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(1,152,107,0.12),transparent)]" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <motion.div

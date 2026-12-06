@@ -48,7 +48,7 @@ export default async function DocsPage({ params }: Props) {
   if (slug.length === 0) {
     return (
       <div className="mx-auto max-w-[1100px]">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[#2f275a]">{t('eyebrow')}</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-[#017f58]">{t('eyebrow')}</p>
         <h1 className="mt-2 text-3xl font-bold text-slate-950 md:text-4xl">{t('heroTitle')}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">{t('heroLead')}</p>
         <div className="mt-6 max-w-2xl"><DocsSearch items={searchIndex(locale)} /></div>
@@ -57,10 +57,10 @@ export default async function DocsPage({ params }: Props) {
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {nav.map((m) => (
             <li key={m.slug}>
-              <Link href={m.href} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#2f275a]/40 hover:shadow-md">
+              <Link href={m.href} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#017f58]/40 hover:shadow-md">
                 <span className="text-base font-semibold text-slate-950">{m.title}</span>
                 <span className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-slate-600">{loadDoc(locale, [m.slug]).excerpt}</span>
-                <span className="mt-3 text-xs font-medium text-[#2f275a]">{t('sectionsCount', { count: m.sections.length })}</span>
+                <span className="mt-3 text-xs font-medium text-[#017f58]">{t('sectionsCount', { count: m.sections.length })}</span>
               </Link>
             </li>
           ))}
@@ -68,9 +68,9 @@ export default async function DocsPage({ params }: Props) {
 
         <div className="docs-prose mt-12 max-w-3xl" dangerouslySetInnerHTML={{ __html: doc.html }} />
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-[#2f275a] px-6 py-5 text-white">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-[#017f58] px-6 py-5 text-white">
           <p className="text-lg font-semibold">{t('cta')}</p>
-          <Link href="/get-started/business" className="inline-flex h-10 items-center rounded-md bg-white px-4 text-sm font-semibold text-[#2f275a] hover:bg-slate-100">{t('ctaButton')}</Link>
+          <Link href="/get-started/business" className="inline-flex h-10 items-center rounded-md bg-white px-4 text-sm font-semibold text-[#017f58] hover:bg-slate-100">{t('ctaButton')}</Link>
         </div>
       </div>
     );
@@ -99,7 +99,7 @@ export default async function DocsPage({ params }: Props) {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {mod.sections.map((s) => (
               <li key={s.slug}>
-                <Link href={s.href} className="block rounded-lg border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 hover:border-[#2f275a]/40 hover:bg-slate-50">{s.title}</Link>
+                <Link href={s.href} className="block rounded-lg border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 hover:border-[#017f58]/40 hover:bg-slate-50">{s.title}</Link>
               </li>
             ))}
           </ul>
@@ -107,13 +107,13 @@ export default async function DocsPage({ params }: Props) {
 
         <div className="mt-12 flex items-stretch justify-between gap-4 border-t border-slate-200 pt-6">
           {prev ? (
-            <Link href={prev.href} className="group flex max-w-[48%] items-center gap-3 rounded-lg border border-slate-200 px-4 py-3 hover:border-[#2f275a]/40">
+            <Link href={prev.href} className="group flex max-w-[48%] items-center gap-3 rounded-lg border border-slate-200 px-4 py-3 hover:border-[#017f58]/40">
               <ArrowLeft aria-hidden="true" size={16} className="shrink-0 rtl:rotate-180" />
               <span><span className="block text-xs text-slate-500">{t('previous')}</span><span className="block text-sm font-semibold text-slate-900">{prev.title}</span></span>
             </Link>
           ) : <span />}
           {next ? (
-            <Link href={next.href} className="group ms-auto flex max-w-[48%] items-center gap-3 rounded-lg border border-slate-200 px-4 py-3 text-end hover:border-[#2f275a]/40">
+            <Link href={next.href} className="group ms-auto flex max-w-[48%] items-center gap-3 rounded-lg border border-slate-200 px-4 py-3 text-end hover:border-[#017f58]/40">
               <span><span className="block text-xs text-slate-500">{t('next')}</span><span className="block text-sm font-semibold text-slate-900">{next.title}</span></span>
               <ArrowRight aria-hidden="true" size={16} className="shrink-0 rtl:rotate-180" />
             </Link>

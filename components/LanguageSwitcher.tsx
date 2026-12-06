@@ -33,7 +33,7 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
         value={locale}
         onChange={(event) => onChange(event.target.value)}
         aria-label={t('switchTo')}
-        className="h-9 cursor-pointer rounded-md border border-slate-200 bg-white ps-2 pe-7 text-sm font-medium text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f275a]"
+        className="h-9 cursor-pointer rounded-md border border-slate-200 bg-white ps-2 pe-7 text-sm font-medium text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17405f]"
       >
         {locales.map((code) => (
           <option key={code} value={code} lang={code}>
