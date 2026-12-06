@@ -63,8 +63,8 @@ function PanelHeader({ onClose }: { onClose: () => void }) {
       <div className="flex items-center gap-2">
         <div className="flex h-11 w-11 items-center justify-center">
           <img
-            src="/img/chatbot-icon.png?v=20260917b"
-            srcSet="/img/chatbot-icon@2x.png?v=20260917b 2x"
+            src="/img/orixs-copilot-icon.png?v=20261206b"
+            srcSet="/img/orixs-copilot-icon@2x.png?v=20261206b 2x"
             alt=""
             aria-hidden="true"
             className="h-11 w-11 object-contain"

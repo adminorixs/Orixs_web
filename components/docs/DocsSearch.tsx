@@ -48,7 +48,7 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
         placeholder={t('searchPlaceholder')}
         autoComplete="off"
         aria-controls={listId}
-        className="h-11 w-full rounded-lg border border-slate-300 bg-white ps-10 pe-3 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-[#2f275a] focus:outline-none focus:ring-2 focus:ring-[#2f275a]/20"
+        className="h-11 w-full rounded-lg border border-slate-300 bg-white ps-10 pe-3 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-[#017f58] focus:outline-none focus:ring-2 focus:ring-[#017f58]/20"
       />
       {query.trim() ? (
         <ul id={listId} className="absolute inset-x-0 top-full z-30 mt-2 max-h-[70vh] overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 shadow-xl">

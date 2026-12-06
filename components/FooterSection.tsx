@@ -39,7 +39,7 @@ export function FooterSection() {
         <div className="grid gap-10 border-b border-slate-200 pb-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,2fr)] lg:gap-16">
           <div className="max-w-sm">
             <Link href="/" aria-label={tNav('home')} className="inline-flex transition-opacity hover:opacity-75">
-              <Image src="/worksuite-logo.jpeg" alt="Orixs" width={108} height={36} className="h-auto w-[112px]" />
+              <Image src="/orixs-logo.png" alt="Orixs" width={240} height={80} className="h-auto w-[112px]" />
             </Link>
             <p className="mt-5 text-sm leading-7 text-slate-500">{t('tagline')}</p>
           </div>
@@ -52,11 +52,11 @@ export function FooterSection() {
                   {group.links.map((link) => (
                     <li key={link.href + link.label}>
                       {link.href.startsWith('mailto:') ? (
-                        <a href={link.href} dir="ltr" className="text-slate-500 transition-colors hover:text-[#2f2760]">
+                        <a href={link.href} dir="ltr" className="text-slate-500 transition-colors hover:text-[#17405f]">
                           {link.label}
                         </a>
                       ) : (
-                        <Link href={link.href} className="text-slate-500 transition-colors hover:text-[#2f2760]">
+                        <Link href={link.href} className="text-slate-500 transition-colors hover:text-[#17405f]">
                           {link.label}
                         </Link>
                       )}
@@ -75,7 +75,7 @@ export function FooterSection() {
             </a>
             <p className="mt-3 text-sm font-medium text-slate-600">
               {t('builtWith')}{' '}
-              <a href="https://alcorsystems.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-800 transition-colors hover:text-[#2f2760]">
+              <a href="https://alcorsystems.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-800 transition-colors hover:text-[#17405f]">
                 ALCOR GROUP
               </a>
             </p>
@@ -86,8 +86,8 @@ export function FooterSection() {
         <div className="flex flex-col justify-between gap-3 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center">
           <span>{t('rights')}</span>
           <div className="flex gap-5">
-            <Link href="/privacy" className="transition-colors hover:text-[#2f2760]">{t('privacy')}</Link>
-            <Link href="/terms-and-conditions" className="transition-colors hover:text-[#2f2760]">{t('terms')}</Link>
+            <Link href="/privacy" className="transition-colors hover:text-[#17405f]">{t('privacy')}</Link>
+            <Link href="/terms-and-conditions" className="transition-colors hover:text-[#17405f]">{t('terms')}</Link>
           </div>
         </div>
       </div>

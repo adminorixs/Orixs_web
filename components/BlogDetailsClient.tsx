@@ -94,10 +94,10 @@ function BlogImageSlideshow({ images }: { images: string[] }) {
       `}</style>
       <div
         className="relative w-full h-[200px] sm:h-[260px] md:h-[340px] rounded-xl sm:rounded-2xl md:rounded-[2.5rem] overflow-hidden mb-4 border-2 border-purple-400 shadow-xl bg-white"
-        style={{ boxShadow: '0 8px 32px 0 rgba(162,89,230,0.10), 0 1.5px 8px 0 rgba(80,0,120,0.08)' }}
+        style={{ boxShadow: '0 8px 32px 0 rgba(1,152,107,0.10), 0 1.5px 8px 0 rgba(80,0,120,0.08)' }}
       >
         {/* Gradient overlay for subtle effect */}
-        <div className="absolute inset-0 z-20 pointer-events-none" style={{ background: 'linear-gradient(180deg,rgba(162,89,230,0.10) 0%,rgba(255,255,255,0.00) 60%,rgba(162,89,230,0.08) 100%)' }} />
+        <div className="absolute inset-0 z-20 pointer-events-none" style={{ background: 'linear-gradient(180deg,rgba(1,152,107,0.10) 0%,rgba(255,255,255,0.00) 60%,rgba(1,152,107,0.08) 100%)' }} />
         <div
           ref={containerRef}
           className="absolute top-0 start-0 w-full h-full flex"

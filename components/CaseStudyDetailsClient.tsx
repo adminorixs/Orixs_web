@@ -166,7 +166,7 @@ Interested in: ${caseStudy.title}`;
                 return (
                   <li key={i} className="flex items-start gap-2 sm:gap-3 md:gap-4">
                     <span className="mt-1 flex-shrink-0">
-                      <svg width="20" height="20" className="sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-7 lg:h-7" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f3e8ff"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#a259e6" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                      <svg width="20" height="20" className="sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-7 lg:h-7" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e8f8f2"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#01986b" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                     </span>
                     <div>
                       <div className="font-semibold text-sm sm:text-base md:text-lg lg:text-xl text-gray-900 mb-0.5 sm:mb-1">{title}</div>
@@ -217,7 +217,7 @@ Interested in: ${caseStudy.title}`;
                 {caseStudy.content.solution.map((s: any, i: number) => (
                   <li key={i} className="flex items-start gap-2 sm:gap-3 md:gap-4 lg:gap-5">
                     <span className="mt-1 flex-shrink-0">
-                      <svg width="20" height="20" className="sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f3e8ff"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#a259e6" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                      <svg width="20" height="20" className="sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e8f8f2"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#01986b" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                     </span>
                     <div>
                       <div className="font-semibold text-base sm:text-lg md:text-xl lg:text-2xl text-black mb-1 sm:mb-2">{s.title || (typeof s === 'string' ? s.split('\n')[0] : '')}</div>

@@ -22,14 +22,14 @@ function Tree({ nav, onNavigate }: { nav: DocNavModule[]; onNavigate?: () => voi
             <ul className="ms-3 mt-1 space-y-0.5 border-s border-slate-200 ps-2">
               <li>
                 <Link href={m.href} onClick={onNavigate} aria-current={pathname === m.href ? 'page' : undefined}
-                  className={`block rounded-md px-3 py-1.5 text-sm ${pathname === m.href ? 'bg-[#2f275a]/10 font-semibold text-[#2f275a]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}>
+                  className={`block rounded-md px-3 py-1.5 text-sm ${pathname === m.href ? 'bg-[#017f58]/10 font-semibold text-[#017f58]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}>
                   {m.title}
                 </Link>
               </li>
               {m.sections.map((s) => (
                 <li key={s.slug}>
                   <Link href={s.href} onClick={onNavigate} aria-current={pathname === s.href ? 'page' : undefined}
-                    className={`block rounded-md px-3 py-1.5 text-sm ${pathname === s.href ? 'bg-[#2f275a]/10 font-semibold text-[#2f275a]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}>
+                    className={`block rounded-md px-3 py-1.5 text-sm ${pathname === s.href ? 'bg-[#017f58]/10 font-semibold text-[#017f58]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}>
                     {s.title}
                   </Link>
                 </li>

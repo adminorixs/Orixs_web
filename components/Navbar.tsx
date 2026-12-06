@@ -24,7 +24,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <nav aria-label={t('primary')} className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
         <Link href="/" aria-label={t('home')} className="flex shrink-0 items-center" onClick={closeMenu}>
-          <Image src="/worksuite-logo.jpeg" alt="Orixs" width={120} height={40} priority className="h-auto w-[104px]" />
+          <Image src="/orixs-logo.png" alt="Orixs" width={240} height={80} priority className="h-auto w-[112px]" />
         </Link>
 
         <div className="hidden items-center gap-7 lg:flex">
@@ -37,14 +37,14 @@ export function Navbar() {
 
         <div className="hidden items-center gap-4 lg:flex">
           <LanguageSwitcher />
-          <a href="https://dev.orixs.io/login" className="inline-flex h-10 items-center justify-center rounded-md bg-[#2f275a] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#211b43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f275a]">
+          <a href="https://dev.orixs.io/login" className="inline-flex h-10 items-center justify-center rounded-md bg-[#017f58] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#01694a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58]">
             {t('login')}
           </a>
         </div>
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f275a] lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58] lg:hidden"
           onClick={() => setMobileMenuOpen((open) => !open)}
           aria-label={mobileMenuOpen ? t('closeMenu') : t('openMenu')}
           aria-expanded={mobileMenuOpen}
@@ -64,7 +64,7 @@ export function Navbar() {
             <div className="px-3 py-3">
               <LanguageSwitcher />
             </div>
-            <a href="https://dev.orixs.io/login" onClick={closeMenu} className="mt-3 inline-flex h-11 items-center justify-center rounded-md bg-[#2f275a] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#211b43]">
+            <a href="https://dev.orixs.io/login" onClick={closeMenu} className="mt-3 inline-flex h-11 items-center justify-center rounded-md bg-[#017f58] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#01694a]">
               {t('login')}
             </a>
           </div>
