@@ -101,7 +101,11 @@
   "contact": {
     "title": "اكتشف ما يمكن أن تتيحه مساحة عمل أعمال متصلة.",
     "description": "استكشف كيف يمكن لـ Orixs أن ينقل فرقك وعملك وقراراتك إلى إيقاع تشغيلي أوضح.",
-    "writeToUs": "أو راسلنا على",
+    "salesLabel": "المبيعات",
+    "salesDescription": "الأسعار والعروض التجريبية والشراكات",
+    "supportLabel": "الدعم",
+    "supportDescription": "مساعدة بشأن حسابك والمنتج",
+    "teamDescription": "تواصل مباشر مع فريق Orixs",
     "requestDemo": "اطلب عرضًا تجريبيًا"
   }
 }

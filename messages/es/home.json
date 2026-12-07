@@ -101,7 +101,11 @@
   "contact": {
     "title": "Descubre lo que puede desbloquear un espacio de trabajo empresarial conectado.",
     "description": "Explora cómo Orixs puede llevar a tus equipos, tu trabajo y tus decisiones a un ritmo operativo más claro.",
-    "writeToUs": "O escríbanos a",
+    "salesLabel": "Ventas",
+    "salesDescription": "Precios, demostraciones y alianzas",
+    "supportLabel": "Soporte",
+    "supportDescription": "Ayuda con su cuenta y el producto",
+    "teamDescription": "Contacto directo con el equipo de Orixs",
     "requestDemo": "Solicitar una demostración"
   }
 }
