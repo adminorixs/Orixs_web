@@ -155,7 +155,11 @@
   "contact": {
     "title": "Découvrez ce qu'un espace de travail connecté peut apporter à votre entreprise.",
     "description": "Voyez comment Orixs peut donner à vos équipes, votre travail et vos décisions un rythme opérationnel plus clair.",
-    "writeToUs": "Ou écrivez-nous à",
+    "salesLabel": "Ventes",
+    "salesDescription": "Tarifs, démonstrations et partenariats",
+    "supportLabel": "Support",
+    "supportDescription": "Aide pour votre compte et le produit",
+    "teamDescription": "Contact direct avec l'équipe Orixs",
     "requestDemo": "Demander une démo"
   }
 }

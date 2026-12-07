@@ -28,7 +28,10 @@ export function FooterSection() {
         { label: t('contact'), href: '/#contact' },
         { label: t('privacy'), href: '/privacy' },
         { label: t('terms'), href: '/terms-and-conditions' },
-        { label: 'adminorixs@gmail.com', href: 'mailto:adminorixs@gmail.com' },
+        { label: 'sales@orixs.io', caption: t('sales'), href: 'mailto:sales@orixs.io' },
+        { label: 'support@orixs.io', caption: t('support'), href: 'mailto:support@orixs.io' },
+        { label: 'mahesh@orixs.io', caption: 'Mahesh', href: 'mailto:mahesh@orixs.io' },
+        { label: 'shivakumar@orixs.io', caption: 'Shivakumar', href: 'mailto:shivakumar@orixs.io' },
       ],
     },
   ];
@@ -52,8 +55,13 @@ export function FooterSection() {
                   {group.links.map((link) => (
                     <li key={link.href + link.label}>
                       {link.href.startsWith('mailto:') ? (
-                        <a href={link.href} dir="ltr" className="text-slate-500 transition-colors hover:text-[#17405f]">
-                          {link.label}
+                        <a href={link.href} className="group block">
+                          {'caption' in link && (
+                            <span className="block text-xs font-medium uppercase tracking-[0.08em] text-slate-400">{link.caption}</span>
+                          )}
+                          <span dir="ltr" className="block break-all text-slate-500 transition-colors group-hover:text-[#17405f]">
+                            {link.label}
+                          </span>
                         </a>
                       ) : (
                         <Link href={link.href} className="text-slate-500 transition-colors hover:text-[#17405f]">

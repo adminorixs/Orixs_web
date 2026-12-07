@@ -101,7 +101,11 @@
   "contact": {
     "title": "See what a connected business workspace can unlock.",
     "description": "Explore how Orixs can bring your teams, work and decisions into a clearer operating rhythm.",
-    "writeToUs": "Or write to us at",
+    "salesLabel": "Sales",
+    "salesDescription": "Pricing, demos and partnerships",
+    "supportLabel": "Support",
+    "supportDescription": "Help with your account and product",
+    "teamDescription": "Direct contact with the Orixs team",
     "requestDemo": "Request a demo"
   }
 }

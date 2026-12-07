@@ -3,12 +3,15 @@
 import { useTranslations } from 'next-intl';
 import {
   ArrowRight,
+  BriefcaseBusiness,
   ChartNoAxesCombined,
   CircleCheck,
+  LifeBuoy,
   Mail,
   MessagesSquare,
   Network,
   ShieldCheck,
+  UserRound,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { FeaturesTour } from '@/components/features/FeaturesTour';
@@ -87,12 +90,38 @@ export function OnePageProductSections() {
             {t('contact.title')}
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-600">{t('contact.description')}</p>
-          <p className="mt-4 text-base text-slate-600">
-            {t('contact.writeToUs')}{' '}
-            <a href="mailto:adminorixs@gmail.com" dir="ltr" className="font-semibold text-[#017f58] underline underline-offset-4 hover:text-[#01694a]">
-              adminorixs@gmail.com
-            </a>
-          </p>
+          <ul className="mx-auto mt-8 grid max-w-2xl gap-4 text-start sm:grid-cols-2">
+            {[
+              { id: 'sales', emails: ['sales@orixs.io'], icon: BriefcaseBusiness, title: t('contact.salesLabel'), description: t('contact.salesDescription'), wide: false },
+              { id: 'support', emails: ['support@orixs.io'], icon: LifeBuoy, title: t('contact.supportLabel'), description: t('contact.supportDescription'), wide: false },
+              { id: 'team', emails: ['mahesh@orixs.io', 'shivakumar@orixs.io'], icon: UserRound, title: 'Mahesh & Shivakumar', description: t('contact.teamDescription'), wide: true },
+            ].map(({ id, emails, icon: Icon, title, description, wide }) => (
+              <li
+                key={id}
+                className={`flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-5 ${wide ? 'sm:col-span-2' : ''}`}
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#e6f5ee] text-[#017f58]">
+                  <Icon aria-hidden="true" size={20} />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-[#102a3f]">{title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-500">{description}</p>
+                  <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-6">
+                    {emails.map((email) => (
+                      <a
+                        key={email}
+                        href={`mailto:${email}`}
+                        dir="ltr"
+                        className="break-all text-base font-semibold text-[#017f58] underline-offset-4 hover:text-[#01694a] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58]"
+                      >
+                        {email}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
           <Link href="/get-started/business" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#017f58] px-5 text-base font-semibold text-white transition-colors hover:bg-[#01694a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58]">
             {t('contact.requestDemo')}
             <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
