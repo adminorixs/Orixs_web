@@ -39,14 +39,6 @@ export function FooterSection() {
           heading: t('sales'),
           links: [{ label: 'sales@orixs.io', href: 'mailto:sales@orixs.io' }],
         },
-        {
-          heading: t('contact'),
-          href: '/#contact',
-          links: [
-            { label: 'mahesh@orixs.io', href: 'mailto:mahesh@orixs.io' },
-            { label: 'shivakumar@orixs.io', href: 'mailto:shivakumar@orixs.io' },
-          ],
-        },
       ],
     },
   ];
