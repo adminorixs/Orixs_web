@@ -2,11 +2,17 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
+type FooterLink = { label: string; href: string };
+type FooterSectionDef = { heading: string; href?: string; links: FooterLink[] };
+type FooterGroup =
+  | { title: string; links: FooterLink[]; sections?: undefined }
+  | { title: string; sections: FooterSectionDef[]; links?: undefined };
+
 export function FooterSection() {
   const t = useTranslations('Common.footer');
   const tNav = useTranslations('Common.nav');
 
-  const footerGroups = [
+  const footerGroups: FooterGroup[] = [
     {
       title: t('product'),
       links: [
@@ -24,14 +30,23 @@ export function FooterSection() {
     },
     {
       title: t('company'),
-      links: [
-        { label: t('contact'), href: '/#contact' },
-        { label: 'mahesh@orixs.io', href: 'mailto:mahesh@orixs.io' },
-        { label: 'shivakumar@orixs.io', href: 'mailto:shivakumar@orixs.io' },
-        { label: t('privacy'), href: '/privacy' },
-        { label: t('terms'), href: '/terms-and-conditions' },
-        { label: 'sales@orixs.io', href: 'mailto:sales@orixs.io' },
-        { label: 'support@orixs.io', href: 'mailto:support@orixs.io' },
+      sections: [
+        {
+          heading: t('customerSupport'),
+          links: [{ label: 'support@orixs.io', href: 'mailto:support@orixs.io' }],
+        },
+        {
+          heading: t('sales'),
+          links: [{ label: 'sales@orixs.io', href: 'mailto:sales@orixs.io' }],
+        },
+        {
+          heading: t('contact'),
+          href: '/#contact',
+          links: [
+            { label: 'mahesh@orixs.io', href: 'mailto:mahesh@orixs.io' },
+            { label: 'shivakumar@orixs.io', href: 'mailto:shivakumar@orixs.io' },
+          ],
+        },
       ],
     },
   ];
@@ -51,21 +66,40 @@ export function FooterSection() {
             {footerGroups.map((group) => (
               <div key={group.title}>
                 <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-slate-800">{group.title}</h2>
-                <ul className="mt-4 space-y-3 text-sm">
-                  {group.links.map((link) => (
-                    <li key={link.href + link.label}>
-                      {link.href.startsWith('mailto:') ? (
-                        <a href={link.href} dir="ltr" className="break-all text-slate-500 transition-colors hover:text-[#17405f]">
-                          {link.label}
-                        </a>
-                      ) : (
+                {group.sections ? (
+                  <div className="mt-4 space-y-5 text-sm">
+                    {group.sections.map((section) => (
+                      <div key={section.heading}>
+                        {section.href ? (
+                          <Link href={section.href} className="font-medium text-slate-800 transition-colors hover:text-[#17405f]">
+                            {section.heading}
+                          </Link>
+                        ) : (
+                          <p className="font-medium text-slate-800">{section.heading}</p>
+                        )}
+                        <ul className="mt-2 space-y-2">
+                          {section.links.map((link) => (
+                            <li key={link.href}>
+                              <a href={link.href} dir="ltr" className="break-all text-slate-500 transition-colors hover:text-[#17405f]">
+                                {link.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <ul className="mt-4 space-y-3 text-sm">
+                    {(group.links ?? []).map((link) => (
+                      <li key={link.href + link.label}>
                         <Link href={link.href} className="text-slate-500 transition-colors hover:text-[#17405f]">
                           {link.label}
                         </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </nav>
