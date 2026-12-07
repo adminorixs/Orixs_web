@@ -52,9 +52,9 @@ export function FooterSection() {
   ];
 
   return (
-    <footer className="border-t border-slate-200 bg-white px-5 py-10 text-slate-700 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-10 border-b border-slate-200 pb-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,2fr)] lg:gap-16">
+    <footer className="border-t border-slate-200 bg-white text-slate-700">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,2fr)] lg:gap-16">
           <div className="max-w-sm">
             <Link href="/" aria-label={tNav('home')} className="inline-flex transition-opacity hover:opacity-75">
               <Image src="/orixs-logo.png" alt="Orixs" width={240} height={80} className="h-auto w-[112px]" />
@@ -104,8 +104,10 @@ export function FooterSection() {
             ))}
           </nav>
         </div>
+      </div>
 
-        <div className="flex justify-center border-b border-slate-200 py-8 sm:py-9">
+      <div className="border-t border-slate-200">
+        <div className="mx-auto flex max-w-7xl justify-center px-5 py-8 sm:px-6 sm:py-9 lg:px-8">
           <div className="flex flex-col items-center text-center">
             <a href="https://alcorsystems.com" target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-75">
               <Image src="/alcor-systems-logo.jpeg" alt="Alcor Systems" width={64} height={64} className="h-14 w-14 object-contain" />
@@ -119,8 +121,10 @@ export function FooterSection() {
             <p dir="ltr" className="mt-2 text-xs font-medium tracking-[0.12em] text-slate-400">{t('regions')}</p>
           </div>
         </div>
+      </div>
 
-        <div className="flex flex-col justify-between gap-3 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center">
+      <div className="border-t border-slate-200">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <span>{t('rights')}</span>
           <div className="flex gap-5">
             <Link href="/privacy" className="transition-colors hover:text-[#17405f]">{t('privacy')}</Link>
