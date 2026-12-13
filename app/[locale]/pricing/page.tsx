@@ -708,7 +708,8 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
       : value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const priceParts = (plan: PricingPlan) => {
     const base = Number(plan.price);
-    if (!(base > 0)) return { amount: t('price.custom'), suffix: '', fullYearly: null as string | null };
+    // 2026-12-13: a plan without a price reads "Request for quote" (was t('price.custom'), "Custom").
+    if (!(base > 0)) return { amount: t('price.quote'), suffix: '', fullYearly: null as string | null };
     if (billingPeriod[activeTab] === 'yearly') {
       const total = getDiscountedYearlyPriceV2(base, plan.discount, plan.discountType);
       return {
@@ -859,7 +860,11 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                   )}
 
                   <div className="mt-6 flex flex-wrap items-baseline gap-x-1.5">
-                    <span dir="ltr" className="text-5xl font-semibold tracking-tight">{price.amount}</span>
+                    {isContact ? (
+                      <span className="text-3xl font-semibold leading-tight tracking-tight">{price.amount}</span>
+                    ) : (
+                      <span dir="ltr" className="text-5xl font-semibold tracking-tight">{price.amount}</span>
+                    )}
                     {price.suffix && <span className={`text-base font-medium ${muted}`}>{price.suffix}</span>}
                   </div>
                   {(price.fullYearly || discount) && (
@@ -887,7 +892,8 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                         handlePricingModal(plan);
                       }}
                     >
-                      {plan.freeTrial ? t('trial.tryFree', { days: plan.trialDays }) : t('cta')}
+                      {/* 2026-12-13: trial plans say "TRY FOR FREE" (was t('trial.tryFree', { days }), "Try 3 Days Free"). */}
+                      {plan.freeTrial ? <span className="uppercase tracking-wide">{t('trial.tryForFree')}</span> : t('cta')}
                       <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
                     </button>
                   )}

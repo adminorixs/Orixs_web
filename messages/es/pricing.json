@@ -19,6 +19,7 @@
   },
   "price": {
     "custom": "Personalizado",
+    "quote": "Solicitar presupuesto",
     "perMonth": "/mes",
     "perYear": "/año"
   },
@@ -39,6 +40,7 @@
     "users": "{count} usuarios",
     "credits": "{count} créditos",
     "tryFree": "Prueba gratis {days} días",
+    "tryForFree": "Prueba gratis",
     "ctaNow": "Empezar ahora"
   },
   "errors": {
