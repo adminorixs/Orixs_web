@@ -9,6 +9,7 @@ export interface PricingSuccessResponse {
     user_id: number;
     payment_link?: string | null;
     razorpay_id?: string | null;
+    free_trial?: boolean; // 2026-12-13: true when master started a free trial (no payment link)
   };
 }
 export interface PricingSuccessResponse {
@@ -20,6 +21,7 @@ export interface PricingSuccessResponse {
     user_id: number;
     payment_link?: string | null; // Optional, may not always be present
     razorpay_id?: string | null; // Optional, may not always be present
+    free_trial?: boolean; // 2026-12-13: true when master started a free trial (no payment link)
   };
 }
 export interface PlatformPricing {
