@@ -2,7 +2,9 @@
 import { Navbar } from '@/components/Navbar';
 import { FooterSection } from '@/components/FooterSection';
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { FaBriefcase, FaShieldAlt, FaHardHat, FaFilm, FaGraduationCap, FaEye, FaEyeSlash } from 'react-icons/fa';
+// 2026-12-13: FaShieldAlt, FaHardHat, FaFilm, FaGraduationCap were the closed apps' tab icons (see navTabs).
+// import { FaBriefcase, FaShieldAlt, FaHardHat, FaFilm, FaGraduationCap, FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaBriefcase, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { Listbox } from '@headlessui/react';
 import { usePricing } from '@/hooks/api/usePricing';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -74,10 +76,12 @@ type TabKey = 'RINI' | 'Insurance' | 'Construction' | 'Scene One' | 'Intern Afri
 
 const navTabs: { key: TabKey; name: string; icon: JSX.Element }[] = [
   { key: 'RINI', name: 'Orixs', icon: <FaBriefcase className="text-xl sm:text-2xl md:text-3xl text-purple-500" /> },
-  { key: 'Insurance', name: 'Insurance', icon: <FaShieldAlt className="text-2xl md:text-3xl text-purple-500" /> },
-  { key: 'Intern Africa', name: 'Intern Africa', icon: <FaGraduationCap className="text-2xl md:text-3xl text-purple-500" /> },
-  { key: 'Construction', name: 'Construction', icon: <FaHardHat className="text-2xl md:text-3xl text-purple-500" /> },
-  { key: 'Scene One', name: 'Scene One', icon: <FaFilm className="text-2xl md:text-3xl text-purple-500" /> },
+  // Closed 2026-12-13: only the Orixs app is published, so the other apps' pricing tabs are hidden.
+  // Master stops listing their plans too. To reopen one, uncomment its tab here.
+  // { key: 'Insurance', name: 'Insurance', icon: <FaShieldAlt className="text-2xl md:text-3xl text-purple-500" /> },
+  // { key: 'Intern Africa', name: 'Intern Africa', icon: <FaGraduationCap className="text-2xl md:text-3xl text-purple-500" /> },
+  // { key: 'Construction', name: 'Construction', icon: <FaHardHat className="text-2xl md:text-3xl text-purple-500" /> },
+  // { key: 'Scene One', name: 'Scene One', icon: <FaFilm className="text-2xl md:text-3xl text-purple-500" /> },
 ];
 
 
@@ -437,8 +441,9 @@ const boxDimensions: Record<TabKey, string> = {
 
 const currencies = [
   { value: 'USD', label: 'USD ($)' },
-  { value: 'INR', label: 'INR (₹)' },
-  { value: 'GBP', label: 'GBP (£)' },
+  // 2026-12-13: Orixs plans are priced in USD and ZAR only (master config('subscription.currencies')).
+  // { value: 'INR', label: 'INR (₹)' },
+  // { value: 'GBP', label: 'GBP (£)' },
   { value: 'ZAR', label: 'ZAR (R)' },
 ];
 
@@ -553,13 +558,16 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
   //   return yearlyPrice * (1 - discount);
   // }
 
+  // Master sends a fixed yearly discount as 'value' (Orixs plans: 2 months free) and older plans as 'fixed'.
+  const isFixedDiscount = (discountType?: string) => discountType === 'fixed' || discountType === 'value';
+
   // Updated: support dynamic discount and type
   function getDiscountedYearlyPriceV2(price: number, discount: number = 0, discountType: string = 'none') {
     const yearlyPrice = price * 12;
     if (discountType === 'percentage' || discountType === 'percent') {
       return yearlyPrice * (1 - (discount / 100));
-    } else if (discountType === 'fixed') {
-      return yearlyPrice - discount;
+    } else if (isFixedDiscount(discountType)) {
+      return yearlyPrice - Number(discount);
     }
     return yearlyPrice;
   }
@@ -870,7 +878,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                 <div className="text-xs text-green-600 font-semibold mb-1">
                   {plan.discountType === 'percentage'
                     ? t('discount.percent', { value: plan.discount ?? 0 })
-                    : plan.discountType === 'fixed'
+                    : isFixedDiscount(plan.discountType)
                       ? t('discount.fixed', { value: `${currencyData[currency[activeTab]].symbol}${plan.discount ?? 0}` })
                       : null}
                 </div>

@@ -6,8 +6,9 @@ export const allowedRoutes = [
   '/use-cases',
   '/pricing',
   '/get-started/business',
-  '/get-started/insurance',
-  '/get-started/construction',
+  // Closed 2026-12-13 (only the Orixs app is published):
+  // '/get-started/insurance',
+  // '/get-started/construction',
   '/blogs',
   '/case-studies',
   '/about',
@@ -43,9 +44,13 @@ export const allowedElementIds = [
 ] as const;
 
 export const allowedUseCaseTabs = ['overview', 'customers', 'work', 'finance', 'marketplace', 'people', 'service', 'settings'] as const;
-export const allowedPricingTabs = ['RINI', 'Insurance', 'Construction', 'Scene One', 'Intern Africa'] as const;
+// 2026-12-13: only the Orixs tab is shown (the closed apps' tabs are hidden). Was:
+// export const allowedPricingTabs = ['RINI', 'Insurance', 'Construction', 'Scene One', 'Intern Africa'] as const;
+export const allowedPricingTabs = ['RINI'] as const;
 export const allowedBillingPeriods = ['monthly', 'yearly'] as const;
-export const allowedCurrencies = ['USD', 'INR', 'GBP', 'ZAR'] as const;
+// 2026-12-13: Orixs plans are priced in USD and ZAR only. Was:
+// export const allowedCurrencies = ['USD', 'INR', 'GBP', 'ZAR'] as const;
+export const allowedCurrencies = ['USD', 'ZAR'] as const;
 export const allowedIndustries = ['overview', 'customers', 'work', 'finance', 'marketplace', 'people', 'service', 'settings'] as const;
 export const allowedModalIds = ['demo-request', 'newsletter', 'pricing-form'] as const;
 

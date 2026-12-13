@@ -8,11 +8,30 @@ import modules from './knowledge/modules.json';
 import navigationMap from './knowledge/navigation-map.json';
 import platforms from './knowledge/platforms.json';
 
+// Closed 2026-12-13: only the Orixs app (master platform rini-dev) is published. Talent, Intern Africa,
+// Insurance, Construction and Scene One are kept in the knowledge files but filtered out here, so the
+// assistant never offers them. To reopen an app, add it to the lists below.
+const OPEN_PLATFORM_KEYS = ['rini-dev'];
+const CLOSED_ROUTES = ['/get-started/insurance', '/get-started/construction'];
+const CLOSED_MODULES = ['Insurance Operations', 'Construction Operations'];
+
+const openPlatforms = platforms.filter((platform) => OPEN_PLATFORM_KEYS.includes(platform.platformKey));
+const openModules = modules.filter((module) => !CLOSED_MODULES.includes(module.name));
+const openNavigationMap = navigationMap
+  .filter((entry) => !CLOSED_ROUTES.includes(entry.route))
+  .map((entry) =>
+    entry.route === '/pricing'
+      ? { ...entry, description: 'Shows Orixs pricing in USD or ZAR, monthly or yearly, with plan cards from the live Master API.' }
+      : entry,
+  );
+
 let cachedOverview: string | null = null;
 
 function getProductOverview() {
   if (cachedOverview) return cachedOverview;
-  cachedOverview = readFileSync(path.join(process.cwd(), 'lib/copilot/knowledge/product-overview.md'), 'utf8');
+  // HTML comments in product-overview.md (the closed apps' lines) are not sent to the model.
+  cachedOverview = readFileSync(path.join(process.cwd(), 'lib/copilot/knowledge/product-overview.md'), 'utf8')
+    .replace(/<!--[\s\S]*?-->\r?\n?/g, '');
   return cachedOverview;
 }
 
@@ -51,16 +70,16 @@ Static Orixs knowledge:
 ${getProductOverview()}
 
 ## Platforms
-${compactJson(platforms)}
+${compactJson(openPlatforms)}
 
 ## Modules
-${compactJson(modules)}
+${compactJson(openModules)}
 
 ## FAQ
 ${compactJson(faq)}
 
 ## Navigation Map
-${compactJson(navigationMap)}
+${compactJson(openNavigationMap)}
 
 ## Blogs Index
 ${compactJson(blogsIndex)}
