@@ -4,6 +4,7 @@
     "title": "Pon en foco cada decisión de tu negocio.",
     "description": "Orixs reúne tu trabajo, tus conversaciones, tus clientes y tus datos operativos para que cada equipo entienda lo que importa e impulse el negocio.",
     "requestDemo": "Solicitar una demostración",
+    "signUp": "Regístrate",
     "seeHow": "Descubre cómo funciona",
     "note": "Un único espacio de trabajo conectado para las preguntas, el trabajo y las decisiones que mantienen tu negocio en marcha.",
     "imageAlt": "Espacio de trabajo de Orixs con tareas, actividad de proyectos, finanzas y el Copiloto de Orixs"
@@ -105,6 +106,7 @@
     "salesDescription": "Precios, demostraciones y alianzas",
     "supportLabel": "Soporte",
     "supportDescription": "Ayuda con su cuenta y el producto",
-    "requestDemo": "Solicitar una demostración"
+    "requestDemo": "Solicitar una demostración",
+    "signUp": "Regístrate"
   }
 }

@@ -57,11 +57,12 @@ export default function CaseStudiesPage() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center"
           >
+            {/* 2026-12-13: "Request a demo" (router.push('/get-started/business')) became "Sign up", straight to registration. */}
             <button
-              onClick={() => router.push('/get-started/business')}
+              onClick={() => router.push('/sign-up')}
               className="bg-purple-600 text-white font-semibold px-7 sm:px-8 py-3 sm:py-3.5 rounded-xl text-sm sm:text-base hover:bg-purple-700 transition shadow-lg shadow-purple-200"
             >
-              {t('requestDemo')}
+              {t('signUp')}
             </button>
             <button
               onClick={() => {

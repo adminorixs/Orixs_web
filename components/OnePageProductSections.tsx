@@ -120,8 +120,10 @@ export function OnePageProductSections() {
               </li>
             ))}
           </ul>
-          <Link href="/get-started/business" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#017f58] px-5 text-base font-semibold text-white transition-colors hover:bg-[#01694a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58]">
-            {t('contact.requestDemo')}
+          {/* 2026-12-13: "Request a demo" (href /get-started/business) became "Sign up", straight to registration.
+              <Link href="/get-started/business" ...>{t('contact.requestDemo')} */}
+          <Link href="/sign-up" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#017f58] px-5 text-base font-semibold text-white transition-colors hover:bg-[#01694a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58]">
+            {t('contact.signUp')}
             <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
           </Link>
         </div>

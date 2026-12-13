@@ -4,6 +4,7 @@
     "title": "Mettez chaque décision d'entreprise au clair.",
     "description": "Orixs réunit votre travail, vos conversations, vos clients et vos données opérationnelles pour que chaque équipe comprenne ce qui compte et fasse avancer l'entreprise.",
     "requestDemo": "Demander une démo",
+    "signUp": "S'inscrire",
     "seeHow": "Voir comment ça marche",
     "note": "Un espace de travail connecté pour les questions, le travail et les décisions qui font avancer votre entreprise.",
     "imageAlt": "Espace de travail Orixs affichant les tâches, l'activité des projets, la finance et le Copilot Orixs"
@@ -159,6 +160,7 @@
     "salesDescription": "Tarifs, démonstrations et partenariats",
     "supportLabel": "Support",
     "supportDescription": "Aide pour votre compte et le produit",
-    "requestDemo": "Demander une démo"
+    "requestDemo": "Demander une démo",
+    "signUp": "S'inscrire"
   }
 }

@@ -14,6 +14,7 @@
     "contact": "Contact",
     "login": "Login",
     "requestDemo": "Request a demo",
+    "signUp": "Sign up",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu"
   },
@@ -26,6 +27,7 @@
     "features": "Features",
     "getStarted": "Get started",
     "requestDemo": "Request a demo",
+    "signUp": "Sign up",
     "login": "Log in or register",
     "company": "Company",
     "contact": "Contact",

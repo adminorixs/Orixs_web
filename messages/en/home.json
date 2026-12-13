@@ -4,6 +4,7 @@
     "title": "Bring every business decision into focus.",
     "description": "Orixs brings your work, conversations, customers and operational data together so every team can understand what matters and move the business forward.",
     "requestDemo": "Request a demo",
+    "signUp": "Sign up",
     "seeHow": "See how it works",
     "note": "One connected workspace for the questions, work and decisions that keep your business moving.",
     "imageAlt": "Orixs workspace showing business tasks, project activity, finance and the Orixs Copilot"
@@ -105,6 +106,7 @@
     "salesDescription": "Pricing, demos and partnerships",
     "supportLabel": "Support",
     "supportDescription": "Help with your account and product",
-    "requestDemo": "Request a demo"
+    "requestDemo": "Request a demo",
+    "signUp": "Sign up"
   }
 }

@@ -16,8 +16,10 @@ export function PlatformShowcaseSection() {
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600">{t('description')}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/get-started/business" className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#017f58] px-5 text-base font-semibold text-white transition-colors hover:bg-[#01694a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17405f]">
-              {t('requestDemo')}
+            {/* 2026-12-13: "Request a demo" (href /get-started/business) became "Sign up", straight to registration.
+                <Link href="/get-started/business" ...>{t('requestDemo')} */}
+            <Link href="/sign-up" className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#017f58] px-5 text-base font-semibold text-white transition-colors hover:bg-[#01694a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17405f]">
+              {t('signUp')}
               <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
             </Link>
             <Link href="/#how-it-works" className="inline-flex h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-5 text-base font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17405f]">
