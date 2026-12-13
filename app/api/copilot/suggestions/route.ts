@@ -23,7 +23,8 @@ const suggestionsByPage: Record<PageType, string[]> = {
   pricing: [
     'Compare the available plans.',
     'Is there a free trial?',
-    'Show me insurance pricing.',
+    // 2026-12-13: the Insurance app is closed. Was: 'Show me insurance pricing.',
+    'Show me the yearly prices.',
     'What do AI credits mean?',
   ],
   blog: [

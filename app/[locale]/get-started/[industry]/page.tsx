@@ -9,8 +9,9 @@ import { notFound, redirect } from 'next/navigation';
  */
 const productApps: Record<string, string> = {
   business: 'https://dev.orixs.io',
-  insurance: 'https://insurance.orixs.io',
-  construction: 'https://construction.orixs.io',
+  // Closed 2026-12-13: only the Orixs app (dev) is published; these routes now answer 404.
+  // insurance: 'https://insurance.orixs.io',
+  // construction: 'https://construction.orixs.io',
 };
 
 export default async function GetStartedPage({ params }: { params: Promise<{ locale: string; industry: string }> }) {

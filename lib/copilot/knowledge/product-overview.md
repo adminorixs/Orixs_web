@@ -7,10 +7,12 @@ The site positions Orixs as an "AI Copilot for Business Excellence" and "your AI
 Orixs is designed for industry-specific deployments:
 
 - Business Operations for general companies and teams.
+<!-- Closed 2026-12-13: only the Orixs app is published. promptBuilder.ts strips this comment.
 - Insurance for claims, underwriting, policy workflows, customer self-service, and compliance.
 - Construction for projects, crews, budgets, BIM-related planning, procurement, safety, and site visibility.
 - Intern Africa for internship and talent pipeline workflows.
 - Scene One for media, studio, casting, booking, contracts, and production operations.
+-->
 
 The public website is the marketing and signup surface. It explains use cases, resources, case studies, pricing, and signup flows. The Copilot can guide users on this website, but it does not operate inside the separate workspace apps.
 
