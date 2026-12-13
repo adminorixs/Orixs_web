@@ -553,13 +553,16 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
   //   return yearlyPrice * (1 - discount);
   // }
 
+  // Master sends a fixed yearly discount as 'value' (Orixs plans: 2 months free) and older plans as 'fixed'.
+  const isFixedDiscount = (discountType?: string) => discountType === 'fixed' || discountType === 'value';
+
   // Updated: support dynamic discount and type
   function getDiscountedYearlyPriceV2(price: number, discount: number = 0, discountType: string = 'none') {
     const yearlyPrice = price * 12;
     if (discountType === 'percentage' || discountType === 'percent') {
       return yearlyPrice * (1 - (discount / 100));
-    } else if (discountType === 'fixed') {
-      return yearlyPrice - discount;
+    } else if (isFixedDiscount(discountType)) {
+      return yearlyPrice - Number(discount);
     }
     return yearlyPrice;
   }
@@ -870,7 +873,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                 <div className="text-xs text-green-600 font-semibold mb-1">
                   {plan.discountType === 'percentage'
                     ? t('discount.percent', { value: plan.discount ?? 0 })
-                    : plan.discountType === 'fixed'
+                    : isFixedDiscount(plan.discountType)
                       ? t('discount.fixed', { value: `${currencyData[currency[activeTab]].symbol}${plan.discount ?? 0}` })
                       : null}
                 </div>
