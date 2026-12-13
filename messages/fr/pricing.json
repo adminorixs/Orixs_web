@@ -19,6 +19,7 @@
   },
   "price": {
     "custom": "Sur mesure",
+    "quote": "Demander un devis",
     "perMonth": "/mois",
     "perYear": "/an"
   },
@@ -39,6 +40,7 @@
     "users": "{count} utilisateurs",
     "credits": "{count} crédits",
     "tryFree": "Essayer gratuitement {days} jours",
+    "tryForFree": "Essai gratuit",
     "ctaNow": "Commencer maintenant"
   },
   "errors": {

@@ -19,6 +19,7 @@
   },
   "price": {
     "custom": "مخصص",
+    "quote": "اطلب عرض سعر",
     "perMonth": "/شهر",
     "perYear": "/سنة"
   },
@@ -39,6 +40,7 @@
     "users": "{count} مستخدمين",
     "credits": "{count} رصيدًا",
     "tryFree": "جرّب مجانًا لمدة {days} يومًا",
+    "tryForFree": "جرّب مجانًا",
     "ctaNow": "ابدأ الآن"
   },
   "errors": {

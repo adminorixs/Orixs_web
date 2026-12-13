@@ -19,6 +19,7 @@
   },
   "price": {
     "custom": "Custom",
+    "quote": "Request for quote",
     "perMonth": "/mo",
     "perYear": "/yr"
   },
@@ -39,6 +40,7 @@
     "users": "{count} users",
     "credits": "{count} credits",
     "tryFree": "Try {days} Days Free",
+    "tryForFree": "Try for free",
     "ctaNow": "Get Started Now"
   },
   "errors": {
