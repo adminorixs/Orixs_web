@@ -8,7 +8,7 @@ import { useMutation } from "@tanstack/react-query";
 import { handlePricing } from "@/lib/api/tanstack/pricingApi";
 import Modal from "../modal/modal";
 import Response from "../response/Response";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 type PricingPlan = {
@@ -36,6 +36,7 @@ type PricingFormProps = {
 
 const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, onClose, currency: initialCurrency, billingPeriod: initialBillingPeriod, initialLicenseCount }) => {
     const t = useTranslations('Pricing.form');
+    const locale = useLocale();
      const currencyData = {
         USD: { symbol: '$', rate: 1 },
         EUR: { symbol: '€', rate: 0.93 },
@@ -87,10 +88,18 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
             const link = data.data.payment_link;
             if (link) {
                 window.location.href = link;
+            } else if (data.data.free_trial) {
+                // 2026-12-13: a free-trial plan has no payment step. Master has already created the account and
+                // started the trial, so confirm it and send the visitor to the app's sign-in page in their language
+                // (/get-started/business redirects there). Before this the form stayed open with no feedback.
+                showSuccess(t('trialStarted'));
+                window.setTimeout(() => {
+                    window.location.href = `/${locale}/get-started/business`;
+                }, 3500);
             } else {
                 console.warn("No payment link available in response.");
             }
-            setIsSubmitting(false); 
+            setIsSubmitting(false);
         },
         onError: (error) => {
             setIsSubmitting(false);

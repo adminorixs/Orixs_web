@@ -1,4 +1,5 @@
 {
+  "eyebrow": "Precios",
   "title": "Elige el plan perfecto para ti",
   "subtitle": "Elige el plan que se ajuste a tu negocio. Sin tarifas ocultas ni sorpresas. Mejora, reduce o cancela cuando quieras.",
   "currency": "Moneda",
@@ -10,6 +11,8 @@
   "aiCredits": "Créditos de IA",
   "unlimited": "Ilimitado",
   "cta": "Empezar",
+  "featuresTitle": "Qué incluye",
+  "contactSales": "Contactar con ventas",
   "tabs": {
     "insurance": "Seguros",
     "construction": "Construcción"
@@ -83,6 +86,7 @@
   },
   "form": {
     "title": "Plan de precios",
+    "trialStarted": "Tu prueba gratuita ha comenzado. Inicia sesión con el correo y la contraseña de administrador que acabas de elegir.",
     "licenseOne": "licencia",
     "licenseMany": "licencias",
     "maxLicense": "Licencias máximas:",

@@ -1,4 +1,5 @@
 {
+  "eyebrow": "Pricing",
   "title": "Select Your Perfect Plan",
   "subtitle": "Choose the plan that fits your business. No hidden fees, no surprises. Upgrade, downgrade, or cancel anytime.",
   "currency": "Currency",
@@ -10,6 +11,8 @@
   "aiCredits": "AI Credits",
   "unlimited": "Unlimited",
   "cta": "Get Started",
+  "featuresTitle": "What's included",
+  "contactSales": "Contact sales",
   "tabs": {
     "insurance": "Insurance",
     "construction": "Construction"
@@ -83,6 +86,7 @@
   },
   "form": {
     "title": "Pricing Plan",
+    "trialStarted": "Your free trial has started. Sign in with the admin email and password you just chose.",
     "licenseOne": "license",
     "licenseMany": "licenses",
     "maxLicense": "Max License:",

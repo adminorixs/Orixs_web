@@ -5,7 +5,7 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 // 2026-12-13: FaShieldAlt, FaHardHat, FaFilm, FaGraduationCap were the closed apps' tab icons (see navTabs).
 // import { FaBriefcase, FaShieldAlt, FaHardHat, FaFilm, FaGraduationCap, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { FaBriefcase, FaEye, FaEyeSlash } from 'react-icons/fa';
-import { Listbox } from '@headlessui/react';
+// import { Listbox } from '@headlessui/react'; // 2026-12-13: the currency picker is a two-option switch now
 import { usePricing } from '@/hooks/api/usePricing';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { handlePricing } from '@/lib/api/tanstack/pricingApi';
@@ -14,7 +14,7 @@ import Modal from '@/components/modal/modal';
 import { convertApiToPricingData } from '@/lib/utils/convertApiToPricingData';
 import { PlatformPricing } from '@/lib/interface/pricing';
 import { handlePartner } from '@/lib/api/tanstack/partnerApi';
-import { Bot, CircleOff, User } from 'lucide-react';
+import { ArrowRight, Bot, Check, CircleOff, User } from 'lucide-react';
 import PageLoader from '@/components/loader/PageLoader';
 import { PricingPlan } from '@/lib/interface/pricing';
 import { copilotEventBus } from '@/lib/copilot/eventBus';
@@ -697,304 +697,265 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
   const boxClass =
     'flex flex-col rounded-2xl shadow-lg border transition-transform md:hover:scale-105 bg-white px-6 py-8 items-center text-center';
 
+  // ---- Redesign 2026-12-13 ------------------------------------------------------------------------------------
+  // The plan cards use the Orixs site palette (navy #102a3f, green #017f58, mint #e6f5ef). The recommended plan,
+  // or else the middle one, is featured in navy. Plan data, the copilot hooks (data-copilot-*) and the sign-up form
+  // are unchanged. The previous purple layout is in git history before this change.
+  const currencySymbol = currencyData[currency[activeTab]].symbol;
+  const amountText = (value: number) =>
+    Number.isInteger(value)
+      ? value.toLocaleString('en-US')
+      : value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const priceParts = (plan: PricingPlan) => {
+    const base = Number(plan.price);
+    if (!(base > 0)) return { amount: t('price.custom'), suffix: '', fullYearly: null as string | null };
+    if (billingPeriod[activeTab] === 'yearly') {
+      const total = getDiscountedYearlyPriceV2(base, plan.discount, plan.discountType);
+      return {
+        amount: `${currencySymbol}${amountText(total)}`,
+        suffix: t('price.perYear'),
+        fullYearly: total < base * 12 ? `${currencySymbol}${amountText(base * 12)}` : null,
+      };
+    }
+    return { amount: `${currencySymbol}${amountText(base)}`, suffix: t('price.perMonth'), fullYearly: null as string | null };
+  };
+  const discountLabel = (plan: PricingPlan) => {
+    if (!plan.discount || plan.discount <= 0) return null;
+    if (plan.discountType === 'percentage' || plan.discountType === 'percent') return t('discount.percent', { value: plan.discount });
+    if (isFixedDiscount(plan.discountType)) return t('discount.fixed', { value: `${currencySymbol}${amountText(Number(plan.discount))}` });
+    return null;
+  };
+  const limitText = (value: number | string | null | undefined) => (String(value) === 'Unlimited' ? t('unlimited') : String(value));
+  // Priced plans first. A plan with no price in this currency (Enterprise) becomes a "Contact sales" card; it used
+  // to be hidden. With no priced plan at all the "No plans" message shows, as before.
+  const plansForTab = pricingData[activeTab] ?? [];
+  const pricedPlans = plansForTab.filter((plan) => Number(plan.price) > 0);
+  const contactPlans = plansForTab.filter((plan) => !(Number(plan.price) > 0));
+  const visiblePlans = pricedPlans.length ? [...pricedPlans, ...contactPlans] : [];
+  const featuredTitle = (visiblePlans.find((plan) => plan.recommended === 'Yes') ?? visiblePlans.find((plan) => plan.highlight))?.title;
+  const gridCols = visiblePlans.length >= 3 ? 'md:grid-cols-3 max-w-6xl' : visiblePlans.length === 2 ? 'md:grid-cols-2 max-w-4xl' : 'max-w-md';
+  const segmentClass = (active: boolean) =>
+    `rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58] ${
+      active ? 'bg-[#017f58] text-white shadow-sm' : 'text-slate-600 hover:text-[#102a3f]'
+    }`;
+
   return (
-    <main className="min-h-screen bg-white pt-20 pb-0 flex flex-col">
+    <main className="flex min-h-screen flex-col bg-[#f8fbfc] pt-20">
       <Navbar />
-      <section data-copilot-section="pricing-plans" className="max-w-5xl w-full min-w-0 mx-auto px-4 py-12 flex-1 flex flex-col items-center">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-purple-500 mb-8 text-center">{t('title')}</h1>
-        <p className="text-gray-600 text-lg sm:text-xl mb-8 text-center max-w-2xl">{t('subtitle')}</p>
-        <div className="h-10" />
-        {/* Main pricing page: compact selectors */}
-        <div className="flex flex-col md:flex-row justify-center w-full mb-8 gap-3 md:gap-5">
-          <div data-copilot-id="pricing-currency" className="flex items-center gap-2 bg-purple-50 border border-purple-200 rounded-xl px-3 py-1.5 shadow-sm">
-            <span className="text-sm text-purple-700 font-semibold">{t('currency')}</span>
-            <div className="relative">
-              <Listbox value={currency[activeTab]} onChange={(val: 'USD' | 'INR' | 'GBP' | 'ZAR') => {
-                setCurrency(prev => ({ ...prev, [activeTab]: val }));
-                copilotEventBus.emit('filterChange', { filterGroup: 'pricing', currency: val, billingPeriod: billingPeriod[activeTab] });
-              }}>
-                <div className="relative w-24">
-                  <Listbox.Button className="relative text-nowrap w-full border border-purple-300 rounded px-3 py-1.5 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-purple-400 transition shadow-sm pe-7 cursor-pointer hover:border-purple-500">
-                    <span className="block truncate">{currencies.find(c => c.value === currency[activeTab])?.label}</span>
-                    <span className="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-2">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-purple-500" viewBox="0 0 20 20" fill="currentColor">
-                        <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                      </svg>
-                    </span>
-                  </Listbox.Button>
-                  <Listbox.Options className="absolute mt-1 w-full bg-white border border-purple-200 rounded-lg shadow-lg z-10">
-                    {currencies.map((c) => (
-                      <Listbox.Option
-                        key={c.value}
-                        value={c.value}
-                        className={({ active }) =>
-                          `cursor-pointer select-none px-4 py-2 text-nowrap ${
-                            active ? 'bg-purple-100 text-purple-700' : 'text-gray-900'
-                          }`
-                        }
-                      >
-                        {c.label}
-                      </Listbox.Option>
-                    ))}
-                  </Listbox.Options>
-                </div>
-              </Listbox>
-            </div>
-          </div>
-          <div data-copilot-id="pricing-billing" className="flex items-center gap-2 bg-purple-50 border border-purple-200 rounded-xl px-3 py-1.5 shadow-sm">
-            <span className="text-sm text-purple-700 font-semibold">{t('billing')}</span>
-            <select
-              value={billingPeriod[activeTab]}
-              onChange={e => {
-                const value = e.target.value as 'monthly' | 'yearly';
-                setBillingPeriod(prev => ({ ...prev, [activeTab]: value }));
-                copilotEventBus.emit('filterChange', { filterGroup: 'pricing', currency: currency[activeTab], billingPeriod: value });
-              }}
-              className="border border-purple-300 rounded px-3 py-1.5 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-purple-400 transition shadow-sm cursor-pointer hover:border-purple-500 h-8"
-            >
-              <option value="monthly">{t('monthly')}</option>
-              <option value="yearly">{t('yearly')}</option>
-            </select>
-          </div>
-          {/* <div className="flex items-center gap-3 bg-purple-50 border border-purple-200 rounded-xl px-3 py-1.5 shadow-sm">
-            <span className="text-sm text-purple-700 font-semibold">Number of Licenses</span>
-            <div className="relative flex items-center">
-              <input
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                min="1"
-                max="100"
-                value={licenseCounts[activeTab] && licenseCounts[activeTab] !== '' ? licenseCounts[activeTab] : '1'}
-                onChange={(e) => handleLicenseCountChange(activeTab, e.target.value)}
-                onBlur={() => handleLicenseCountBlur(activeTab)}
-                onWheel={preventScroll}
-                className="w-16 px-2 py-1 border border-purple-300 rounded text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-purple-400 transition shadow-sm text-center pe-7"
-              />
-              <div className="absolute end-1 inset-y-1 flex flex-col justify-between">
-                <button
-                  type="button"
-                  onClick={() => incrementLicenses(activeTab)}
-                  className="h-4 w-4 rounded flex items-center justify-center hover:bg-purple-100 transition-colors group"
-                  tabIndex={-1}
-                >
-                  <svg 
-                    xmlns="http://www.w3.org/2000/svg" 
-                    className="h-2.5 w-2.5 text-purple-600 group-hover:text-purple-700 transition-colors" 
-                    fill="none" 
-                    viewBox="0 0 24 24" 
-                    stroke="currentColor"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => decrementLicenses(activeTab)}
-                  className="h-4 w-4 rounded flex items-center justify-center hover:bg-purple-100 transition-colors group"
-                  tabIndex={-1}
-                >
-                  <svg 
-                    xmlns="http://www.w3.org/2000/svg" 
-                    className="h-2.5 w-2.5 text-purple-600 group-hover:text-purple-700 transition-colors" 
-                    fill="none" 
-                    viewBox="0 0 24 24" 
-                    stroke="currentColor"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div> */}
-        </div>
-        {/* Single responsive tab navigation — scrollable on mobile */}
-        <div data-copilot-id="pricing-platform-tabs" className="w-full max-w-4xl mb-10 overflow-x-auto scrollbar-hide">
-          <div className="flex bg-white rounded-xl border px-2 py-2 gap-2 shadow min-w-max mx-auto w-fit">
-            {navTabs.map((tab) => (
+      <section data-copilot-section="pricing-plans" className="mx-auto flex w-full min-w-0 max-w-7xl flex-1 flex-col items-center px-5 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#1f567d]">{t('eyebrow')}</p>
+        <h1 className="mt-4 max-w-3xl text-center text-4xl font-semibold leading-[1.1] text-[#102a3f] sm:text-5xl">{t('title')}</h1>
+        <p className="mt-5 max-w-2xl text-center text-lg leading-8 text-slate-600">{t('subtitle')}</p>
+
+        {/* Billing period and currency are two-option switches (were a select and a dropdown). */}
+        <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
+          <div data-copilot-id="pricing-billing" role="radiogroup" aria-label={t('billing')} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm">
+            {(['monthly', 'yearly'] as const).map((period) => (
               <button
-                key={tab.key}
+                key={period}
+                type="button"
+                role="radio"
+                aria-checked={billingPeriod[activeTab] === period}
                 onClick={() => {
-                  setActiveTab(tab.key);
-                  copilotEventBus.emit('switchTab', { tabGroup: 'pricing-platform', tabValue: tab.key });
+                  setBillingPeriod(prev => ({ ...prev, [activeTab]: period }));
+                  copilotEventBus.emit('filterChange', { filterGroup: 'pricing', currency: currency[activeTab], billingPeriod: period });
                 }}
-                className={`flex items-center gap-1 md:gap-2 px-3 md:px-5 lg:px-6 py-2 md:py-3 text-xs sm:text-sm lg:text-base font-medium transition whitespace-nowrap justify-center ${
-                  activeTab === tab.key
-                    ? 'bg-purple-100 text-purple-700 shadow border border-purple-300 rounded-2xl'
-                    : 'text-gray-700 hover:bg-gray-100 rounded-lg'
-                }`}
+                className={segmentClass(billingPeriod[activeTab] === period)}
               >
-                <div className="w-5 h-5 md:w-6 md:h-6 flex items-center justify-center flex-shrink-0">
-                  {tab.icon}
-                </div>
-                <span>{tabLabel(tab)}</span>
+                {t(period)}
+              </button>
+            ))}
+          </div>
+          <div data-copilot-id="pricing-currency" role="radiogroup" aria-label={t('currency')} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm">
+            {currencies.map((c) => (
+              <button
+                key={c.value}
+                type="button"
+                role="radio"
+                aria-checked={currency[activeTab] === c.value}
+                onClick={() => {
+                  const val = c.value as 'USD' | 'INR' | 'GBP' | 'ZAR';
+                  setCurrency(prev => ({ ...prev, [activeTab]: val }));
+                  copilotEventBus.emit('filterChange', { filterGroup: 'pricing', currency: val, billingPeriod: billingPeriod[activeTab] });
+                }}
+                className={segmentClass(currency[activeTab] === c.value)}
+              >
+                <span dir="ltr">{c.label}</span>
               </button>
             ))}
           </div>
         </div>
-        {
-          isLoading && <PageLoader />
-        }
-        {/* Pricing Boxes */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full ">
-          {!isLoading && (!pricingData[activeTab]?.length || pricingData[activeTab].every((p) => p.price == '0')) ? (
-              <div className="col-span-1 md:col-span-3 flex flex-col items-center justify-center gap-3 p-6 rounded-lg bg-slate-50 border border-slate-200">
-                <CircleOff className="w-12 h-12 text-purple-400/70" strokeWidth={1.5} />
-                <div className="text-center space-y-1">
-                  <h3 className="text-lg font-medium text-slate-700">{t('noPlans.title')}</h3>
-                  <p className="text-sm text-slate-500 max-w-md">
-                    {t('noPlans.description')}
-                  </p>
-                </div>
-              </div>
-            ) :  pricingData[activeTab]?.map((plan: PricingPlan, idx) => (
-             plan.price != "0" && 
-             <div
-                key={plan.title}
-                data-copilot-plan-id={String(plan.planId ?? plan.title)}
-                data-copilot-plan-name={String(plan.title).toLowerCase()}
-                onClick={() => handlePricingModal(plan)}
-                className={`relative flex flex-col rounded-2xl shadow-lg border transition-transform md:hover:scale-105 hover:border-purple-600 bg-white px-6 py-8 items-center text-center ${boxDimensions[activeTab]} mx-auto flex-1 ${plan.highlight ? ' shadow-purple-100 md:scale-105' : 'border-gray-200'}`}
-              >
-              
-              {plan?.recommended === 'Yes' && (
-                <div className="absolute top-0 start-0 w-32 h-32 overflow-hidden pointer-events-none">
-                  <div className="absolute top-6 start-[-32px] w-[140px] bg-gradient-to-r from-purple-600 to-purple-500 text-white text-xs font-bold py-1.5 text-center transform -rotate-45 shadow-lg whitespace-nowrap">
-                    {t('recommended')}
-                  </div>
-                </div>
-              )}
-              <h2 className="text-xl sm:text-2xl font-semibold mt-2 w-52 text-wrap mx-auto text-purple-700">{plan.title}</h2>
-              {plan.description && (
-                <div className="text-gray-500 text-xs sm:text-sm mb-3 mt-3" dangerouslySetInnerHTML={{ __html: plan.description }} />
-              )}
-              <div className="text-3xl sm:text-4xl font-bold mb-5 text-gray-900 mt-6">
-                {formatPrice(Number(plan?.price), currencyData[currency[activeTab]].rate.toFixed(2), currencyData[currency[activeTab]].symbol, getLicenseCount(activeTab), plan.discount, plan.discountType)}
-              </div>
 
-
-              {/* Show discount if available and not Enterprise */}
-              {plan.title !== 'Enterprise' && (plan.discount ?? 0) > 0 && (
-                <div className="text-xs text-green-600 font-semibold mb-1">
-                  {plan.discountType === 'percentage'
-                    ? t('discount.percent', { value: plan.discount ?? 0 })
-                    : isFixedDiscount(plan.discountType)
-                      ? t('discount.fixed', { value: `${currencyData[currency[activeTab]].symbol}${plan.discount ?? 0}` })
-                      : null}
-                </div>
-              )}
-              {/* {plan.title !== 'Enterprise' && (
-                <div className="text-sm text-gray-500 mb-4">
-                  {formatPerLicenseText(
-                    Number(plan?.price) || 0,
-                    currencyData[currency[activeTab]].symbol,
-                    billingPeriod[activeTab],
-                    plan.discount ?? 0,
-                    plan.discountType
-                  )}
-                </div>
-              )} */}
-              <div className="flex flex-col sm:flex-row justify-center gap-3 mb-4 w-full">
-                {plan?.maxUserLimit && (
-                  <div className="bg-purple-50 rounded-lg px-3 py-2 flex flex-col items-center">
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <User className="w-4 h-4 text-purple-600" />
-                      <span className="text-xs font-medium text-purple-700">{t('userLimit')}</span>
-                    </div>
-                    <span className="text-sm font-semibold text-gray-900">
-                      {String(plan.maxUserLimit) === 'Unlimited' ? t('unlimited') : `${plan.maxUserLimit}`}
-                    </span>
-                  </div>
-                )}
-                {plan?.aiCreditsLimit && (
-                  <div className="bg-purple-50 rounded-lg px-3 py-2 flex flex-col items-center">
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <Bot className="w-4 h-4 text-purple-600" />
-                      <span className="text-xs font-medium text-purple-700">{t('aiCredits')}</span>
-                    </div>
-                    <span className="text-sm font-semibold text-gray-900">
-                      {/* {String(plan.aiCreditsLimit) === 'Unlimited' ? 'Unlimited' : `${plan.aiCreditsLimit}/mo`} */}
-                      {String(plan.aiCreditsLimit) === 'Unlimited' ? t('unlimited') : `${plan.aiCreditsLimit}`}
-                    </span>
-                  </div>
-                )}
-              </div>
-              {/* {plan.title !== 'Enterprise' ? ( */}
-              
-              {Array.isArray(plan.features) && plan.features.filter(f => f).length > 0 ? (
-                <ul className="mb-6 space-y-2 text-gray-700 text-sm sm:text-base flex-grow text-start w-full">
-                  {plan.features
-                    .filter((feature): feature is string => typeof feature === 'string' && feature.trim() !== '')
-                    .map((feature, i) => (
-                      <li key={`${feature}-${i}`} className="flex items-center gap-2 justify-start">
-                        <span className="inline-block w-5 h-5 text-purple-500 flex items-center justify-center">
-                          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                            <path fillRule="evenodd" clipRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
-                          </svg>
-                        </span>
-                        <span className="text-gray-600">{tf(feature)}</span>
-                      </li>
-                    ))}
-                </ul>
-              ) : (
-                <div className="flex flex-col items-center justify-center py-4 text-gray-500">
-                  
-                  <span className="text-sm font-medium text-purple-400">{t('noFeatures.title')}</span>
-                  <span className="text-xs mt-1 text-center px-4">{t('noFeatures.description')}</span>
-                </div>
-              )}
-
-              
-              {/* Free Trial Limits - Only shown when applicable */}
-              {plan.freeTrial && (plan.freeTrialUserLimit || plan.freeTrialAiCreditLimit) && (
-                <div className="bg-purple-50 border border-purple-100 rounded-lg p-2 mt-2 w-full my-2">
-                  <div className="text-xs font-medium text-purple-700 mb-1 text-center">{t('trial.includes')}</div>
-                  <div className="flex justify-center gap-3">
-                    {plan.freeTrialUserLimit && (
-                      <div className="flex items-center gap-1">
-                        <User className="w-3 h-3 text-purple-600" />
-                        <span className="text-xs text-purple-800">{t('trial.users', { count: plan.freeTrialUserLimit })}</span>
-                      </div>
-                    )}
-                    {plan.freeTrialAiCreditLimit && (
-                      <div className="flex items-center gap-1">
-                        <Bot className="w-3 h-3 text-purple-600" />
-                        <span className="text-xs text-purple-800">{t('trial.credits', { count: plan.freeTrialAiCreditLimit })}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-             <button
-                className={`w-full py-3 rounded-lg font-semibold text-base transition-all duration-200 mt-auto relative overflow-hidden group ${
-                  plan.highlight
-                    ? 'bg-purple-600 text-white hover:bg-purple-700'
-                    : 'bg-white border border-purple-600 text-purple-600 hover:bg-purple-50'
-                } ${
-                  plan.freeTrial ? 'shadow-md hover:shadow-lg' : ''
-                }`}
-                onClick={() => handlePricingModal(plan)}
-              > {plan.freeTrial ? (
-               
-                  <span className="relative z-10 flex flex-col items-center">
-                    <span className="font-bold ">{t('trial.tryFree', { days: plan.trialDays })}</span>
-                    <span className="text-xs font-medium  mt-0.5">
-                      {t('trial.ctaNow')}
-                    </span>
-                  </span>
-                ) : (
-                  t('cta')
-                )}
-                
-                {/* Animated background for free trial */}
-                {plan.freeTrial && (
-                  <span className="absolute inset-0 bg-gradient-to-r from-purple-600 to-purple-500 opacity-0 group-hover:opacity-10 transition-opacity"></span>
-                )}
-              </button>
+        {/* 2026-12-13: only the Orixs app is published, so its single "Orixs" tab box is not shown. The switcher comes
+            back by itself if a second platform is reopened in navTabs. */}
+        {navTabs.length > 1 && (
+          <div data-copilot-id="pricing-platform-tabs" className="mt-6 w-full max-w-4xl overflow-x-auto scrollbar-hide">
+            <div className="mx-auto flex w-fit min-w-max gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm">
+              {navTabs.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => {
+                    setActiveTab(tab.key);
+                    copilotEventBus.emit('switchTab', { tabGroup: 'pricing-platform', tabValue: tab.key });
+                  }}
+                  className={segmentClass(activeTab === tab.key)}
+                >
+                  {tabLabel(tab)}
+                </button>
+              ))}
             </div>
-            
-          ))}
-        </div>
+          </div>
+        )}
+
+        {isLoading && <PageLoader />}
+
+        {!isLoading && visiblePlans.length === 0 ? (
+          <div className="mt-14 flex w-full max-w-xl flex-col items-center gap-3 rounded-[28px] border border-slate-200 bg-white p-8 text-center">
+            <CircleOff className="h-12 w-12 text-[#017f58]/60" strokeWidth={1.5} />
+            <h3 className="text-lg font-semibold text-[#102a3f]">{t('noPlans.title')}</h3>
+            <p className="max-w-md text-sm text-slate-500">{t('noPlans.description')}</p>
+          </div>
+        ) : (
+          <div className={`mt-14 grid w-full grid-cols-1 items-stretch gap-6 lg:gap-8 ${gridCols}`}>
+            {visiblePlans.map((plan) => {
+              const featured = plan.title === featuredTitle;
+              const isContact = !(Number(plan.price) > 0);
+              const price = priceParts(plan);
+              const discount = billingPeriod[activeTab] === 'yearly' && !isContact ? discountLabel(plan) : null;
+              const features = Array.isArray(plan.features)
+                ? plan.features.filter((feature): feature is string => typeof feature === 'string' && feature.trim() !== '')
+                : [];
+              const muted = featured ? 'text-slate-300' : 'text-slate-500';
+              const chipClass = `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
+                featured ? 'bg-white/10 text-slate-100' : 'bg-[#e6f5ef] text-[#17405f]'
+              }`;
+              const ctaClass = `mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58] ${
+                featured ? 'bg-[#017f58] text-white hover:bg-[#01694a]' : 'bg-[#102a3f] text-white hover:bg-[#17405f]'
+              }`;
+
+              return (
+                <div
+                  key={plan.title}
+                  data-copilot-plan-id={String(plan.planId ?? plan.title)}
+                  data-copilot-plan-name={String(plan.title).toLowerCase()}
+                  onClick={isContact ? undefined : () => handlePricingModal(plan)}
+                  className={`relative flex flex-col rounded-[28px] p-7 text-start transition-all duration-200 sm:p-8 ${isContact ? '' : 'cursor-pointer'} ${
+                    featured
+                      ? 'bg-[#102a3f] text-white shadow-2xl shadow-[#102a3f]/20 ring-2 ring-[#017f58] md:-translate-y-3'
+                      : 'border border-slate-200 bg-white text-[#102a3f] shadow-sm hover:-translate-y-1 hover:shadow-lg'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="text-xl font-semibold">{plan.title}</h2>
+                    {plan.recommended === 'Yes' && (
+                      <span className={`rounded-full px-3 py-1 text-xs font-semibold ${featured ? 'bg-[#017f58] text-white' : 'bg-[#e6f5ef] text-[#017f58]'}`}>
+                        {t('recommended')}
+                      </span>
+                    )}
+                  </div>
+                  {plan.description && (
+                    <div className={`mt-2 text-sm leading-6 ${muted}`} dangerouslySetInnerHTML={{ __html: plan.description }} />
+                  )}
+
+                  <div className="mt-6 flex flex-wrap items-baseline gap-x-1.5">
+                    <span dir="ltr" className="text-5xl font-semibold tracking-tight">{price.amount}</span>
+                    {price.suffix && <span className={`text-base font-medium ${muted}`}>{price.suffix}</span>}
+                  </div>
+                  {(price.fullYearly || discount) && (
+                    <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+                      {price.fullYearly && <span dir="ltr" className={`line-through ${muted}`}>{price.fullYearly}</span>}
+                      {discount && (
+                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${featured ? 'bg-white/10 text-[#b9ebd5]' : 'bg-[#e6f5ef] text-[#017f58]'}`}>
+                          {discount}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {isContact ? (
+                    <a href="mailto:sales@orixs.io" className={ctaClass} onClick={(e) => e.stopPropagation()}>
+                      {t('contactSales')}
+                      <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      className={ctaClass}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handlePricingModal(plan);
+                      }}
+                    >
+                      {plan.freeTrial ? t('trial.tryFree', { days: plan.trialDays }) : t('cta')}
+                      <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
+                    </button>
+                  )}
+
+                  {plan.maxUserLimit || plan.aiCreditsLimit ? (
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {plan.maxUserLimit ? (
+                        <span className={chipClass}>
+                          <User aria-hidden="true" className="h-3.5 w-3.5" />
+                          {t('userLimit')}: {limitText(plan.maxUserLimit)}
+                        </span>
+                      ) : null}
+                      {plan.aiCreditsLimit ? (
+                        <span className={chipClass}>
+                          <Bot aria-hidden="true" className="h-3.5 w-3.5" />
+                          {t('aiCredits')}: {limitText(plan.aiCreditsLimit)}
+                        </span>
+                      ) : null}
+                    </div>
+                  ) : null}
+
+                  <div className={`my-6 h-px ${featured ? 'bg-white/10' : 'bg-slate-200'}`} />
+
+                  {features.length > 0 ? (
+                    <div className="flex-grow">
+                      <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${featured ? 'text-[#b9ebd5]' : 'text-[#1f567d]'}`}>{t('featuresTitle')}</p>
+                      <ul className="mt-4 space-y-3 text-sm">
+                        {features.map((feature, i) => (
+                          <li key={`${feature}-${i}`} className="flex items-start gap-3">
+                            <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${featured ? 'bg-[#017f58] text-white' : 'bg-[#e6f5ef] text-[#017f58]'}`}>
+                              <Check aria-hidden="true" size={12} strokeWidth={3} />
+                            </span>
+                            <span className={featured ? 'text-slate-100' : 'text-slate-600'}>{tf(feature)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : (
+                    <div className={`flex-grow text-sm ${muted}`}>
+                      <p className="font-semibold">{t('noFeatures.title')}</p>
+                      <p className="mt-1 text-xs">{t('noFeatures.description')}</p>
+                    </div>
+                  )}
+
+                  {plan.freeTrial && (plan.freeTrialUserLimit || plan.freeTrialAiCreditLimit) ? (
+                    <div className={`mt-6 rounded-2xl p-4 text-xs ${featured ? 'bg-white/5 text-slate-200' : 'bg-[#f8fbfc] text-slate-600'}`}>
+                      <p className="font-semibold">{t('trial.includes')}</p>
+                      <div className="mt-2 flex flex-wrap gap-4">
+                        {plan.freeTrialUserLimit ? (
+                          <span className="inline-flex items-center gap-1.5">
+                            <User aria-hidden="true" className="h-3.5 w-3.5 text-[#017f58]" />
+                            {t('trial.users', { count: plan.freeTrialUserLimit })}
+                          </span>
+                        ) : null}
+                        {plan.freeTrialAiCreditLimit ? (
+                          <span className="inline-flex items-center gap-1.5">
+                            <Bot aria-hidden="true" className="h-3.5 w-3.5 text-[#017f58]" />
+                            {t('trial.credits', { count: plan.freeTrialAiCreditLimit })}
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </section>
       <FooterSection />
       {/* Modal for Business Details Form */}
