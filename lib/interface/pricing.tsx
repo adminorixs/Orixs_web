@@ -137,7 +137,29 @@ export interface PricingPlan {
   freeTrialAiCreditLimit?:number | null,
   minLicenses?: number | null;
   maxLicenses?: number | null;
+  /** 2026-12-14: every limit and module of an Orixs plan (null for older per-licence plans). */
+  limitRows?: PlanLimitRow[] | null;
+  moduleRows?: PlanModuleRow[] | null;
 }
+
+/** One Orixs plan limit from master: null = unlimited; trial_limit only when the plan has a free trial. */
+export interface PlanLimitRow {
+  key: string;
+  label: string;
+  group: string;                // team, sales, finance, work, commerce, ai
+  type: string;                 // seat, total (counted at any time) or monthly
+  limit: number | null;
+  trial_limit: number | null;
+}
+
+/** A module an Orixs plan can leave out; trial_included is null when the plan has no free trial. */
+export interface PlanModuleRow {
+  key: string;
+  label: string;
+  included: boolean;
+  trial_included: boolean | null;
+}
+
 export interface Plan {
   id: number;
   name: string;
@@ -158,6 +180,8 @@ export interface Plan {
   ai_credits_limit: number | null;
   max_user_limit: number | null;
   plan_key?: string | null;
+  limits?: PlanLimitRow[] | null;     // 2026-12-14: Orixs plans only
+  modules?: PlanModuleRow[] | null;   // 2026-12-14: Orixs plans only
 
   free_trial: number;           // 1 or 0
   free_trial_ai_credits_limit: number;           // 1 or 0

@@ -158,5 +158,54 @@
     },
     "upToEmployees": "حتى {count} موظف",
     "companyPrice": "سعر واحد لشركتك بالكامل، دون رسوم لكل مستخدم."
+  },
+  "planLimits": {
+    "title": "ما الذي تتضمنه الخطة",
+    "groups": {
+      "team": "الفريق",
+      "sales": "المبيعات",
+      "finance": "المالية",
+      "work": "العمل",
+      "commerce": "التجارة",
+      "ai": "الذكاء الاصطناعي"
+    },
+    "resources": {
+      "employees": "الموظفون",
+      "job_postings": "الوظائف المفتوحة",
+      "leads": "العملاء المحتملون",
+      "clients": "العملاء",
+      "estimates": "عروض الأسعار",
+      "proposals": "المقترحات",
+      "contracts": "العقود",
+      "products": "المنتجات والخدمات",
+      "invoices": "الفواتير",
+      "expenses": "المصروفات",
+      "purchase_orders": "أوامر الشراء",
+      "cost_centers": "مراكز التكلفة",
+      "tasks": "المهام",
+      "tickets": "تذاكر الدعم",
+      "orders": "طلبات المبيعات",
+      "stores": "المتاجر الإلكترونية المتصلة",
+      "ai_credits": "أرصدة الذكاء الاصطناعي",
+      "ai_automations": "عمليات الأتمتة النشطة بالذكاء الاصطناعي"
+    },
+    "upTo": "حتى {count}",
+    "perMonth": "{count} / شهر",
+    "unlimited": "غير محدود",
+    "none": "غير مشمول",
+    "modulesTitle": "الوحدات",
+    "notIncluded": "غير مشمول",
+    "modules": {
+      "commerce": "التجارة (المتاجر الإلكترونية)",
+      "procurement": "المشتريات",
+      "travelplanner": "مخطط السفر",
+      "support": "تذاكر الدعم",
+      "events": "الفعاليات والتقويم",
+      "noticeboard": "لوحة الإعلانات",
+      "chat": "الدردشة",
+      "connectors": "الموصلات"
+    },
+    "trialTitle": "حدود التجربة المجانية",
+    "trialModulesOff": "غير مشمول في التجربة المجانية: {modules}"
   }
 }
