@@ -5,7 +5,7 @@ import { locales } from '@/i18n/routing';
 const BASE = 'https://orixs.io';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['', '/pricing', '/about', '/use-cases', '/privacy', '/terms-and-conditions'];
+  const pages = ['', '/pricing', '/contact-sales', '/about', '/use-cases', '/privacy', '/terms-and-conditions'];
   const docs = allDocSlugs().map((slug) => '/docs' + (slug.length ? '/' + slug.join('/') : ''));
   return [...pages, ...docs].flatMap((path) =>
     locales.map((locale) => ({

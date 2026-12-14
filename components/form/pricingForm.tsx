@@ -21,6 +21,7 @@ type PricingPlan = {
   description?: string;
   planType?: string | number;
   planId?: number;
+  planKey?: string | null;
   discount?: number;
   discountType?: 'percentage' | 'fixed' | 'none';
 };
@@ -50,6 +51,10 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
     const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'yearly'>(initialBillingPeriod);
     const [showPassword, setShowPassword] = useState(false);
     const [licenseCounts, setLicenseCounts] = useState<number>(initialLicenseCount ?? 20);
+    // 2026-12-14: Orixs plans (plan_key set) have one flat price for the whole company, up to the plan's employee
+    // limit; master charges that flat price. Only older per-licence plans multiply the price by a licence count.
+    const isCompanyPlan = Boolean(selectedPlan?.planKey);
+    const billedUnits = isCompanyPlan ? 1 : licenseCounts;
     const [totalPlanAmount,setTotalPlanAmount] = useState<number>(0);
     const selectedKey = selectedTab || billingPeriod;
     // licenseCounts[selectedKey]
@@ -68,7 +73,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
         adminEmail:"",
         adminPassword:"",
         startDate: todayStr,
-        amount: (Number(selectedPlan?.price) * licenseCounts).toString(),
+        amount: (Number(selectedPlan?.price) * (selectedPlan?.planKey ? 1 : licenseCounts)).toString(),
         planType:selectedPlan?.planType,
         companyName:"",
         planId:selectedPlan?.planId,
@@ -207,7 +212,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
     const handleLicenseCountChange = (value: string) => {
       
         const unitPrice = Number(selectedPlan?.price) || 0;
-        const totalAmount = unitPrice * licenseCounts;
+        const totalAmount = unitPrice * billedUnits;
         setLicenseCounts(Number(value) || 1);
         setPricingFormData((prev) => ({
             ...prev,
@@ -271,7 +276,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
       discountType == 'percent'
         ? `${discount}% OFF`
         : discountType === 'value'
-        ?`${symbol}${discount * licenseCounts} Discount`
+        ?`${symbol}${discount * licenses} Discount`
         : null;
 
     return (
@@ -471,7 +476,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
         self_hosting_domain: "", // optional/custom field
         cname: "", // optional/custom field
         currency:currency,
-        licenses_limit: licenseCounts,
+        licenses_limit: isCompanyPlan ? (Number(selectedPlan?.maxUserLimit) || 1) : licenseCounts,
         start_date: pricingFormData.startDate,
         allow_free_trial: 1,
         admin_name: pricingFormData.adminName,
@@ -499,12 +504,12 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
         if(billingPeriod == 'yearly' && selectedPlan){
             const {price,discount,discountType} = selectedPlan;
             const yearlyPrice = getDiscountedYearlyPriceV2(Number(price),discount,discountType) as number;
-            setTotalPlanAmount(yearlyPrice * licenseCounts)
+            setTotalPlanAmount(yearlyPrice * billedUnits)
         } else if(billingPeriod == 'monthly' && selectedPlan){
             const {price} = selectedPlan;
-            setTotalPlanAmount(Number(price) * licenseCounts);
+            setTotalPlanAmount(Number(price) * billedUnits);
         }
-    },[billingPeriod,selectedPlan,licenseCounts]);
+    },[billingPeriod,selectedPlan,billedUnits]);
     
     const timezoneMappings = {
         'Asia/Kolkata': t('timezones.Asia/Kolkata'),
@@ -556,6 +561,14 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                         <div>
                         <h3 className="text-base sm:text-lg font-semibold text-purple-700">{selectedPlan?.title}</h3>
+                        {isCompanyPlan ? (
+                            <div className="mt-1 text-sm text-gray-600">
+                                {Number(selectedPlan?.maxUserLimit) > 0 && (
+                                    <div className="font-semibold text-gray-700">{t('upToEmployees', { count: Number(selectedPlan?.maxUserLimit) })}</div>
+                                )}
+                                <div>{t('companyPrice')}</div>
+                            </div>
+                        ) : (<>
                         <div className="flex items-center gap-2 mt-1">
                             <div className="flex items-center gap-2 mt-1">
                             <div className="relative flex items-center">
@@ -613,10 +626,11 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                             <div className="text-sm text-gray-600 mt-2">
                                 {t('maxLicense')} {selectedPlan?.maxUserLimit}
                             </div>
+                        </>)}
                         </div>
                         <div className="text-end">
                         <div className="text-xl sm:text-2xl font-bold text-purple-700">
-                            {formatPrice(selectedPlan, currencyData[currency].symbol, billingPeriod, licenseCounts)}
+                            {formatPrice(selectedPlan, currencyData[currency].symbol, billingPeriod, billedUnits)}
                         </div>
                         {/* <div className="text-xs sm:text-sm text-gray-600">
                             {formatPerLicenseText(selectedPlan, currencyData[currency].symbol, billingPeriod)}

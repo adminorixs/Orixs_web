@@ -155,6 +155,8 @@
       "pincodeZA": "Postal code must be a 4-digit number in South Africa.",
       "unsupportedCountry": "Unsupported country.",
       "pincodeValid": "Valid pincode."
-    }
+    },
+    "upToEmployees": "Up to {count} employees",
+    "companyPrice": "One price for your whole company, no per-user fees."
   }
 }

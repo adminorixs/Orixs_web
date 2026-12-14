@@ -1,0 +1,118 @@
+{
+  "metaTitle": "Contact sales | Orixs",
+  "metaDescription": "Tell us what your company needs and the Orixs sales team will contact you with a tailored plan.",
+  "eyebrow": "Contact sales",
+  "title": "Let's build the right plan for your business",
+  "lead": "Tell us what you need and how to reach you. A member of our sales team will contact you with a plan and a quote that fit your company.",
+  "planChip": "Plan: {plan}",
+  "plans": {
+    "starter": "Starter",
+    "growth": "Growth",
+    "enterprise": "Enterprise"
+  },
+  "next": {
+    "title": "What happens next",
+    "review": {
+      "title": "We read your request",
+      "body": "Our sales team looks at the modules you picked and the size of your team."
+    },
+    "contact": {
+      "title": "We contact you",
+      "body": "Usually within one working day, by email, phone or WhatsApp, as you prefer."
+    },
+    "quote": {
+      "title": "You get a tailored plan",
+      "body": "A demo of the parts you need and a quote for your company."
+    }
+  },
+  "emailInstead": "Prefer email? Write to",
+  "optional": "(optional)",
+  "select": "Select…",
+  "needs": {
+    "title": "What do you need?",
+    "hint": "Pick everything you would like to use. You can change this later.",
+    "items": {
+      "crm": { "label": "CRM and sales", "hint": "Leads, clients, deals and follow-ups" },
+      "finance": { "label": "Finance and invoicing", "hint": "Invoices, estimates, payments and expenses" },
+      "people": { "label": "People and HR", "hint": "Employees, attendance, leave and documents" },
+      "payroll": { "label": "Payroll", "hint": "Salaries, payslips and deductions" },
+      "recruitment": { "label": "Recruitment", "hint": "Jobs, candidates and interviews" },
+      "work_center": { "label": "Projects and tasks", "hint": "Projects, tasks, timesheets and boards" },
+      "procurement": { "label": "Procurement and tenders", "hint": "Purchase requests, suppliers and tenders" },
+      "marketplace": { "label": "Marketplace and online stores", "hint": "Products, orders and online selling" },
+      "help_desk": { "label": "Help desk and support tickets", "hint": "Tickets, agents and replies" },
+      "communication": { "label": "Team chat and meetings", "hint": "Messages, notices and meetings" },
+      "ai_copilot": { "label": "AI Copilot and automation", "hint": "Ask, create and automate with AI" },
+      "travel": { "label": "Travel planning and booking", "hint": "Trips, bookings and travel requests" },
+      "integrations": { "label": "Integrations and API", "hint": "Connect Orixs to your other tools" },
+      "data_migration": { "label": "Data migration and setup help", "hint": "Move your data and set up your account" }
+    }
+  },
+  "company": {
+    "title": "About your company",
+    "name": "Company name",
+    "country": "Country",
+    "size": "Number of employees",
+    "sizes": {
+      "1-10": "1–10 employees",
+      "11-30": "11–30 employees",
+      "31-50": "31–50 employees",
+      "51-100": "51–100 employees",
+      "101-250": "101–250 employees",
+      "251-500": "251–500 employees",
+      "501-1000": "501–1,000 employees",
+      "1000+": "More than 1,000 employees"
+    }
+  },
+  "details": {
+    "title": "Your details",
+    "name": "Full name",
+    "jobTitle": "Job title",
+    "email": "Work email",
+    "phone": "Phone number",
+    "phoneCode": "Country code"
+  },
+  "contact": {
+    "title": "How should we contact you?",
+    "methods": {
+      "email": "Email",
+      "phone": "Phone call",
+      "whatsapp": "WhatsApp"
+    },
+    "time": "Best time to reach you",
+    "times": {
+      "any": "Any time",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    }
+  },
+  "message": {
+    "label": "Anything else we should know?",
+    "placeholder": "For example: the number of branches, the tools you use today, or when you would like to start."
+  },
+  "consent": "I agree that Orixs may contact me about this request and store my details as described in the <privacy>privacy policy</privacy>.",
+  "submit": "Send to sales",
+  "sending": "Sending…",
+  "errors": {
+    "required": "Please fill this in.",
+    "requirements": "Please pick at least one thing you need.",
+    "email": "Please enter a valid email address.",
+    "phone": "Please enter a valid phone number (5 to 15 digits).",
+    "consent": "Please agree so that we can contact you.",
+    "invalid": "Please check this field.",
+    "throttled": "You have sent several requests in a short time. Please wait a minute and try again, or write to sales@orixs.io.",
+    "failed": "We could not send your request just now. Please try again, or write to sales@orixs.io."
+  },
+  "success": {
+    "title": "Thank you, {name}!",
+    "body": {
+      "email": "Your request has reached our sales team. We will email you soon, usually within one working day.",
+      "phone": "Your request has reached our sales team. We will call you soon, usually within one working day.",
+      "whatsapp": "Your request has reached our sales team. We will message you on WhatsApp soon, usually within one working day."
+    },
+    "reference": "Your reference:",
+    "backToPricing": "Back to pricing",
+    "home": "Go to the home page"
+  }
+}

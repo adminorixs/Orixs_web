@@ -10,6 +10,7 @@ import payment from './payment.json';
 import copilot from './copilot.json';
 import features from './features.json';
 import docs from './docs.json';
+import contactSales from './contactSales.json';
 
 const messages = {
   Meta: meta,
@@ -23,6 +24,7 @@ const messages = {
   Copilot: copilot,
   Features: features,
   Docs: docs,
+  ContactSales: contactSales,
 };
 
 export default messages;
