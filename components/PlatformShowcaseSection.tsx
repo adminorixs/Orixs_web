@@ -22,9 +22,6 @@ export function PlatformShowcaseSection() {
               {t('signUp')}
               <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
             </Link>
-            <Link href="/pricing" className="inline-flex h-12 items-center justify-center rounded-md border border-[#017f58] bg-white px-5 text-base font-semibold text-[#017f58] transition-colors hover:bg-[#e6f5ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17405f]">
-              {t('seePlans')}
-            </Link>
             <Link href="/#how-it-works" className="inline-flex h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-5 text-base font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17405f]">
               {t('seeHow')}
             </Link>
