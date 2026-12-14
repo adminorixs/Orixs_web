@@ -51,6 +51,7 @@ export function convertApiToPricingData(
         price,
         planType: plan.plan_type,
         planId: plan.id,
+        planKey: plan.plan_key ?? null,
         features: plan.feature,
         cta:'Get Started',
         highlight: index === 1,

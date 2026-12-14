@@ -127,6 +127,8 @@ export interface PricingPlan {
   description?: string;
   currency_code:string;
   maxUserLimit?:number | null;
+  /** Set for Orixs subscription plans (starter, growth, enterprise): one flat price per company, no licences. */
+  planKey?: string | null;
   recommended?:string | null;
   freeTrial: boolean;
   trialDays: number;
@@ -155,6 +157,7 @@ export interface Plan {
 
   ai_credits_limit: number | null;
   max_user_limit: number | null;
+  plan_key?: string | null;
 
   free_trial: number;           // 1 or 0
   free_trial_ai_credits_limit: number;           // 1 or 0

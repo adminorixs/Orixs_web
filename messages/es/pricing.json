@@ -155,6 +155,8 @@
       "pincodeZA": "El código postal debe ser un número de 4 dígitos en Sudáfrica.",
       "unsupportedCountry": "País no compatible.",
       "pincodeValid": "Código postal válido."
-    }
+    },
+    "upToEmployees": "Hasta {count} empleados",
+    "companyPrice": "Un solo precio para toda su empresa, sin cargos por usuario."
   }
 }

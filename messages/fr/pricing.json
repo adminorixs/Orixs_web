@@ -155,6 +155,8 @@
       "pincodeZA": "Le code postal doit comporter 4 chiffres en Afrique du Sud.",
       "unsupportedCountry": "Pays non pris en charge.",
       "pincodeValid": "Code postal valide."
-    }
+    },
+    "upToEmployees": "Jusqu'à {count} employés",
+    "companyPrice": "Un seul prix pour toute votre entreprise, sans frais par utilisateur."
   }
 }
