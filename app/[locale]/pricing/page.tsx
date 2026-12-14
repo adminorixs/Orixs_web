@@ -19,6 +19,7 @@ import PageLoader from '@/components/loader/PageLoader';
 import { PricingPlan } from '@/lib/interface/pricing';
 import { copilotEventBus } from '@/lib/copilot/eventBus';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 // Define types
 // interface PricingPlan {
 //   maxUserLimit: any;
@@ -879,10 +880,14 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                   )}
 
                   {isContact ? (
-                    <a href="mailto:sales@orixs.io" className={ctaClass} onClick={(e) => e.stopPropagation()}>
+                    <Link
+                      href={`/contact-sales?plan=enterprise&currency=${currency[activeTab]}&source=pricing`}
+                      className={ctaClass}
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       {t('contactSales')}
                       <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
-                    </a>
+                    </Link>
                   ) : (
                     <button
                       type="button"

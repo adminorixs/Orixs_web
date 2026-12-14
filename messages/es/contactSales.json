@@ -1,0 +1,118 @@
+{
+  "metaTitle": "Contactar con ventas | Orixs",
+  "metaDescription": "Cuéntenos qué necesita su empresa y el equipo de ventas de Orixs le contactará con un plan a medida.",
+  "eyebrow": "Contactar con ventas",
+  "title": "Creemos el plan adecuado para su empresa",
+  "lead": "Díganos qué necesita y cómo contactarle. Un miembro de nuestro equipo de ventas le contactará con un plan y un presupuesto adaptados a su empresa.",
+  "planChip": "Plan: {plan}",
+  "plans": {
+    "starter": "Starter",
+    "growth": "Growth",
+    "enterprise": "Enterprise"
+  },
+  "next": {
+    "title": "Qué pasa después",
+    "review": {
+      "title": "Leemos su solicitud",
+      "body": "Nuestro equipo de ventas revisa los módulos que eligió y el tamaño de su equipo."
+    },
+    "contact": {
+      "title": "Le contactamos",
+      "body": "Normalmente en un día hábil, por correo, teléfono o WhatsApp, como prefiera."
+    },
+    "quote": {
+      "title": "Recibe un plan a medida",
+      "body": "Una demostración de lo que necesita y un presupuesto para su empresa."
+    }
+  },
+  "emailInstead": "¿Prefiere el correo? Escriba a",
+  "optional": "(opcional)",
+  "select": "Seleccione…",
+  "needs": {
+    "title": "¿Qué necesita?",
+    "hint": "Elija todo lo que le gustaría usar. Puede cambiarlo más adelante.",
+    "items": {
+      "crm": { "label": "CRM y ventas", "hint": "Prospectos, clientes, oportunidades y seguimientos" },
+      "finance": { "label": "Finanzas y facturación", "hint": "Facturas, presupuestos, pagos y gastos" },
+      "people": { "label": "Personas y RR. HH.", "hint": "Empleados, asistencia, ausencias y documentos" },
+      "payroll": { "label": "Nómina", "hint": "Salarios, recibos y deducciones" },
+      "recruitment": { "label": "Selección de personal", "hint": "Ofertas, candidatos y entrevistas" },
+      "work_center": { "label": "Proyectos y tareas", "hint": "Proyectos, tareas, partes de horas y tableros" },
+      "procurement": { "label": "Compras y licitaciones", "hint": "Solicitudes de compra, proveedores y licitaciones" },
+      "marketplace": { "label": "Marketplace y tiendas en línea", "hint": "Productos, pedidos y venta en línea" },
+      "help_desk": { "label": "Soporte y tickets", "hint": "Tickets, agentes y respuestas" },
+      "communication": { "label": "Chat de equipo y reuniones", "hint": "Mensajes, avisos y reuniones" },
+      "ai_copilot": { "label": "AI Copilot y automatización", "hint": "Pregunte, cree y automatice con IA" },
+      "travel": { "label": "Planificación y reserva de viajes", "hint": "Viajes, reservas y solicitudes de viaje" },
+      "integrations": { "label": "Integraciones y API", "hint": "Conecte Orixs con sus otras herramientas" },
+      "data_migration": { "label": "Migración de datos y puesta en marcha", "hint": "Traslade sus datos y configure su cuenta" }
+    }
+  },
+  "company": {
+    "title": "Sobre su empresa",
+    "name": "Nombre de la empresa",
+    "country": "País",
+    "size": "Número de empleados",
+    "sizes": {
+      "1-10": "1–10 empleados",
+      "11-30": "11–30 empleados",
+      "31-50": "31–50 empleados",
+      "51-100": "51–100 empleados",
+      "101-250": "101–250 empleados",
+      "251-500": "251–500 empleados",
+      "501-1000": "501–1.000 empleados",
+      "1000+": "Más de 1.000 empleados"
+    }
+  },
+  "details": {
+    "title": "Sus datos",
+    "name": "Nombre completo",
+    "jobTitle": "Cargo",
+    "email": "Correo de trabajo",
+    "phone": "Teléfono",
+    "phoneCode": "Prefijo del país"
+  },
+  "contact": {
+    "title": "¿Cómo prefiere que le contactemos?",
+    "methods": {
+      "email": "Correo",
+      "phone": "Llamada",
+      "whatsapp": "WhatsApp"
+    },
+    "time": "Mejor momento para contactarle",
+    "times": {
+      "any": "Cualquier momento",
+      "morning": "Mañana",
+      "afternoon": "Tarde",
+      "evening": "Noche"
+    }
+  },
+  "message": {
+    "label": "¿Algo más que debamos saber?",
+    "placeholder": "Por ejemplo: el número de sedes, las herramientas que usa hoy o cuándo le gustaría empezar."
+  },
+  "consent": "Acepto que Orixs me contacte sobre esta solicitud y guarde mis datos según la <privacy>política de privacidad</privacy>.",
+  "submit": "Enviar a ventas",
+  "sending": "Enviando…",
+  "errors": {
+    "required": "Complete este campo.",
+    "requirements": "Elija al menos una cosa que necesite.",
+    "email": "Introduzca un correo electrónico válido.",
+    "phone": "Introduzca un teléfono válido (de 5 a 15 dígitos).",
+    "consent": "Acepte para que podamos contactarle.",
+    "invalid": "Revise este campo.",
+    "throttled": "Ha enviado varias solicitudes en poco tiempo. Espere un minuto y vuelva a intentarlo, o escriba a sales@orixs.io.",
+    "failed": "No pudimos enviar su solicitud ahora. Vuelva a intentarlo o escriba a sales@orixs.io."
+  },
+  "success": {
+    "title": "¡Gracias, {name}!",
+    "body": {
+      "email": "Su solicitud ha llegado a nuestro equipo de ventas. Le escribiremos pronto, normalmente en un día hábil.",
+      "phone": "Su solicitud ha llegado a nuestro equipo de ventas. Le llamaremos pronto, normalmente en un día hábil.",
+      "whatsapp": "Su solicitud ha llegado a nuestro equipo de ventas. Le escribiremos por WhatsApp pronto, normalmente en un día hábil."
+    },
+    "reference": "Su referencia:",
+    "backToPricing": "Volver a precios",
+    "home": "Ir a la página de inicio"
+  }
+}
