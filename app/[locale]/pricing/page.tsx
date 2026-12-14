@@ -10,6 +10,7 @@ import { usePricing } from '@/hooks/api/usePricing';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { handlePricing } from '@/lib/api/tanstack/pricingApi';
 import PricingForm from '@/components/form/pricingForm';
+import PlanIncludes from '@/components/pricing/PlanIncludes';
 import Modal from '@/components/modal/modal';
 import { convertApiToPricingData } from '@/lib/utils/convertApiToPricingData';
 import { PlatformPricing } from '@/lib/interface/pricing';
@@ -828,6 +829,8 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
               const features = Array.isArray(plan.features)
                 ? plan.features.filter((feature): feature is string => typeof feature === 'string' && feature.trim() !== '')
                 : [];
+              // 2026-12-14: Orixs plans list every limit and module from master; older plans keep the chips and features.
+              const limitRows = Array.isArray(plan.limitRows) && plan.limitRows.length > 0 ? plan.limitRows : null;
               const muted = featured ? 'text-slate-300' : 'text-slate-500';
               const chipClass = `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
                 featured ? 'bg-white/10 text-slate-100' : 'bg-[#e6f5ef] text-[#17405f]'
@@ -903,7 +906,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                     </button>
                   )}
 
-                  {plan.maxUserLimit || plan.aiCreditsLimit ? (
+                  {!limitRows && (plan.maxUserLimit || plan.aiCreditsLimit) ? (
                     <div className="mt-5 flex flex-wrap gap-2">
                       {plan.maxUserLimit ? (
                         <span className={chipClass}>
@@ -922,7 +925,9 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
 
                   <div className={`my-6 h-px ${featured ? 'bg-white/10' : 'bg-slate-200'}`} />
 
-                  {features.length > 0 ? (
+                  {limitRows ? (
+                    <PlanIncludes limits={limitRows} modules={plan.moduleRows} featured={featured} freeTrial={plan.freeTrial} />
+                  ) : features.length > 0 ? (
                     <div className="flex-grow">
                       <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${featured ? 'text-[#b9ebd5]' : 'text-[#1f567d]'}`}>{t('featuresTitle')}</p>
                       <ul className="mt-4 space-y-3 text-sm">
@@ -943,7 +948,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                     </div>
                   )}
 
-                  {plan.freeTrial && (plan.freeTrialUserLimit || plan.freeTrialAiCreditLimit) ? (
+                  {!limitRows && plan.freeTrial && (plan.freeTrialUserLimit || plan.freeTrialAiCreditLimit) ? (
                     <div className={`mt-6 rounded-2xl p-4 text-xs ${featured ? 'bg-white/5 text-slate-200' : 'bg-[#f8fbfc] text-slate-600'}`}>
                       <p className="font-semibold">{t('trial.includes')}</p>
                       <div className="mt-2 flex flex-wrap gap-4">

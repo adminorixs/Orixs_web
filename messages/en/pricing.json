@@ -158,5 +158,54 @@
     },
     "upToEmployees": "Up to {count} employees",
     "companyPrice": "One price for your whole company, no per-user fees."
+  },
+  "planLimits": {
+    "title": "What's included",
+    "groups": {
+      "team": "Team",
+      "sales": "Sales",
+      "finance": "Finance",
+      "work": "Work",
+      "commerce": "Commerce",
+      "ai": "AI"
+    },
+    "resources": {
+      "employees": "Employees",
+      "job_postings": "Open job postings",
+      "leads": "Leads",
+      "clients": "Clients",
+      "estimates": "Estimates",
+      "proposals": "Proposals",
+      "contracts": "Contracts",
+      "products": "Products and services",
+      "invoices": "Invoices",
+      "expenses": "Expenses",
+      "purchase_orders": "Purchase orders",
+      "cost_centers": "Cost centers",
+      "tasks": "Tasks",
+      "tickets": "Support tickets",
+      "orders": "Sales orders",
+      "stores": "Connected online stores",
+      "ai_credits": "AI credits",
+      "ai_automations": "Active AI automations"
+    },
+    "upTo": "Up to {count}",
+    "perMonth": "{count} / month",
+    "unlimited": "Unlimited",
+    "none": "Not included",
+    "modulesTitle": "Modules",
+    "notIncluded": "Not included",
+    "modules": {
+      "commerce": "Commerce (online stores)",
+      "procurement": "Procurement",
+      "travelplanner": "Travel Planner",
+      "support": "Support tickets",
+      "events": "Events and calendar",
+      "noticeboard": "Notice board",
+      "chat": "Chat",
+      "connectors": "Connectors"
+    },
+    "trialTitle": "Free trial limits",
+    "trialModulesOff": "Not in the free trial: {modules}"
   }
 }

@@ -158,5 +158,54 @@
     },
     "upToEmployees": "Jusqu'à {count} employés",
     "companyPrice": "Un seul prix pour toute votre entreprise, sans frais par utilisateur."
+  },
+  "planLimits": {
+    "title": "Ce qui est inclus",
+    "groups": {
+      "team": "Équipe",
+      "sales": "Ventes",
+      "finance": "Finance",
+      "work": "Travail",
+      "commerce": "Commerce",
+      "ai": "IA"
+    },
+    "resources": {
+      "employees": "Employés",
+      "job_postings": "Offres d'emploi ouvertes",
+      "leads": "Prospects",
+      "clients": "Clients",
+      "estimates": "Devis",
+      "proposals": "Propositions",
+      "contracts": "Contrats",
+      "products": "Produits et services",
+      "invoices": "Factures",
+      "expenses": "Dépenses",
+      "purchase_orders": "Bons de commande",
+      "cost_centers": "Centres de coûts",
+      "tasks": "Tâches",
+      "tickets": "Tickets de support",
+      "orders": "Commandes clients",
+      "stores": "Boutiques en ligne connectées",
+      "ai_credits": "Crédits IA",
+      "ai_automations": "Automatisations IA actives"
+    },
+    "upTo": "Jusqu'à {count}",
+    "perMonth": "{count} / mois",
+    "unlimited": "Illimité",
+    "none": "Non inclus",
+    "modulesTitle": "Modules",
+    "notIncluded": "Non inclus",
+    "modules": {
+      "commerce": "Commerce (boutiques en ligne)",
+      "procurement": "Achats",
+      "travelplanner": "Planificateur de voyages",
+      "support": "Tickets de support",
+      "events": "Événements et calendrier",
+      "noticeboard": "Tableau d'affichage",
+      "chat": "Chat",
+      "connectors": "Connecteurs"
+    },
+    "trialTitle": "Limites de l'essai gratuit",
+    "trialModulesOff": "Non inclus pendant l'essai gratuit : {modules}"
   }
 }
