@@ -140,6 +140,8 @@ export interface PricingPlan {
   /** 2026-12-14: every limit and module of an Orixs plan (null for older per-licence plans). */
   limitRows?: PlanLimitRow[] | null;
   moduleRows?: PlanModuleRow[] | null;
+  /** 2026-12-18: add-ons this plan can buy on top (null for older per-licence plans). */
+  addonRows?: PlanAddonRow[] | null;
 }
 
 /** One Orixs plan limit from master: null = unlimited; trial_limit only when the plan has a free trial. */
@@ -158,6 +160,20 @@ export interface PlanModuleRow {
   label: string;
   included: boolean;
   trial_included: boolean | null;
+}
+
+/**
+ * 2026-12-18: something an Orixs plan can buy on top: more of one limit (unit = how much one adds) or a module the
+ * plan leaves out. prices = monthly price of one unit per currency; a currency missing here is not sold.
+ */
+export interface PlanAddonRow {
+  key: string;
+  kind: 'limit' | 'module';
+  target: string;
+  label: string;
+  unit: number | null;
+  prices: Record<string, number>;
+  plan_keys: string[];
 }
 
 export interface Plan {
@@ -182,6 +198,7 @@ export interface Plan {
   plan_key?: string | null;
   limits?: PlanLimitRow[] | null;     // 2026-12-14: Orixs plans only
   modules?: PlanModuleRow[] | null;   // 2026-12-14: Orixs plans only
+  addons?: PlanAddonRow[] | null;     // 2026-12-18: Orixs plans only
 
   free_trial: number;           // 1 or 0
   free_trial_ai_credits_limit: number;           // 1 or 0
