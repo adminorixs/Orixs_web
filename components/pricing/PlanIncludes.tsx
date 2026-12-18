@@ -16,11 +16,14 @@ export default function PlanIncludes({
   modules,
   featured,
   freeTrial,
+  addonTargets = [],
 }: {
   limits: PlanLimitRow[];
   modules: PlanModuleRow[] | null | undefined;
   featured: boolean;
   freeTrial: boolean;
+  /** 2026-12-18: limits this plan can buy more of; a limit of 0 then reads "Add-on" instead of "Not included". */
+  addonTargets?: string[];
 }) {
   const t = useTranslations('Pricing.planLimits');
   const locale = useLocale();
@@ -29,9 +32,10 @@ export default function PlanIncludes({
   const name = (row: PlanLimitRow) => (t.has(`resources.${row.key}`) ? t(`resources.${row.key}`) : row.label);
   const moduleName = (row: PlanModuleRow) => (t.has(`modules.${row.key}`) ? t(`modules.${row.key}`) : row.label);
   const groupName = (group: string) => (t.has(`groups.${group}`) ? t(`groups.${group}`) : group);
-  const value = (row: PlanLimitRow, limit: number | null) => {
+  // A trial cannot buy add-ons, so only the plan's own values offer one.
+  const value = (row: PlanLimitRow, limit: number | null, trial = false) => {
     if (limit === null || limit === undefined) return t('unlimited');
-    if (limit === 0) return t('none');
+    if (limit === 0) return !trial && addonTargets.includes(row.key) ? t('addon') : t('none');
     return row.type === 'monthly' ? t('perMonth', { count: number.format(limit) }) : t('upTo', { count: number.format(limit) });
   };
 
@@ -101,7 +105,7 @@ export default function PlanIncludes({
             {trialRows.map((row) => (
               <div key={row.key} className="flex items-baseline justify-between gap-2">
                 <dt>{name(row)}</dt>
-                <dd className="shrink-0 font-semibold">{value(row, row.trial_limit)}</dd>
+                <dd className="shrink-0 font-semibold">{value(row, row.trial_limit, true)}</dd>
               </div>
             ))}
           </dl>

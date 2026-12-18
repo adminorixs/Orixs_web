@@ -54,6 +54,7 @@ export function convertApiToPricingData(
         planKey: plan.plan_key ?? null,
         limitRows: Array.isArray(plan.limits) ? plan.limits : null,
         moduleRows: Array.isArray(plan.modules) ? plan.modules : null,
+        addonRows: Array.isArray(plan.addons) ? plan.addons : null,
         features: plan.feature,
         cta:'Get Started',
         highlight: index === 1,

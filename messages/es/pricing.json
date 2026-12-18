@@ -206,6 +206,16 @@
       "connectors": "Conectores"
     },
     "trialTitle": "Límites de la prueba gratuita",
-    "trialModulesOff": "No incluido en la prueba gratuita: {modules}"
+    "trialModulesOff": "No incluido en la prueba gratuita: {modules}",
+    "addon": "Complemento"
+  },
+  "planAddons": {
+    "title": "Complementos",
+    "subtitle": "¿Necesitas más de algo? Añádelo a un plan de pago sin pasar a un plan mayor.",
+    "unit": "+{count} {label}",
+    "module": "Módulo {module}",
+    "perMonth": "/ mes",
+    "plans": "En {plans}",
+    "note": "Precios mensuales en {currency}. Los complementos se compran en la página de Facturación de un plan de pago: solo pagas los días que faltan hasta que se renueve el plan y luego se renuevan con él. Puedes detener uno en cualquier momento."
   }
 }

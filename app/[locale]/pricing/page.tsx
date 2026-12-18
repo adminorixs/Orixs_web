@@ -11,6 +11,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { handlePricing } from '@/lib/api/tanstack/pricingApi';
 import PricingForm from '@/components/form/pricingForm';
 import PlanIncludes from '@/components/pricing/PlanIncludes';
+import PlanAddons from '@/components/pricing/PlanAddons';
 import Modal from '@/components/modal/modal';
 import { convertApiToPricingData } from '@/lib/utils/convertApiToPricingData';
 import { PlatformPricing } from '@/lib/interface/pricing';
@@ -926,7 +927,13 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                   <div className={`my-6 h-px ${featured ? 'bg-white/10' : 'bg-slate-200'}`} />
 
                   {limitRows ? (
-                    <PlanIncludes limits={limitRows} modules={plan.moduleRows} featured={featured} freeTrial={plan.freeTrial} />
+                    <PlanIncludes
+                      limits={limitRows}
+                      modules={plan.moduleRows}
+                      featured={featured}
+                      freeTrial={plan.freeTrial}
+                      addonTargets={(plan.addonRows ?? []).filter((a) => a.kind === 'limit' && a.prices?.[currency[activeTab]] > 0).map((a) => a.target)}
+                    />
                   ) : features.length > 0 ? (
                     <div className="flex-grow">
                       <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${featured ? 'text-[#b9ebd5]' : 'text-[#1f567d]'}`}>{t('featuresTitle')}</p>
@@ -972,6 +979,8 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
             })}
           </div>
         )}
+        {/* 2026-12-18: add-ons a paid plan can buy on top, priced per month in the chosen currency. */}
+        {visiblePlans.length > 0 ? <PlanAddons plans={visiblePlans} currency={currency[activeTab]} symbol={currencySymbol} /> : null}
       </section>
       <FooterSection />
       {/* Modal for Business Details Form */}
