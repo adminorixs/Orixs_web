@@ -212,10 +212,11 @@
   "planAddons": {
     "title": "Complementos",
     "subtitle": "¿Necesitas más de algo? Añádelo a un plan de pago sin pasar a un plan mayor.",
+    "lengths": "Cómpralos de 1 a 12 meses. 12 meses cuestan 10.",
     "unit": "+{count} {label}",
     "module": "Módulo {module}",
     "perMonth": "/ mes",
     "plans": "En {plans}",
-    "note": "Precios mensuales en {currency}. Los complementos se compran en la página de Facturación de un plan de pago: solo pagas los días que faltan hasta que se renueve el plan y luego se renuevan con él. Puedes detener uno en cualquier momento."
+    "note": "Precios mensuales en {currency}. Los complementos se compran, y se amplían antes de que terminen, en la página de Facturación de un plan de pago. Solo cuentan mientras tu plan esté pagado."
   }
 }

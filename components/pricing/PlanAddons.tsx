@@ -8,6 +8,7 @@ import { PlanAddonRow, PricingPlan } from '@/lib/interface/pricing';
  * 2026-12-18: add-ons under the plan cards. A paid Orixs plan can buy more of one limit (+1 connected store, +500
  * products...) or a module it leaves out, for a monthly price per unit set on master (Plans > Add-on prices). Each
  * row says which plans can buy it. Only add-ons with a price in the chosen currency are listed.
+ * 2026-12-21: customers choose 1 to 12 months (12 cost 10) and extend an add-on from the app's Billing page.
  */
 export default function PlanAddons({ plans, currency, symbol }: { plans: PricingPlan[]; currency: string; symbol: string }) {
   const t = useTranslations('Pricing.planAddons');
@@ -43,6 +44,7 @@ export default function PlanAddons({ plans, currency, symbol }: { plans: Pricing
       <div className="text-center">
         <h2 className="text-2xl font-semibold text-[#102a3f] sm:text-3xl">{t('title')}</h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-500 sm:text-base">{t('subtitle')}</p>
+        <p className="mx-auto mt-3 inline-block rounded-full bg-[#e8f6f0] px-4 py-1 text-sm font-medium text-[#017f58]">{t('lengths')}</p>
       </div>
       <ul className="mt-8 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         {Array.from(rows.values()).map(({ addon, price, plans: planNames }) => (
