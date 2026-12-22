@@ -212,10 +212,11 @@
   "planAddons": {
     "title": "Options",
     "subtitle": "Besoin de plus d'une seule chose ? Ajoutez-la à un forfait payant sans passer à un forfait supérieur.",
+    "lengths": "Achetez-les pour 1 à 12 mois. 12 mois coûtent 10.",
     "unit": "+{count} {label}",
     "module": "Module {module}",
     "perMonth": "/ mois",
     "plans": "Avec {plans}",
-    "note": "Prix mensuels en {currency}. Les options s'achètent sur la page Facturation d'un forfait payant : vous ne payez que les jours restants jusqu'au renouvellement, puis elles se renouvellent avec le forfait. Vous pouvez en arrêter une à tout moment."
+    "note": "Prix mensuels en {currency}. Les options s'achètent, et se prolongent avant leur fin, sur la page Facturation d'un forfait payant. Elles ne comptent que tant que votre forfait est payé."
   }
 }

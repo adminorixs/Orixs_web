@@ -212,10 +212,11 @@
   "planAddons": {
     "title": "Add-ons",
     "subtitle": "Need more of one thing? Add it to a paid plan without moving to a bigger plan.",
+    "lengths": "Buy for 1 to 12 months. 12 months cost 10.",
     "unit": "+{count} {label}",
     "module": "{module} module",
     "perMonth": "/ month",
     "plans": "On {plans}",
-    "note": "Prices per month in {currency}. Add-ons are bought on the Billing page of a paid plan: you pay only for the days left until your plan renews, then they renew with it. Stop one at any time."
+    "note": "Prices per month in {currency}. Add-ons are bought, and extended before they end, on the Billing page of a paid plan. They count only while your plan is paid."
   }
 }
