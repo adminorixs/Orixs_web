@@ -21,7 +21,7 @@ const openNavigationMap = navigationMap
   .filter((entry) => !CLOSED_ROUTES.includes(entry.route))
   .map((entry) =>
     entry.route === '/pricing'
-      ? { ...entry, description: 'Shows Orixs pricing in USD or ZAR, monthly or yearly, with plan cards from the live Master API.' }
+      ? { ...entry, description: 'Shows Orixs pricing in USD or INR, monthly or yearly, with plan cards from the live Master API.' }
       : entry,
   );
 

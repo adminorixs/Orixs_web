@@ -444,10 +444,11 @@ const boxDimensions: Record<TabKey, string> = {
 
 const currencies = [
   { value: 'USD', label: 'USD ($)' },
-  // 2026-12-13: Orixs plans are priced in USD and ZAR only (master config('subscription.currencies')).
-  // { value: 'INR', label: 'INR (₹)' },
+  // Orixs plans are priced in the currencies master sells (config('subscription.currencies')): USD and ZAR from
+  // 2026-12-13, USD and INR from 2026-12-22 (ZAR switched off for now).
+  { value: 'INR', label: 'INR (₹)' },
   // { value: 'GBP', label: 'GBP (£)' },
-  { value: 'ZAR', label: 'ZAR (R)' },
+  // { value: 'ZAR', label: 'ZAR (R)' },
 ];
 
 export default function PricingPage() {
