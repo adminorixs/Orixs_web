@@ -550,10 +550,15 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
     return(
         <>
                 {/* 2026-12-22: the form is a page of its own (/pricing/sign-up), no longer a popup, so it no longer
-                    scrolls inside a 90vh box on phones and has no close (x) button; Cancel goes back to pricing. */}
+                    scrolls inside a 90vh box on phones and has no close (x) button; Cancel goes back to pricing.
+                    2026-12-22: this is a sign-up form, not a login. Browsers saw "email + password" and filled in the
+                    visitor's saved login (their own email and password). The email fields are now autoComplete="off"
+                    and the admin password "new-password", so a browser leaves them empty and at most offers to
+                    suggest a new password; saved logins are offered only on login pages. */}
                 <form
                     onSubmit={handleSubmit}
                     ref={formRef}
+                    autoComplete="off"
                     className="bg-white rounded-2xl shadow-xl p-5 sm:p-8 w-full max-w-6xl mx-auto relative"
                 >
                     <h2 className="text-xl sm:text-2xl font-bold mb-4 text-gray-800">{t('title')}</h2>
@@ -685,7 +690,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label htmlFor="companyEmail" className="block font-medium mb-1">{t('companyEmail')}<span className="text-red-500">*</span></label>
-                        <input id="companyEmail" type='email' onChange={handleInputChange} name='companyEmail' value={pricingFormData.companyEmail} className="w-full border rounded px-3 py-2" placeholder={t('companyEmail')} required />
+                        <input id="companyEmail" type='email' onChange={handleInputChange} name='companyEmail' value={pricingFormData.companyEmail} className="w-full border rounded px-3 py-2" placeholder={t('companyEmail')} autoComplete="off" required />
                         {serverErrors.companyEmail && <div className="text-red-500 text-xs mt-1">{serverErrors.companyEmail}</div>}
                     </div>
                     <div>
@@ -815,6 +820,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                         placeholder={t('adminEmailPlaceholder')} dir="ltr"
                         value={pricingFormData.adminEmail}
                         onChange={handleInputChange}
+                        autoComplete="off"
                         required
                         className="w-full border rounded px-3 py-2"
                         />
@@ -822,14 +828,16 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                     </div>
 
                     <div className="relative">
-                        <label className="block font-medium mb-1">{t('adminPassword')} <span className="text-red-500">*</span></label>
+                        <label htmlFor="adminPassword" className="block font-medium mb-1">{t('adminPassword')} <span className="text-red-500">*</span></label>
                         <div className="relative">
                             <input
+                                id="adminPassword"
                                 type={showPassword ? 'text' : 'password'}
                                 name="adminPassword"
                                 placeholder={t('adminPasswordPlaceholder')} dir="ltr"
                                 value={pricingFormData.adminPassword}
                                 onChange={handleInputChange}
+                                autoComplete="new-password"
                                 required
                                 className="w-full border rounded px-3 py-2 pe-10"
                             />
