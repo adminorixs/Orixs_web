@@ -9,10 +9,10 @@ import { FaBriefcase, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { usePricing } from '@/hooks/api/usePricing';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { handlePricing } from '@/lib/api/tanstack/pricingApi';
-import PricingForm from '@/components/form/pricingForm';
+// 2026-12-22: the sign-up form (components/form/pricingForm) is on its own page now, not in a Modal here.
+import { pricingSignUpHref } from '@/components/pricing/PricingSignUp';
 import PlanIncludes from '@/components/pricing/PlanIncludes';
 import PlanAddons from '@/components/pricing/PlanAddons';
-import Modal from '@/components/modal/modal';
 import { convertApiToPricingData } from '@/lib/utils/convertApiToPricingData';
 import { PlatformPricing } from '@/lib/interface/pricing';
 import { handlePartner } from '@/lib/api/tanstack/partnerApi';
@@ -21,7 +21,7 @@ import PageLoader from '@/components/loader/PageLoader';
 import { PricingPlan } from '@/lib/interface/pricing';
 import { copilotEventBus } from '@/lib/copilot/eventBus';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 // Define types
 // interface PricingPlan {
 //   maxUserLimit: any;
@@ -453,6 +453,7 @@ const currencies = [
 
 export default function PricingPage() {
   const t = useTranslations('Pricing');
+  const router = useRouter();
   // Plan names, descriptions and feature lists come from the billing API and are shown as authored; known
   // platform feature labels are looked up in the dictionary and fall back to the original text.
   const tf = (label: string) => {
@@ -692,9 +693,12 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
     });
   }, [activeTab]);
 
+  // 2026-12-22: a plan opens its sign-up form on its own page (/pricing/sign-up). It was a popup here, and a click
+  // outside the popup closed it and lost everything typed.
+  const signUpHref = (plan: PricingPlan) =>
+    pricingSignUpHref(plan, activeTab, currency[activeTab], billingPeriod[activeTab], getLicenseCount(activeTab));
   const handlePricingModal = (plan:PricingPlan) =>{
-    setSelectedPlan(plan);
-    setShowFormModal(true);
+    router.push(signUpHref(plan));
   }
 
   // Consistent box sizing for all tabs
@@ -894,18 +898,15 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                       <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
                     </Link>
                   ) : (
-                    <button
-                      type="button"
+                    <Link
+                      href={signUpHref(plan)}
                       className={ctaClass}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handlePricingModal(plan);
-                      }}
+                      onClick={(e) => e.stopPropagation()}
                     >
                       {/* 2026-12-13: trial plans say "TRY FOR FREE" (was t('trial.tryFree', { days }), "Try 3 Days Free"). */}
                       {plan.freeTrial ? <span className="uppercase tracking-wide">{t('trial.tryForFree')}</span> : t('cta')}
                       <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
-                    </button>
+                    </Link>
                   )}
 
                   {!limitRows && (plan.maxUserLimit || plan.aiCreditsLimit) ? (
@@ -984,19 +985,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
         {visiblePlans.length > 0 ? <PlanAddons plans={visiblePlans} currency={currency[activeTab]} symbol={currencySymbol} /> : null}
       </section>
       <FooterSection />
-      {/* Modal for Business Details Form */}
-      {showFormModal && selectedPlan && (
-        <Modal open={showFormModal} onClose={() => setShowFormModal(false)}>
-          <PricingForm 
-            onClose={setShowFormModal} 
-            selectedPlan={selectedPlan as any} 
-            selectedTab={selectedTab} 
-            currency={currency[activeTab]} 
-            billingPeriod={billingPeriod[activeTab]} 
-            initialLicenseCount={getLicenseCount(activeTab)}
-          />
-        </Modal>
-      )}
+      {/* 2026-12-22: the Business Details form popup that was here is the /pricing/sign-up page now. */}
     </main>
   );
 } 

@@ -549,10 +549,12 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
 
     return(
         <>
+                {/* 2026-12-22: the form is a page of its own (/pricing/sign-up), no longer a popup, so it no longer
+                    scrolls inside a 90vh box on phones and has no close (x) button; Cancel goes back to pricing. */}
                 <form
-                    onSubmit={handleSubmit} 
+                    onSubmit={handleSubmit}
                     ref={formRef}
-                    className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-6xl mx-auto relative md:block md:overflow-visible md:max-h-none overflow-y-auto max-h-[90vh] md:!overflow-visible md:!max-h-none"
+                    className="bg-white rounded-2xl shadow-xl p-5 sm:p-8 w-full max-w-6xl mx-auto relative"
                 >
                     <h2 className="text-xl sm:text-2xl font-bold mb-4 text-gray-800">{t('title')}</h2>
                     
@@ -871,8 +873,6 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                         </button>
                         <button type="button" className="border border-gray-400 rounded-lg px-6 py-2 text-black" onClick={() => onClose(false)}>{t('cancel')}</button>
                     </div>
-
-                    <button type="button" className="absolute top-3 end-3 text-gray-400 hover:text-gray-600 text-2xl font-bold" onClick={() => onClose(false)}>&times;</button>
                 </form>
             <Modal open={isOpen} onClose={closePopup}>
                 <Response message={message} type={type ?? "error"} onClose={closePopup} />
