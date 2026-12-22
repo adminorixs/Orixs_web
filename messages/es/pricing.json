@@ -218,5 +218,13 @@
     "perMonth": "/ mes",
     "plans": "En {plans}",
     "note": "Precios mensuales en {currency}. Los complementos se compran, y se amplían antes de que terminen, en la página de Facturación de un plan de pago. Solo cuentan mientras tu plan esté pagado."
+  },
+  "signUpPage": {
+    "metaTitle": "Regístrate en un plan de Orixs",
+    "metaDescription": "Introduce los datos de tu empresa y del administrador para empezar tu plan de Orixs.",
+    "title": "Regístrate en un plan",
+    "back": "Volver a precios",
+    "notFoundTitle": "Este plan no está disponible",
+    "notFoundBody": "Puede que el plan haya cambiado o que no tenga precio en esta moneda. Vuelve a elegir un plan en la página de precios."
   }
 }

@@ -218,5 +218,13 @@
     "perMonth": "/ month",
     "plans": "On {plans}",
     "note": "Prices per month in {currency}. Add-ons are bought, and extended before they end, on the Billing page of a paid plan. They count only while your plan is paid."
+  },
+  "signUpPage": {
+    "metaTitle": "Sign up for an Orixs plan",
+    "metaDescription": "Enter your company and administrator details to start your Orixs plan.",
+    "title": "Sign up for a plan",
+    "back": "Back to pricing",
+    "notFoundTitle": "This plan is not available",
+    "notFoundBody": "The plan may have changed or has no price in this currency. Choose a plan again on the pricing page."
   }
 }

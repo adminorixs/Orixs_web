@@ -218,5 +218,13 @@
     "perMonth": "/ mois",
     "plans": "Avec {plans}",
     "note": "Prix mensuels en {currency}. Les options s'achètent, et se prolongent avant leur fin, sur la page Facturation d'un forfait payant. Elles ne comptent que tant que votre forfait est payé."
+  },
+  "signUpPage": {
+    "metaTitle": "Souscrire à une offre Orixs",
+    "metaDescription": "Saisissez les informations de votre entreprise et de l'administrateur pour démarrer votre offre Orixs.",
+    "title": "Souscrire à une offre",
+    "back": "Retour aux tarifs",
+    "notFoundTitle": "Cette offre n'est pas disponible",
+    "notFoundBody": "L'offre a peut-être changé ou n'a pas de prix dans cette devise. Choisissez de nouveau une offre sur la page des tarifs."
   }
 }
