@@ -25,7 +25,8 @@ const CONTACT_METHODS = [
 ] as const;
 const CONTACT_TIMES = ['any', 'morning', 'afternoon', 'evening'] as const;
 const PLAN_KEYS = ['starter', 'growth', 'enterprise'];
-const CURRENCIES = ['USD', 'ZAR'];
+// The currencies master sells (USD and INR since 2026-12-22; was USD and ZAR).
+const CURRENCIES = ['USD', 'INR'];
 const SOURCES = ['pricing', 'app', 'website'];
 
 type FieldKey =

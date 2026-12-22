@@ -48,9 +48,10 @@ export const allowedUseCaseTabs = ['overview', 'customers', 'work', 'finance', '
 // export const allowedPricingTabs = ['RINI', 'Insurance', 'Construction', 'Scene One', 'Intern Africa'] as const;
 export const allowedPricingTabs = ['RINI'] as const;
 export const allowedBillingPeriods = ['monthly', 'yearly'] as const;
-// 2026-12-13: Orixs plans are priced in USD and ZAR only. Was:
+// Orixs plans are priced in USD and INR since 2026-12-22 (USD and ZAR from 2026-12-13). Was:
 // export const allowedCurrencies = ['USD', 'INR', 'GBP', 'ZAR'] as const;
-export const allowedCurrencies = ['USD', 'ZAR'] as const;
+// export const allowedCurrencies = ['USD', 'ZAR'] as const;
+export const allowedCurrencies = ['USD', 'INR'] as const;
 export const allowedIndustries = ['overview', 'customers', 'work', 'finance', 'marketplace', 'people', 'service', 'settings'] as const;
 export const allowedModalIds = ['demo-request', 'newsletter', 'pricing-form'] as const;
 
