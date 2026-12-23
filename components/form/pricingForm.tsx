@@ -710,7 +710,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                                 <option value="+27">{t('callingCodes.+27')}</option>
                                 <option value="+44">{t('callingCodes.+44')}</option>
                             </select>
-                            <input id="mobileNumber" className="flex-1 border-t border-b border-e rounded-e px-3 py-2" name='mobileNumber' onChange={handleInputChange} value={pricingFormData.mobileNumber}   placeholder={t('mobileNumber')} required />
+                            <input id="mobileNumber" className="min-w-0 flex-1 border-t border-b border-e rounded-e px-3 py-2" name='mobileNumber' onChange={handleInputChange} value={pricingFormData.mobileNumber}   placeholder={t('mobileNumber')} required />
                         </div>
                         {phoneNumberError && <div className="text-red-500 text-xs mt-1">{phoneNumberError}</div>}
                         {serverErrors.business_mobile_number && <div className="text-red-500 text-xs mt-1">{serverErrors.business_mobile_number}</div>}
