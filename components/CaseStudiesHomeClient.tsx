@@ -131,7 +131,7 @@ Interested in: Orixs AI-Driven SaaS Management Solutions`;
                     {cs.stats.slice(0, 3).map((stat: { value: string; label: string }, i: number) => (
                       <div key={i} className="flex flex-col items-center bg-gray-50 p-2 sm:p-2.5 md:p-3 rounded">
                         <span className="text-base sm:text-lg md:text-xl font-bold text-purple-600">{stat.value}</span>
-                        <span className="text-[10px] sm:text-xs md:text-sm text-gray-600 text-center mt-1 line-clamp-2">{stat.label}</span>
+                        <span className="text-xs md:text-sm text-gray-600 text-center mt-1 line-clamp-2">{stat.label}</span>
                       </div>
                     ))}
                   </div>

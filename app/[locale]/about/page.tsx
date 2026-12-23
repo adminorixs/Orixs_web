@@ -31,12 +31,9 @@ export default function AboutPage() {
         </div>
         {/* End: Text */}
         <div className="flex-1 flex flex-col items-center md:items-start justify-center">
-          <img
-            src="/meet-Orixs.svg"
-            alt={t('meetImageAlt')}
-            className="mb-8 md:mb-20 mx-auto md:me-auto md:ms-0"
-            style={{ maxWidth: '80%', width: 'auto' }}
-          />
+          <h2 className="mb-8 md:mb-12 text-center md:text-start text-4xl md:text-5xl font-semibold text-gray-900">
+            {t('meetImageAlt')}
+          </h2>
           <div className="text-gray-600 text-base md:text-lg xl:text-xl 2xl:text-2xl mb-6">
             {(['p1', 'p2', 'p3', 'p4', 'p5', 'p6'] as const).map((key, index) => (
               <p key={key} className={index === 0 ? '' : 'mt-6'}>{t(`story.${key}`)}</p>

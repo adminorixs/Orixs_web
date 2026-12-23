@@ -37,6 +37,7 @@ type PricingFormProps = {
 
 const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, onClose, currency: initialCurrency, billingPeriod: initialBillingPeriod, initialLicenseCount }) => {
     const t = useTranslations('Pricing.form');
+    const tPricing = useTranslations('Pricing');
     const locale = useLocale();
      const currencyData = {
         USD: { symbol: '$', rate: 1 },
@@ -252,13 +253,13 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
   if (price === 0) {
     return (
       <span className="text-purple-400 italic font-medium">
-        Custom Pricing
+        {tPricing('price.custom')}
       </span>
     );
   }
 
   const baseTotal = price * licenses;
-  const suffix = billing === 'yearly' ? '/year' : '/month';
+  const suffix = billing === 'yearly' ? tPricing('price.perYear') : tPricing('price.perMonth');
 
   // Style tokens
   const primaryColor = "text-purple-700";
@@ -274,9 +275,9 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
 
     const discountLabel =
       discountType == 'percent'
-        ? `${discount}% OFF`
+        ? tPricing('discount.percent', { value: discount })
         : discountType === 'value'
-        ?`${symbol}${discount * licenses} Discount`
+        ? tPricing('discount.fixed', { value: `${symbol}${discount * licenses}` })
         : null;
 
     return (
