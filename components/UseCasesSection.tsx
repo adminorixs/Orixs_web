@@ -129,7 +129,7 @@ export function UseCasesSection() {
                 <Link
                   href={`/get-started/${uc.id}`}
                   onClick={(e) => e.stopPropagation()}
-                  className={`flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all ${
+                  className={`flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     active === idx
                       ? 'bg-purple-600 text-white hover:bg-purple-700 shadow-sm'
                       : 'bg-purple-50 text-purple-600 hover:bg-purple-100'

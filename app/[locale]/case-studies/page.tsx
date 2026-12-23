@@ -163,7 +163,7 @@ export default function CaseStudiesPage() {
                       {cs.stats.slice(0, 3).map((stat: { value: string; label: string }, i: number) => (
                         <div key={i} className="text-center bg-gray-50 rounded-lg p-2.5">
                           <div className="text-sm sm:text-base font-bold text-purple-600">{stat.value}</div>
-                          <div className="text-[10px] sm:text-xs text-gray-400 mt-0.5"
+                          <div className="text-xs text-gray-500 mt-0.5"
                             style={{ display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
                           >
                             {stat.label}

@@ -189,7 +189,7 @@ export function FeaturesTour() {
                 >
                   <Icon aria-hidden="true" size={16} className={active ? 'text-[#1f567d]' : 'text-slate-400'} />
                   {t(`menus.${entry.id}.name`)}
-                  <span className={`rounded-full px-1.5 text-[11px] ${active ? 'bg-[#efeaff] text-[#5b4a9e]' : 'bg-slate-200/70 text-slate-500'}`}>
+                  <span className={`rounded-full px-1.5 text-xs ${active ? 'bg-[#efeaff] text-[#5b4a9e]' : 'bg-slate-200/70 text-slate-500'}`}>
                     {entry.modules.length}
                   </span>
                 </button>
