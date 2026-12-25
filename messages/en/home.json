@@ -2,49 +2,110 @@
   "hero": {
     "eyebrow": "Orixs AI workspace",
     "title": "Bring every business decision into focus.",
-    "description": "Orixs brings your work, conversations, customers and operational data together so every team can understand what matters and move the business forward.",
+    "description": "Orixs is one online workspace for running your company. Manage customers, tasks, invoices, staff, online stores and support in one place, and ask the built-in AI assistant about any of it.",
     "requestDemo": "Request a demo",
     "signUp": "Sign up",
     "seeHow": "See how it works",
-    "note": "One connected workspace for the questions, work and decisions that keep your business moving.",
+    "note": "Made for owners and teams who are tired of switching between spreadsheets, chat and separate apps.",
     "imageAlt": "Orixs workspace showing business tasks, project activity, finance and the Orixs Copilot"
   },
   "howItWorks": {
     "eyebrow": "How Orixs works",
-    "title": "A simple path from question to action.",
-    "description": "Orixs is designed around the way work actually happens: a question arrives, context is needed, and someone has to make the next move.",
+    "title": "From setup to daily work in three steps.",
+    "description": "Your team works in Orixs through the browser. Everyone uses the same up-to-date records, and each person sees only what their role allows.",
+    "exampleLabel": "Example",
     "steps": {
+      "setup": {
+        "title": "Set up your company",
+        "description": "Add your company details, currency and taxes. Then invite your team and choose what each role can open.",
+        "example": "Your accountant can open invoices and reports, but not staff salaries."
+      },
+      "work": {
+        "title": "Run your daily work",
+        "description": "Add clients, assign tasks, send invoices, record leave and answer support tickets. The records are linked, so you don't type the same thing twice.",
+        "example": "Open a client to find their contacts, notes and documents together."
+      },
       "ask": {
-        "title": "Ask in plain language",
-        "description": "Start with the question in front of you, from a project update or customer follow-up to an operational priority."
+        "title": "Ask, then act",
+        "description": "Ask the AI assistant a question in everyday words. It answers from the records you are allowed to see, so you know what to do next.",
+        "example": "“Which invoices are overdue?” gives you the list to follow up."
+      }
+    }
+  },
+  "teams": {
+    "eyebrow": "Who uses it",
+    "title": "What each team can do in Orixs",
+    "description": "Start with the team that needs it most. The others can join when you are ready.",
+    "items": {
+      "owner": {
+        "title": "Owners and managers",
+        "description": "See sales, spending, attendance and late work on one dashboard, and approve what needs your decision."
       },
-      "see": {
-        "title": "See the connected picture",
-        "description": "Orixs brings the relevant work, information and people into a single view with the context to understand it."
+      "sales": {
+        "title": "Sales",
+        "description": "Collect leads, follow up on time, send proposals and estimates, and keep contracts with the client."
       },
-      "act": {
-        "title": "Turn clarity into action",
-        "description": "Move from insight to the next task, handoff, decision or workflow without losing the thread of the work."
+      "finance": {
+        "title": "Finance",
+        "description": "Send invoices, record payments and expenses, track stock, and prepare profit and loss and balance sheet reports."
+      },
+      "people": {
+        "title": "HR",
+        "description": "Keep staff records, attendance, leave, payroll and hiring in one place."
+      },
+      "stores": {
+        "title": "Online stores",
+        "description": "Connect Amazon, Shopify, eBay or WooCommerce and handle products and orders together."
+      },
+      "support": {
+        "title": "Customer support",
+        "description": "Turn customer requests into tickets, assign them to an agent and answer faster with reply templates."
       }
     }
   },
   "platform": {
     "eyebrow": "The Orixs platform",
-    "title": "The operating layer for everyday business.",
-    "description": "Bring people, work, customer information and financial activity into a connected workspace that gives every team the context to act with confidence.",
+    "title": "Everything is connected, so nothing gets lost.",
+    "description": "In many companies, sales, projects and accounts each keep their own files. In Orixs they share the same records, so an update by one team is there for the others.",
     "imageAlt": "Orixs all-in-one platform for connected business operations",
     "capabilities": {
       "copilot": {
-        "title": "A copilot in the flow of work",
-        "description": "Give teams a direct way to ask, summarize and find the next best action without chasing information across tools."
+        "title": "An AI assistant that knows your work",
+        "description": "Ask it to summarize a page, find records that need attention or answer a question about your data. It follows the same permissions as the person asking."
       },
       "communication": {
-        "title": "Communication that leads somewhere",
-        "description": "Keep important conversations connected to the people, tasks and follow-up work they create."
+        "title": "Messages next to the work",
+        "description": "Connect Gmail or Microsoft Mail, chat with your team, post notices and handle support tickets without leaving Orixs."
       },
       "view": {
-        "title": "A live view for better decisions",
-        "description": "Bring operational signals together so leaders can see priorities, progress and areas that need attention."
+        "title": "Numbers you can check any time",
+        "description": "Dashboards and reports use your team's daily records, so you can see sales, spending, attendance and late tasks without waiting for someone to prepare a file."
+      }
+    },
+    "flow": {
+      "title": "Follow one sale from start to finish",
+      "description": "This is how the parts of Orixs work together for one customer.",
+      "steps": {
+        "lead": {
+          "title": "A lead arrives",
+          "description": "Someone fills in your form. The lead is saved and you choose who follows up."
+        },
+        "offer": {
+          "title": "You send an offer",
+          "description": "Prepare a proposal or estimate and track it until the customer agrees."
+        },
+        "work": {
+          "title": "The team does the work",
+          "description": "Create tasks, set dates and log the time spent."
+        },
+        "invoice": {
+          "title": "You send the invoice",
+          "description": "Bill the customer and record the payment when it arrives."
+        },
+        "report": {
+          "title": "You see the result",
+          "description": "The income and costs appear in your finance reports."
+        }
       }
     }
   },
@@ -100,13 +161,44 @@
     }
   },
   "contact": {
-    "title": "See what a connected business workspace can unlock.",
-    "description": "Explore how Orixs can bring your teams, work and decisions into a clearer operating rhythm.",
+    "title": "Ready to try it with your own work?",
+    "description": "Sign up to start, or write to us first. Tell us what your company does and we will show you which parts of Orixs fit.",
     "salesLabel": "Sales",
     "salesDescription": "Pricing, demos and partnerships",
     "supportLabel": "Support",
     "supportDescription": "Help with your account and product",
     "requestDemo": "Request a demo",
     "signUp": "Sign up"
+  },
+  "faq": {
+    "title": "Common questions",
+    "items": {
+      "what": {
+        "question": "What is Orixs in simple words?",
+        "answer": "It is software for running a company. It replaces separate tools for customers, tasks, invoices, staff and support with one workspace that you open in the browser."
+      },
+      "all": {
+        "question": "Do I have to use every part?",
+        "answer": "No. Start with what you need today, such as customers and invoices, and use more later. What is included depends on your plan."
+      },
+      "privacy": {
+        "question": "Can I control what my staff can see?",
+        "answer": "Yes. You give each person a role, and the role decides which pages and records they can open."
+      },
+      "ai": {
+        "question": "Does the AI change things by itself?",
+        "answer": "The assistant answers questions and makes suggestions. Automations stay off until you turn them on, and protected actions wait for a person to approve them."
+      },
+      "trial": {
+        "question": "Can I try it before I pay?",
+        "answer": "Yes, there is a free trial. The pricing page shows how long it lasts and what it includes."
+      },
+      "help": {
+        "question": "Where can I get help?",
+        "answer": "The Help Center explains each module step by step. You can also write to our support team at any time."
+      }
+    },
+    "pricing": "See plans and prices",
+    "docs": "Open the Help Center"
   }
 }
