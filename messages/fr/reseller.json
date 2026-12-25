@@ -10,23 +10,23 @@
     "note": "Il n'y a pas de forfait fixe. Votre prix dépend du nombre de comptes et des conditions convenues ensemble."
   },
   "deal": {
-    "title": "Exemple d'accord",
-    "badge": "Simple exemple",
-    "accounts": "Comptes clients",
-    "listPrice": "Prix normal par compte",
-    "perMonth": "{amount} / mois",
-    "regularTotal": "Total au prix normal",
-    "discount": "Remise revendeur convenue",
-    "youPay": "Vous payez à Orixs",
+    "title": "Comment votre accord est défini",
+    "accounts": "Nombre de comptes",
+    "accountsValue": "Vous nous le dites",
+    "discount": "Votre remise",
+    "discountValue": "Convenue avec vous",
+    "payment": "Mode de paiement",
+    "paymentValue": "Convenu avec vous",
     "youKeep": "Vous gardez",
-    "footnote": "Chiffres ronds pour illustrer l'idée, en supposant que vous vendez au prix normal. Ce n'est ni un devis ni une promesse de revenus."
+    "youKeepValue": "La différence",
+    "footnote": "Chaque accord est différent, c'est pourquoi nous ne publions pas de remise fixe. Parlez-nous et nous définirons la vôtre."
   },
   "benefits": {
     "eyebrow": "Vos avantages",
     "title": "Ce que vous obtenez en tant que revendeur",
     "items": {
       "price": { "title": "Un meilleur prix qu'à l'unité", "description": "Vous bénéficiez d'une remise revendeur sur les comptes que vous prenez. Nous convenons du taux avec vous, selon votre volume et vos projets." },
-      "volume": { "title": "Des comptes en volume", "description": "Prenez un groupe de comptes, par exemple 50 à la fois, dans un seul accord." },
+      "volume": { "title": "Des comptes en volume", "description": "Prenez un groupe de comptes dans un seul accord." },
       "admin": { "title": "Un administrateur distinct par client", "description": "Chaque client reçoit son propre compte entreprise, avec son administrateur, son équipe et ses données." },
       "product": { "title": "Un produit pour de nombreux besoins", "description": "CRM, finance, RH, projets, assistance et un AI Copilot dans un seul espace, pour servir de nombreux types d'entreprises." },
       "services": { "title": "De la place pour vos services", "description": "Ajoutez la mise en place, la formation ou un accompagnement continu et facturez-les comme votre propre service." },

@@ -10,23 +10,23 @@
     "note": "No hay un paquete fijo. Tu precio depende del número de cuentas y de las condiciones que acordemos juntos."
   },
   "deal": {
-    "title": "Ejemplo de acuerdo",
-    "badge": "Solo un ejemplo",
-    "accounts": "Cuentas de clientes",
-    "listPrice": "Precio normal por cuenta",
-    "perMonth": "{amount} / mes",
-    "regularTotal": "Total a precio normal",
-    "discount": "Descuento de revendedor acordado",
-    "youPay": "Pagas a Orixs",
+    "title": "Cómo se define tu acuerdo",
+    "accounts": "Número de cuentas",
+    "accountsValue": "Nos lo dices tú",
+    "discount": "Tu descuento",
+    "discountValue": "Acordado contigo",
+    "payment": "Forma de pago",
+    "paymentValue": "Acordada contigo",
     "youKeep": "Te quedas con",
-    "footnote": "Cifras redondas para mostrar la idea, suponiendo que vendes al precio normal. No son un presupuesto ni una promesa de ingresos."
+    "youKeepValue": "La diferencia",
+    "footnote": "Cada acuerdo es distinto, por eso no publicamos un descuento fijo. Habla con nosotros y definiremos el tuyo."
   },
   "benefits": {
     "eyebrow": "Tus ventajas",
     "title": "Lo que obtienes como revendedor",
     "items": {
       "price": { "title": "Mejor precio que comprando una a una", "description": "Obtienes un descuento de revendedor en las cuentas que adquieres. Acordamos el porcentaje contigo según tu volumen y tus planes." },
-      "volume": { "title": "Cuentas por volumen", "description": "Adquiere un grupo de cuentas, por ejemplo 50 a la vez, en un solo acuerdo." },
+      "volume": { "title": "Cuentas por volumen", "description": "Adquiere un grupo de cuentas en un solo acuerdo." },
       "admin": { "title": "Un administrador propio para cada cliente", "description": "Cada cliente recibe su propia cuenta de empresa, con su administrador, su equipo y sus datos." },
       "product": { "title": "Un producto para muchas necesidades", "description": "CRM, finanzas, personas, proyectos, soporte y un AI Copilot en un solo espacio, para atender a muchos tipos de empresa." },
       "services": { "title": "Espacio para tus propios servicios", "description": "Añade configuración, formación o ayuda continua para tus clientes y cóbralas como un servicio tuyo." },

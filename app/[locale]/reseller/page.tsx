@@ -26,8 +26,8 @@ import { isAppLocale, locales } from '@/i18n/routing';
 
 type Props = { params: Promise<{ locale: string }> };
 
-// The worked example on the page. Illustration only: every reseller's discount is agreed individually.
-const EXAMPLE = { accounts: 50, listPrice: 20, discountPercent: 30 };
+// No figures here on purpose: every reseller's price is negotiated individually.
+const DEAL_ROWS = ['accounts', 'discount', 'payment'] as const;
 
 const BENEFITS = [
   { id: 'price', Icon: BadgePercent },
@@ -85,19 +85,6 @@ export default async function ResellerPage({ params }: Props) {
   const t = await getTranslations('Reseller');
   const tSales = await getTranslations('ContactSales');
 
-  const usd = (amount: number) => `$${amount.toLocaleString('en-US')}`;
-  const monthly = (amount: number) => t('deal.perMonth', { amount: usd(amount) });
-  const regularTotal = EXAMPLE.accounts * EXAMPLE.listPrice;
-  const youKeep = (regularTotal * EXAMPLE.discountPercent) / 100;
-
-  const dealRows = [
-    { label: t('deal.accounts'), value: String(EXAMPLE.accounts) },
-    { label: t('deal.listPrice'), value: monthly(EXAMPLE.listPrice) },
-    { label: t('deal.regularTotal'), value: monthly(regularTotal) },
-    { label: t('deal.discount'), value: `${EXAMPLE.discountPercent}%` },
-    { label: t('deal.youPay'), value: monthly(regularTotal - youKeep) },
-  ];
-
   return (
     <>
       <Navbar />
@@ -123,20 +110,17 @@ export default async function ResellerPage({ params }: Props) {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-lg font-semibold text-[#102a3f]">{t('deal.title')}</h2>
-                <span className="rounded-full bg-[#eaf2f7] px-3 py-1 text-xs font-semibold text-[#1f567d]">{t('deal.badge')}</span>
-              </div>
+              <h2 className="text-lg font-semibold text-[#102a3f]">{t('deal.title')}</h2>
               <dl className="mt-5 divide-y divide-slate-100 text-sm">
-                {dealRows.map(({ label, value }) => (
-                  <div key={label} className="flex items-center justify-between gap-4 py-3">
-                    <dt className="text-slate-600">{label}</dt>
-                    <dd className="whitespace-nowrap font-semibold text-slate-900">{value}</dd>
+                {DEAL_ROWS.map((id) => (
+                  <div key={id} className="flex items-center justify-between gap-4 py-3">
+                    <dt className="text-slate-600">{t(`deal.${id}`)}</dt>
+                    <dd className="text-end font-semibold text-slate-900">{t(`deal.${id}Value`)}</dd>
                   </div>
                 ))}
                 <div className="flex items-center justify-between gap-4 pt-5">
                   <dt className="text-base font-semibold text-[#01694a]">{t('deal.youKeep')}</dt>
-                  <dd className="whitespace-nowrap text-2xl font-semibold text-[#017f58]">{monthly(youKeep)}</dd>
+                  <dd className="text-end text-2xl font-semibold text-[#017f58]">{t('deal.youKeepValue')}</dd>
                 </div>
               </dl>
               <p className="mt-5 text-xs leading-5 text-slate-500">{t('deal.footnote')}</p>

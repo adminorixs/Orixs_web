@@ -10,23 +10,23 @@
     "note": "There is no fixed package. Your price depends on the number of accounts and the terms we agree together."
   },
   "deal": {
-    "title": "Example deal",
-    "badge": "Example only",
-    "accounts": "Customer accounts",
-    "listPrice": "Regular price per account",
-    "perMonth": "{amount} / month",
-    "regularTotal": "Regular total",
-    "discount": "Agreed reseller discount",
-    "youPay": "You pay Orixs",
+    "title": "How your deal is set",
+    "accounts": "Number of accounts",
+    "accountsValue": "You tell us",
+    "discount": "Your discount",
+    "discountValue": "Agreed with you",
+    "payment": "How you pay",
+    "paymentValue": "Agreed with you",
     "youKeep": "You keep",
-    "footnote": "Round numbers to show the idea, assuming you sell at the regular price. They are not a quote or a promise of income."
+    "youKeepValue": "The difference",
+    "footnote": "Every deal is different, so we don't publish a fixed discount. Talk to us and we will work out yours."
   },
   "benefits": {
     "eyebrow": "Your benefits",
     "title": "What you get as a reseller",
     "items": {
       "price": { "title": "A better price than buying one by one", "description": "You get a reseller discount on the accounts you take. We agree the rate with you, based on your volume and plans." },
-      "volume": { "title": "Accounts in volume", "description": "Take a group of accounts, such as 50 at a time, in one agreement." },
+      "volume": { "title": "Accounts in volume", "description": "Take a group of accounts in one agreement." },
       "admin": { "title": "A separate admin for each customer", "description": "Every customer gets their own company account with its own admin, team and data." },
       "product": { "title": "One product for many needs", "description": "CRM, finance, people, projects, help desk and an AI Copilot in one workspace, so you can serve many kinds of business." },
       "services": { "title": "Room for your own services", "description": "Add setup, training or ongoing help for your customers and charge for it as your own service." },
