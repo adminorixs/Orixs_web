@@ -4,21 +4,36 @@ import { useTranslations } from 'next-intl';
 import {
   ArrowRight,
   BriefcaseBusiness,
+  Building2,
   ChartNoAxesCombined,
-  CircleCheck,
+  ChevronDown,
+  Headset,
+  KanbanSquare,
   LifeBuoy,
   Mail,
   MessagesSquare,
-  Network,
+  ReceiptText,
   ShieldCheck,
+  Store,
+  Target,
+  Users,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { FeaturesTour } from '@/components/features/FeaturesTour';
 
 const stepDefs = [
-  { id: 'ask', icon: MessagesSquare, number: '01' },
-  { id: 'see', icon: Network, number: '02' },
-  { id: 'act', icon: CircleCheck, number: '03' },
+  { id: 'setup', icon: Building2, number: '01' },
+  { id: 'work', icon: KanbanSquare, number: '02' },
+  { id: 'ask', icon: MessagesSquare, number: '03' },
+];
+
+const teamDefs = [
+  { id: 'owner', icon: ChartNoAxesCombined },
+  { id: 'sales', icon: Target },
+  { id: 'finance', icon: ReceiptText },
+  { id: 'people', icon: Users },
+  { id: 'stores', icon: Store },
+  { id: 'support', icon: Headset },
 ];
 
 const capabilityDefs = [
@@ -26,6 +41,10 @@ const capabilityDefs = [
   { id: 'communication', icon: Mail },
   { id: 'view', icon: ChartNoAxesCombined },
 ];
+
+const flowSteps = ['lead', 'offer', 'work', 'invoice', 'report'];
+
+const faqItems = ['what', 'all', 'privacy', 'ai', 'trial', 'help'];
 
 export function OnePageProductSections() {
   const t = useTranslations('Home');
@@ -53,6 +72,32 @@ export function OnePageProductSections() {
                 </div>
                 <h3 className="mt-8 text-xl font-semibold text-slate-900">{t(`howItWorks.steps.${id}.title`)}</h3>
                 <p className="mt-3 leading-7 text-slate-600">{t(`howItWorks.steps.${id}.description`)}</p>
+                <p className="mt-4 rounded-md bg-[#f1f7fa] px-4 py-3 text-sm leading-6 text-slate-700">
+                  <span className="font-semibold text-[#1f567d]">{t('howItWorks.exampleLabel')}:</span> {t(`howItWorks.steps.${id}.example`)}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="teams" className="scroll-mt-20 bg-[#f8fbfc] py-16 sm:py-20" aria-labelledby="teams-title">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#1f567d]">{t('teams.eyebrow')}</p>
+            <h2 id="teams-title" className="mt-4 text-3xl font-semibold leading-tight text-[#102a3f] sm:text-4xl">
+              {t('teams.title')}
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-slate-600">{t('teams.description')}</p>
+          </div>
+          <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {teamDefs.map(({ id, icon: Icon }) => (
+              <article key={id}>
+                <span className="flex h-10 w-10 items-center justify-center rounded-md bg-[#e6f5ee] text-[#017f58]">
+                  <Icon aria-hidden="true" size={20} />
+                </span>
+                <h3 className="mt-4 text-lg font-semibold text-slate-900">{t(`teams.items.${id}.title`)}</h3>
+                <p className="mt-2 leading-7 text-slate-600">{t(`teams.items.${id}.description`)}</p>
               </article>
             ))}
           </div>
@@ -77,10 +122,45 @@ export function OnePageProductSections() {
               </div>
             ))}
           </div>
+
+          <div className="mt-14 border-t border-white/15 pt-10">
+            <h3 className="text-2xl font-semibold leading-tight">{t('platform.flow.title')}</h3>
+            <p className="mt-3 max-w-3xl leading-7 text-slate-300">{t('platform.flow.description')}</p>
+            <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+              {flowSteps.map((id, index) => (
+                <li key={id} className="border-t-2 border-[#7fd6b8] pt-4">
+                  <span className="text-sm font-semibold text-[#7fd6b8]">{index + 1}</span>
+                  <h4 className="mt-2 font-semibold text-white">{t(`platform.flow.steps.${id}.title`)}</h4>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">{t(`platform.flow.steps.${id}.description`)}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       <FeaturesTour />
+
+      <section id="faq" className="scroll-mt-20 border-t border-slate-200 bg-[#f8fbfc] py-16 sm:py-20" aria-labelledby="faq-title">
+        <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
+          <h2 id="faq-title" className="text-3xl font-semibold leading-tight text-[#102a3f] sm:text-4xl">{t('faq.title')}</h2>
+          <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+            {faqItems.map((id) => (
+              <details key={id} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58] [&::-webkit-details-marker]:hidden">
+                  {t(`faq.items.${id}.question`)}
+                  <ChevronDown aria-hidden="true" size={20} className="shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="max-w-3xl pb-5 leading-7 text-slate-600">{t(`faq.items.${id}.answer`)}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-col gap-3 text-base font-semibold text-[#017f58] sm:flex-row sm:gap-8">
+            <Link href="/pricing" className="underline-offset-4 hover:text-[#01694a] hover:underline">{t('faq.pricing')}</Link>
+            <Link href="/docs" className="underline-offset-4 hover:text-[#01694a] hover:underline">{t('faq.docs')}</Link>
+          </div>
+        </div>
+      </section>
 
       <section id="contact" className="scroll-mt-20 border-t border-slate-200 bg-white py-16 sm:py-20" aria-labelledby="contact-title">
         <div className="mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-8">

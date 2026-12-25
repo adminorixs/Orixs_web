@@ -2,49 +2,110 @@
   "hero": {
     "eyebrow": "Espace de travail IA Orixs",
     "title": "Mettez chaque décision d'entreprise au clair.",
-    "description": "Orixs réunit votre travail, vos conversations, vos clients et vos données opérationnelles pour que chaque équipe comprenne ce qui compte et fasse avancer l'entreprise.",
+    "description": "Orixs est un espace de travail en ligne pour gérer votre entreprise. Clients, tâches, factures, personnel, boutiques en ligne et assistance sont réunis au même endroit, et l'assistant IA intégré répond à vos questions.",
     "requestDemo": "Demander une démo",
     "signUp": "S'inscrire",
     "seeHow": "Voir comment ça marche",
-    "note": "Un espace de travail connecté pour les questions, le travail et les décisions qui font avancer votre entreprise.",
+    "note": "Pour les dirigeants et les équipes lassés de passer des tableurs aux messageries et aux applications séparées.",
     "imageAlt": "Espace de travail Orixs affichant les tâches, l'activité des projets, la finance et le Copilot Orixs"
   },
   "howItWorks": {
     "eyebrow": "Comment fonctionne Orixs",
-    "title": "Un chemin simple de la question à l'action.",
-    "description": "Orixs est conçu autour de la façon dont le travail se déroule réellement : une question se pose, il faut du contexte, et quelqu'un doit passer à l'étape suivante.",
+    "title": "De la configuration au travail quotidien en trois étapes.",
+    "description": "Votre équipe utilise Orixs dans le navigateur. Tout le monde travaille sur les mêmes données à jour, et chacun ne voit que ce que son rôle autorise.",
+    "exampleLabel": "Exemple",
     "steps": {
+      "setup": {
+        "title": "Configurez votre entreprise",
+        "description": "Ajoutez les informations de votre entreprise, la devise et les taxes. Invitez ensuite votre équipe et choisissez ce que chaque rôle peut ouvrir.",
+        "example": "Votre comptable peut ouvrir les factures et les rapports, mais pas les salaires du personnel."
+      },
+      "work": {
+        "title": "Gérez le travail quotidien",
+        "description": "Ajoutez des clients, attribuez des tâches, envoyez des factures, enregistrez les congés et répondez aux tickets. Les données sont liées : vous ne saisissez pas deux fois la même chose.",
+        "example": "Ouvrez un client pour retrouver ensemble ses contacts, ses notes et ses documents."
+      },
       "ask": {
-        "title": "Demandez en langage naturel",
-        "description": "Partez de la question qui se pose, d'une mise à jour de projet à un suivi client ou une priorité opérationnelle."
+        "title": "Demandez, puis agissez",
+        "description": "Posez une question à l'assistant IA avec vos propres mots. Il répond à partir des données que vous avez le droit de voir, et vous savez quoi faire ensuite.",
+        "example": "« Quelles factures sont en retard ? » vous donne la liste à relancer."
+      }
+    }
+  },
+  "teams": {
+    "eyebrow": "Qui l'utilise",
+    "title": "Ce que chaque équipe peut faire dans Orixs",
+    "description": "Commencez par l'équipe qui en a le plus besoin. Les autres peuvent la rejoindre quand vous êtes prêt.",
+    "items": {
+      "owner": {
+        "title": "Dirigeants et responsables",
+        "description": "Suivez les ventes, les dépenses, les présences et le travail en retard sur un tableau de bord, et approuvez ce qui attend votre décision."
       },
-      "see": {
-        "title": "Voyez la vue d'ensemble",
-        "description": "Orixs réunit dans une seule vue le travail, les informations et les personnes concernés, avec le contexte pour les comprendre."
+      "sales": {
+        "title": "Ventes",
+        "description": "Recueillez les prospects, relancez-les à temps, envoyez des propositions et des devis, et gardez les contrats avec le client."
       },
-      "act": {
-        "title": "Transformez la clarté en action",
-        "description": "Passez de l'analyse à la tâche suivante, au transfert, à la décision ou au flux de travail sans perdre le fil."
+      "finance": {
+        "title": "Finance",
+        "description": "Envoyez des factures, enregistrez paiements et dépenses, suivez le stock et préparez le compte de résultat et le bilan."
+      },
+      "people": {
+        "title": "RH",
+        "description": "Réunissez les dossiers du personnel, les présences, les congés, la paie et le recrutement."
+      },
+      "stores": {
+        "title": "Boutiques en ligne",
+        "description": "Connectez Amazon, Shopify, eBay ou WooCommerce et gérez ensemble les produits et les commandes."
+      },
+      "support": {
+        "title": "Service client",
+        "description": "Transformez les demandes en tickets, confiez-les à un agent et répondez plus vite avec des modèles."
       }
     }
   },
   "platform": {
     "eyebrow": "La plateforme Orixs",
-    "title": "La couche opérationnelle du quotidien en entreprise.",
-    "description": "Réunissez les personnes, le travail, les informations clients et l'activité financière dans un espace connecté qui donne à chaque équipe le contexte pour agir en confiance.",
+    "title": "Tout est relié, rien ne se perd.",
+    "description": "Dans beaucoup d'entreprises, les ventes, les projets et la comptabilité ont chacun leurs fichiers. Dans Orixs, ils partagent les mêmes données : ce qu'une équipe met à jour est disponible pour les autres.",
     "imageAlt": "Plateforme tout-en-un Orixs pour des opérations d'entreprise connectées",
     "capabilities": {
       "copilot": {
-        "title": "Un copilote au cœur du travail",
-        "description": "Offrez aux équipes un moyen direct de poser des questions, de résumer et de trouver la meilleure action suivante sans courir après l'information d'un outil à l'autre."
+        "title": "Un assistant IA qui connaît votre travail",
+        "description": "Demandez-lui de résumer une page, de trouver ce qui demande votre attention ou de répondre à une question sur vos données. Il respecte les droits de la personne qui l'interroge."
       },
       "communication": {
-        "title": "Une communication qui mène quelque part",
-        "description": "Gardez les conversations importantes reliées aux personnes, aux tâches et aux suivis qu'elles génèrent."
+        "title": "Les messages à côté du travail",
+        "description": "Connectez Gmail ou Microsoft Mail, discutez avec votre équipe, publiez des annonces et traitez les tickets sans quitter Orixs."
       },
       "view": {
-        "title": "Une vue en direct pour mieux décider",
-        "description": "Rassemblez les signaux opérationnels pour que les dirigeants voient les priorités, l'avancement et les points qui demandent de l'attention."
+        "title": "Des chiffres à consulter à tout moment",
+        "description": "Les tableaux de bord et les rapports utilisent les données quotidiennes de votre équipe. Vous voyez les ventes, les dépenses, les présences et les tâches en retard sans attendre qu'on vous prépare un fichier."
+      }
+    },
+    "flow": {
+      "title": "Suivez une vente du début à la fin",
+      "description": "Voici comment les parties d'Orixs fonctionnent ensemble pour un même client.",
+      "steps": {
+        "lead": {
+          "title": "Un prospect arrive",
+          "description": "Quelqu'un remplit votre formulaire. Le prospect est enregistré et vous choisissez qui le suit."
+        },
+        "offer": {
+          "title": "Vous envoyez une offre",
+          "description": "Préparez une proposition ou un devis et suivez-le jusqu'à l'accord du client."
+        },
+        "work": {
+          "title": "L'équipe fait le travail",
+          "description": "Créez les tâches, fixez les dates et enregistrez le temps passé."
+        },
+        "invoice": {
+          "title": "Vous envoyez la facture",
+          "description": "Facturez le client et enregistrez le paiement à sa réception."
+        },
+        "report": {
+          "title": "Vous voyez le résultat",
+          "description": "Les revenus et les coûts apparaissent dans vos rapports financiers."
+        }
       }
     }
   },
@@ -154,13 +215,44 @@
     }
   },
   "contact": {
-    "title": "Découvrez ce qu'un espace de travail connecté peut apporter à votre entreprise.",
-    "description": "Voyez comment Orixs peut donner à vos équipes, votre travail et vos décisions un rythme opérationnel plus clair.",
+    "title": "Prêt à l'essayer avec votre propre travail ?",
+    "description": "Inscrivez-vous pour commencer, ou écrivez-nous d'abord. Dites-nous ce que fait votre entreprise et nous vous montrerons les parties d'Orixs qui vous conviennent.",
     "salesLabel": "Ventes",
     "salesDescription": "Tarifs, démonstrations et partenariats",
     "supportLabel": "Support",
     "supportDescription": "Aide pour votre compte et le produit",
     "requestDemo": "Demander une démo",
     "signUp": "S'inscrire"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "items": {
+      "what": {
+        "question": "Orixs, c'est quoi en quelques mots ?",
+        "answer": "C'est un logiciel pour gérer une entreprise. Il remplace les outils séparés pour les clients, les tâches, les factures, le personnel et l'assistance par un seul espace que vous ouvrez dans le navigateur."
+      },
+      "all": {
+        "question": "Dois-je utiliser toutes les parties ?",
+        "answer": "Non. Commencez par ce dont vous avez besoin aujourd'hui, par exemple les clients et les factures, et utilisez le reste plus tard. Le contenu dépend de votre forfait."
+      },
+      "privacy": {
+        "question": "Puis-je contrôler ce que voit mon personnel ?",
+        "answer": "Oui. Vous donnez un rôle à chaque personne, et ce rôle décide des pages et des données qu'elle peut ouvrir."
+      },
+      "ai": {
+        "question": "L'IA modifie-t-elle des choses toute seule ?",
+        "answer": "L'assistant répond aux questions et fait des suggestions. Les automatisations restent désactivées tant que vous ne les activez pas, et les actions protégées attendent l'accord d'une personne."
+      },
+      "trial": {
+        "question": "Puis-je l'essayer avant de payer ?",
+        "answer": "Oui, il y a un essai gratuit. La page des tarifs indique sa durée et ce qu'il comprend."
+      },
+      "help": {
+        "question": "Où puis-je trouver de l'aide ?",
+        "answer": "Le Centre d'aide explique chaque module étape par étape. Vous pouvez aussi écrire à notre équipe d'assistance à tout moment."
+      }
+    },
+    "pricing": "Voir les forfaits et les prix",
+    "docs": "Ouvrir le Centre d'aide"
   }
 }
