@@ -11,6 +11,7 @@ import copilot from './copilot.json';
 import features from './features.json';
 import docs from './docs.json';
 import contactSales from './contactSales.json';
+import reseller from './reseller.json';
 
 const messages = {
   Meta: meta,
@@ -25,6 +26,7 @@ const messages = {
   Features: features,
   Docs: docs,
   ContactSales: contactSales,
+  Reseller: reseller,
 };
 
 export default messages;

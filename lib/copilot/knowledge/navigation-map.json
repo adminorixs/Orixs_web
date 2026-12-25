@@ -21,6 +21,13 @@
     "description": "Shows pricing tabs for Orixs, Insurance, Intern Africa, Construction, and Scene One. Includes currency and billing filters and plan cards from the live Master API."
   },
   {
+    "route": "/reseller",
+    "pageType": "reseller",
+    "title": "Become a Reseller",
+    "sections": ["benefits", "earnings", "how-it-works", "faq", "apply", "footer"],
+    "description": "Explains how a business can resell Orixs: take customer accounts in volume at an individually agreed discount, sell them on and keep the difference. Terms are never fixed on the page; the enquiry form goes to the sales team."
+  },
+  {
     "route": "/get-started/business",
     "pageType": "get-started",
     "title": "Get Started: Business Operations",
