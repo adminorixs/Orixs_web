@@ -1,0 +1,103 @@
+{
+  "metaTitle": "Become a Reseller | Orixs",
+  "metaDescription": "Take Orixs accounts in volume at a reseller discount agreed with you, sell them to your customers and keep the difference.",
+  "hero": {
+    "eyebrow": "Orixs reseller program",
+    "title": "Sell Orixs to your customers and earn on every account.",
+    "lead": "Take Orixs accounts in volume at a reseller price agreed directly with you. Offer them to your own customers and keep the difference.",
+    "apply": "Talk to us",
+    "seeEarnings": "See how you earn",
+    "note": "There is no fixed package. Your price depends on the number of accounts and the terms we agree together."
+  },
+  "deal": {
+    "title": "Example deal",
+    "badge": "Example only",
+    "accounts": "Customer accounts",
+    "listPrice": "Regular price per account",
+    "perMonth": "{amount} / month",
+    "regularTotal": "Regular total",
+    "discount": "Agreed reseller discount",
+    "youPay": "You pay Orixs",
+    "youKeep": "You keep",
+    "footnote": "Round numbers to show the idea, assuming you sell at the regular price. They are not a quote or a promise of income."
+  },
+  "benefits": {
+    "eyebrow": "Your benefits",
+    "title": "What you get as a reseller",
+    "items": {
+      "price": { "title": "A better price than buying one by one", "description": "You get a reseller discount on the accounts you take. We agree the rate with you, based on your volume and plans." },
+      "volume": { "title": "Accounts in volume", "description": "Take a group of accounts, such as 50 at a time, in one agreement." },
+      "admin": { "title": "A separate admin for each customer", "description": "Every customer gets their own company account with its own admin, team and data." },
+      "product": { "title": "One product for many needs", "description": "CRM, finance, people, projects, help desk and an AI Copilot in one workspace, so you can serve many kinds of business." },
+      "services": { "title": "Room for your own services", "description": "Add setup, training or ongoing help for your customers and charge for it as your own service." },
+      "direct": { "title": "Direct contact with Orixs", "description": "You discuss price, volume and terms with our team, person to person." }
+    }
+  },
+  "earn": {
+    "eyebrow": "How you earn",
+    "title": "Buy at your reseller price. Sell to your customers. Keep the difference.",
+    "description": "The more accounts you can bring, the more there is to discuss. Here is how the money works.",
+    "ways": {
+      "margin": { "title": "Earn on every account", "description": "The gap between your reseller price and what your customer pays you is your income." },
+      "renewals": { "title": "Earn while customers stay", "description": "Orixs is a subscription, so a customer who stays can keep bringing you income, not just one sale." },
+      "services": { "title": "Earn from your services", "description": "Setup, training and support that you provide are yours to price." }
+    }
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "Four simple steps to start",
+    "items": {
+      "contact": { "title": "Tell us about you", "description": "Send the short form below with your business and how many accounts you have in mind." },
+      "agree": { "title": "Agree your terms", "description": "We talk directly about the number of accounts, your discount and how you will pay." },
+      "accounts": { "title": "Get your accounts", "description": "Our team helps you set up the accounts for your customers." },
+      "sell": { "title": "Sell and grow", "description": "Bring your customers on board, and come back to us when you need more accounts." }
+    }
+  },
+  "product": {
+    "eyebrow": "What you will sell",
+    "title": "A workspace your customers can use every day",
+    "description": "Orixs brings a company's daily work into one place. That makes it easy to explain, because most businesses already need several of these.",
+    "features": "Explore the features",
+    "pricing": "See regular prices"
+  },
+  "faq": {
+    "title": "Common questions",
+    "items": {
+      "discount": { "question": "Is the discount the same for everyone?", "answer": "No. We agree it with each reseller, mainly based on the number of accounts and the length of the commitment." },
+      "minimum": { "question": "How many accounts do I need to take?", "answer": "Tell us what you can realistically sell. We will discuss a starting number that makes sense for both sides." },
+      "technical": { "question": "Do I need a technical team?", "answer": "No. Orixs runs in the browser, so there is nothing for you to host or install. Knowing your customers' business matters more." },
+      "support": { "question": "Who helps my customers after the sale?", "answer": "We decide this together before you start, so you and your customers always know who to contact." }
+    }
+  },
+  "form": {
+    "eyebrow": "Contact us",
+    "title": "Let's talk about your reseller deal",
+    "lead": "Tell us a little about your business. Our team will contact you to discuss the number of accounts, the price and the next steps.",
+    "business": "About your business",
+    "businessType": "What do you do today?",
+    "businessTypes": {
+      "it": "IT or software company",
+      "agency": "Marketing or web agency",
+      "consultant": "Business or finance consultant",
+      "distributor": "Distributor or existing reseller",
+      "individual": "Independent seller",
+      "other": "Something else"
+    },
+    "accounts": "How many accounts are you interested in?",
+    "accountRanges": {
+      "under25": "Fewer than 25",
+      "25to49": "25 to 49",
+      "50to99": "50 to 99",
+      "100plus": "100 or more",
+      "unsure": "Not sure yet"
+    },
+    "teamSize": "Size of your team",
+    "needs": "What would your customers use?",
+    "needsHint": "Pick at least one. You can change this later.",
+    "needsError": "Please pick at least one.",
+    "messageLabel": "Anything you would like to propose?",
+    "messagePlaceholder": "For example: your region, the kind of customers you have, or the price you have in mind.",
+    "submit": "Send my request",
+    "successBody": "Your reseller request has reached our team. We will contact you to discuss the details."
+  }
+}

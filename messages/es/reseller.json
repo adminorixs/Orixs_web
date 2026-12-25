@@ -1,0 +1,103 @@
+{
+  "metaTitle": "Sé revendedor | Orixs",
+  "metaDescription": "Adquiere cuentas de Orixs por volumen con un descuento de revendedor acordado contigo, véndelas a tus clientes y quédate con la diferencia.",
+  "hero": {
+    "eyebrow": "Programa de revendedores de Orixs",
+    "title": "Vende Orixs a tus clientes y gana con cada cuenta.",
+    "lead": "Adquiere cuentas de Orixs por volumen a un precio de revendedor acordado directamente contigo. Ofrécelas a tus propios clientes y quédate con la diferencia.",
+    "apply": "Habla con nosotros",
+    "seeEarnings": "Mira cómo ganas",
+    "note": "No hay un paquete fijo. Tu precio depende del número de cuentas y de las condiciones que acordemos juntos."
+  },
+  "deal": {
+    "title": "Ejemplo de acuerdo",
+    "badge": "Solo un ejemplo",
+    "accounts": "Cuentas de clientes",
+    "listPrice": "Precio normal por cuenta",
+    "perMonth": "{amount} / mes",
+    "regularTotal": "Total a precio normal",
+    "discount": "Descuento de revendedor acordado",
+    "youPay": "Pagas a Orixs",
+    "youKeep": "Te quedas con",
+    "footnote": "Cifras redondas para mostrar la idea, suponiendo que vendes al precio normal. No son un presupuesto ni una promesa de ingresos."
+  },
+  "benefits": {
+    "eyebrow": "Tus ventajas",
+    "title": "Lo que obtienes como revendedor",
+    "items": {
+      "price": { "title": "Mejor precio que comprando una a una", "description": "Obtienes un descuento de revendedor en las cuentas que adquieres. Acordamos el porcentaje contigo según tu volumen y tus planes." },
+      "volume": { "title": "Cuentas por volumen", "description": "Adquiere un grupo de cuentas, por ejemplo 50 a la vez, en un solo acuerdo." },
+      "admin": { "title": "Un administrador propio para cada cliente", "description": "Cada cliente recibe su propia cuenta de empresa, con su administrador, su equipo y sus datos." },
+      "product": { "title": "Un producto para muchas necesidades", "description": "CRM, finanzas, personas, proyectos, soporte y un AI Copilot en un solo espacio, para atender a muchos tipos de empresa." },
+      "services": { "title": "Espacio para tus propios servicios", "description": "Añade configuración, formación o ayuda continua para tus clientes y cóbralas como un servicio tuyo." },
+      "direct": { "title": "Contacto directo con Orixs", "description": "Hablas del precio, el volumen y las condiciones con nuestro equipo, de persona a persona." }
+    }
+  },
+  "earn": {
+    "eyebrow": "Cómo ganas",
+    "title": "Compra a tu precio de revendedor. Vende a tus clientes. Quédate con la diferencia.",
+    "description": "Cuantas más cuentas puedas aportar, más podremos negociar. Así funciona el dinero.",
+    "ways": {
+      "margin": { "title": "Gana con cada cuenta", "description": "La diferencia entre tu precio de revendedor y lo que te paga tu cliente es tu ingreso." },
+      "renewals": { "title": "Gana mientras el cliente siga", "description": "Orixs es una suscripción, así que un cliente que se queda puede seguir dándote ingresos, no solo una venta." },
+      "services": { "title": "Gana con tus servicios", "description": "Tú pones el precio a la configuración, la formación y el soporte que ofrezcas." }
+    }
+  },
+  "steps": {
+    "eyebrow": "Cómo funciona",
+    "title": "Cuatro pasos sencillos para empezar",
+    "items": {
+      "contact": { "title": "Cuéntanos sobre ti", "description": "Envía el breve formulario de abajo con tu negocio y cuántas cuentas tienes en mente." },
+      "agree": { "title": "Acuerda tus condiciones", "description": "Hablamos directamente del número de cuentas, tu descuento y la forma de pago." },
+      "accounts": { "title": "Recibe tus cuentas", "description": "Nuestro equipo te ayuda a preparar las cuentas para tus clientes." },
+      "sell": { "title": "Vende y crece", "description": "Incorpora a tus clientes y vuelve a hablar con nosotros cuando necesites más cuentas." }
+    }
+  },
+  "product": {
+    "eyebrow": "Lo que venderás",
+    "title": "Un espacio que tus clientes pueden usar cada día",
+    "description": "Orixs reúne el trabajo diario de una empresa en un solo lugar. Es fácil de explicar, porque la mayoría de las empresas ya necesita varias de estas funciones.",
+    "features": "Explorar las funciones",
+    "pricing": "Ver los precios normales"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": {
+      "discount": { "question": "¿El descuento es igual para todos?", "answer": "No. Lo acordamos con cada revendedor, sobre todo según el número de cuentas y la duración del compromiso." },
+      "minimum": { "question": "¿Cuántas cuentas tengo que adquirir?", "answer": "Dinos cuántas puedes vender de forma realista. Hablaremos de una cantidad inicial que tenga sentido para ambas partes." },
+      "technical": { "question": "¿Necesito un equipo técnico?", "answer": "No. Orixs funciona en el navegador, así que no tienes que alojar ni instalar nada. Importa más conocer el negocio de tus clientes." },
+      "support": { "question": "¿Quién ayuda a mis clientes después de la venta?", "answer": "Lo decidimos juntos antes de empezar, para que tú y tus clientes sepan siempre a quién acudir." }
+    }
+  },
+  "form": {
+    "eyebrow": "Contacto",
+    "title": "Hablemos de tu acuerdo de revendedor",
+    "lead": "Cuéntanos un poco sobre tu negocio. Nuestro equipo se pondrá en contacto contigo para hablar del número de cuentas, el precio y los próximos pasos.",
+    "business": "Sobre tu negocio",
+    "businessType": "¿A qué te dedicas hoy?",
+    "businessTypes": {
+      "it": "Empresa de informática o software",
+      "agency": "Agencia de marketing o web",
+      "consultant": "Consultoría empresarial o financiera",
+      "distributor": "Distribuidor o revendedor actual",
+      "individual": "Vendedor independiente",
+      "other": "Otra actividad"
+    },
+    "accounts": "¿Cuántas cuentas te interesan?",
+    "accountRanges": {
+      "under25": "Menos de 25",
+      "25to49": "De 25 a 49",
+      "50to99": "De 50 a 99",
+      "100plus": "100 o más",
+      "unsure": "Aún no lo sé"
+    },
+    "teamSize": "Tamaño de tu equipo",
+    "needs": "¿Qué usarían tus clientes?",
+    "needsHint": "Elige al menos una opción. Podrás cambiarla más adelante.",
+    "needsError": "Elige al menos una opción.",
+    "messageLabel": "¿Quieres proponernos algo?",
+    "messagePlaceholder": "Por ejemplo: tu región, el tipo de clientes que tienes o el precio que tienes en mente.",
+    "submit": "Enviar mi solicitud",
+    "successBody": "Tu solicitud de revendedor ha llegado a nuestro equipo. Nos pondremos en contacto contigo para hablar de los detalles."
+  }
+}

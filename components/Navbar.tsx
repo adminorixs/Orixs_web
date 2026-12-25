@@ -16,6 +16,7 @@ export function Navbar() {
     { label: t('platform'), href: '/#platform' },
     { label: t('features'), href: '/#features' },
     { label: t('pricing'), href: '/pricing' },
+    { label: t('reseller'), href: '/reseller' },
     { label: t('contact'), href: '/#contact' },
   ];
 
@@ -28,7 +29,7 @@ export function Navbar() {
           <Image src="/orixs-logo.png" alt="Orixs" width={240} height={80} priority className="h-auto w-[112px]" />
         </Link>
 
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-7 xl:flex">
           {navigation.map((item) => (
             <Link key={item.href} href={item.href} className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-950">
               {item.label}
@@ -36,7 +37,7 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-4 xl:flex">
           <LanguageSwitcher />
           <a href="https://dev.orixs.io/login" className="inline-flex h-10 items-center justify-center rounded-md bg-[#017f58] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#01694a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58]">
             {t('login')}
@@ -45,7 +46,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58] lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58] xl:hidden"
           onClick={() => setMobileMenuOpen((open) => !open)}
           aria-label={mobileMenuOpen ? t('closeMenu') : t('openMenu')}
           aria-expanded={mobileMenuOpen}
@@ -55,7 +56,7 @@ export function Navbar() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="border-t border-slate-200 bg-white px-5 py-5 shadow-lg lg:hidden">
+        <div className="border-t border-slate-200 bg-white px-5 py-5 shadow-lg xl:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {navigation.map((item) => (
               <Link key={item.href} href={item.href} onClick={closeMenu} className="rounded-md px-3 py-3 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950">

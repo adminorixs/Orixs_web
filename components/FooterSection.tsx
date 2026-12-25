@@ -29,6 +29,7 @@ export function FooterSection() {
         // { label: t('requestDemo'), href: '/#contact' },
         { label: t('signUp'), href: '/sign-up' },
         { label: t('login'), href: '/get-started/business' },
+        { label: t('reseller'), href: '/reseller' },
       ],
     },
     {
