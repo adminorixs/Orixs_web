@@ -1,0 +1,21 @@
+{
+  "eyebrow": "Solicitar una demostración",
+  "title": "Vea Orixs en acción para una empresa como la suya",
+  "description": "Elija las partes que quiere ver. Se las mostraremos en directo en una reunión en línea y responderemos a sus preguntas.",
+  "steps": {
+    "pick": "Elija los módulos y el horario que le convenga.",
+    "confirm": "Le contactamos, normalmente en un día laborable, y le enviamos el enlace de la reunión por correo.",
+    "meet": "Ve la demostración en directo y pregunta lo que quiera."
+  },
+  "modules": "¿Qué módulos quiere ver?",
+  "modulesHint": "Marque todos los que le interesen.",
+  "date": "Fecha preferida",
+  "time": "Horario preferido",
+  "message": "¿Qué le gustaría resolver?",
+  "submit": "Solicitar mi demostración",
+  "success": "Su solicitud ha llegado a nuestro equipo. Le contactaremos pronto, normalmente en un día laborable, para acordar la hora y enviarle el enlace de la reunión.",
+  "errors": {
+    "modules": "Elija al menos un módulo.",
+    "date": "Elija hoy o una fecha posterior."
+  }
+}

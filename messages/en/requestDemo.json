@@ -1,0 +1,21 @@
+{
+  "eyebrow": "Request a demo",
+  "title": "See Orixs working for a company like yours",
+  "description": "Choose the parts you want to see. We will show them to you live in an online meeting and answer your questions.",
+  "steps": {
+    "pick": "Pick the modules and a time that suits you.",
+    "confirm": "We contact you, usually within one working day, and email you the meeting link.",
+    "meet": "You see the demo live and ask anything you like."
+  },
+  "modules": "Which modules do you want to see?",
+  "modulesHint": "Tick all that interest you.",
+  "date": "Preferred date",
+  "time": "Preferred time",
+  "message": "What would you like to solve?",
+  "submit": "Request my demo",
+  "success": "Your demo request has reached our team. We will contact you soon, usually within one working day, to agree the time and send the meeting link.",
+  "errors": {
+    "modules": "Please pick at least one module.",
+    "date": "Please choose today or a later date."
+  }
+}

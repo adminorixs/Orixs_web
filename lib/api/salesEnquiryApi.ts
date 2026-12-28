@@ -22,14 +22,36 @@ export type SalesEnquiryPayload = {
   company_website: string;
 };
 
+/** What the home page's "Request a demo" form sends (POST /api/demo-requests). Keys match App\Models\DemoRequest. */
+export type DemoRequestPayload = {
+  name: string;
+  email: string;
+  phone_code: string;
+  phone: string;
+  company_name: string;
+  country: string;
+  company_size: string;
+  requirements: string[];
+  preferred_date?: string;
+  contact_time: string;
+  timezone?: string;
+  message?: string;
+  locale: string;
+  consent: boolean;
+  company_website: string;
+};
+
 export type SalesEnquiryResult =
   | { ok: true; reference: string | null }
   | { ok: false; kind: 'validation'; errors: Record<string, string[]> }
   | { ok: false; kind: 'throttled' | 'failed' };
 
-export async function sendSalesEnquiry(payload: SalesEnquiryPayload): Promise<SalesEnquiryResult> {
+export const sendSalesEnquiry = (payload: SalesEnquiryPayload) => postRequest('/sales-enquiries', payload);
+export const sendDemoRequest = (payload: DemoRequestPayload) => postRequest('/demo-requests', payload);
+
+async function postRequest(path: string, payload: SalesEnquiryPayload | DemoRequestPayload): Promise<SalesEnquiryResult> {
   try {
-    const response = await axiosInstance.post('/sales-enquiries', payload, {
+    const response = await axiosInstance.post(path, payload, {
       headers: { Accept: 'application/json' },
     });
 
