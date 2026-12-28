@@ -12,6 +12,7 @@ import features from './features.json';
 import docs from './docs.json';
 import contactSales from './contactSales.json';
 import reseller from './reseller.json';
+import requestDemo from './requestDemo.json';
 
 const messages = {
   Meta: meta,
@@ -27,6 +28,7 @@ const messages = {
   Docs: docs,
   ContactSales: contactSales,
   Reseller: reseller,
+  RequestDemo: requestDemo,
 };
 
 export default messages;

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { FeaturesTour } from '@/components/features/FeaturesTour';
+import { RequestDemoForm } from '@/components/RequestDemoForm';
 
 const stepDefs = [
   { id: 'setup', icon: Building2, number: '01' },
@@ -140,6 +141,8 @@ export function OnePageProductSections() {
       </section>
 
       <FeaturesTour />
+
+      <RequestDemoForm />
 
       <section id="faq" className="scroll-mt-20 border-t border-slate-200 bg-[#f8fbfc] py-16 sm:py-20" aria-labelledby="faq-title">
         <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">

@@ -25,8 +25,7 @@ export function FooterSection() {
     {
       title: t('getStarted'),
       links: [
-        // 2026-12-13: "Request a demo" became "Sign up", straight to registration. Was:
-        // { label: t('requestDemo'), href: '/#contact' },
+        { label: t('requestDemo'), href: '/#request-demo' },
         { label: t('signUp'), href: '/sign-up' },
         { label: t('login'), href: '/get-started/business' },
         { label: t('reseller'), href: '/reseller' },

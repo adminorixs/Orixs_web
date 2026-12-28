@@ -1,0 +1,21 @@
+{
+  "eyebrow": "Demander une démo",
+  "title": "Voyez Orixs à l'œuvre pour une entreprise comme la vôtre",
+  "description": "Choisissez les parties que vous voulez voir. Nous vous les montrerons en direct lors d'une réunion en ligne et répondrons à vos questions.",
+  "steps": {
+    "pick": "Choisissez les modules et l'horaire qui vous convient.",
+    "confirm": "Nous vous contactons, en général sous un jour ouvré, et vous envoyons le lien de la réunion par e-mail.",
+    "meet": "Vous voyez la démo en direct et posez toutes vos questions."
+  },
+  "modules": "Quels modules voulez-vous voir ?",
+  "modulesHint": "Cochez tous ceux qui vous intéressent.",
+  "date": "Date souhaitée",
+  "time": "Horaire souhaité",
+  "message": "Que souhaitez-vous résoudre ?",
+  "submit": "Demander ma démo",
+  "success": "Votre demande est bien arrivée. Nous vous contacterons bientôt, en général sous un jour ouvré, pour convenir de l'heure et vous envoyer le lien de la réunion.",
+  "errors": {
+    "modules": "Veuillez choisir au moins un module.",
+    "date": "Veuillez choisir aujourd'hui ou une date ultérieure."
+  }
+}

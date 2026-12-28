@@ -8,7 +8,6 @@ import { Link } from '@/i18n/navigation';
 export default function CaseStudyDetailsClient({ caseStudy }: { caseStudy: any }) {
   const t = useTranslations('Content.caseStudyDetails');
   const [showRequestForm, setShowRequestForm] = useState(false);
-  const [showDemoForm, setShowDemoForm] = useState(false);
   
   // Form state for Request form
   const [requestFormData, setRequestFormData] = useState({
@@ -20,32 +19,10 @@ export default function CaseStudyDetailsClient({ caseStudy }: { caseStudy: any }
     designation: ''
   });
   
-  // Form state for Demo form
-  const [demoFormData, setDemoFormData] = useState({
-    fullName: '',
-    email: '',
-    countryCode: '+1',
-    contactNumber: '',
-    organisation: '',
-    designation: '',
-    preferredDate: '',
-    preferredTime: '',
-    specificTopics: ''
-  });
-  
   // Handle input change for Request form
   const handleRequestFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setRequestFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-  
-  // Handle input change for Demo form
-  const handleDemoFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setDemoFormData(prev => ({
       ...prev,
       [name]: value
     }));
@@ -72,30 +49,6 @@ Request for: ${caseStudy.title}`;
     setShowRequestForm(false);
   };
   
-  // Handle Demo form submission
-  const handleDemoFormSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    
-    // Format data for WhatsApp
-    const message = `*Schedule a Demo*
-Name: ${demoFormData.fullName}
-Email: ${demoFormData.email}
-Contact: ${demoFormData.countryCode}${demoFormData.contactNumber}
-Organisation: ${demoFormData.organisation}
-Designation: ${demoFormData.designation}
-Preferred Date: ${demoFormData.preferredDate || 'Not specified'}
-Preferred Time: ${demoFormData.preferredTime || 'Not specified'}
-Topics to Cover: ${demoFormData.specificTopics || 'N/A'}
-Interested in: ${caseStudy.title}`;
-    
-    // Open WhatsApp with the details
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/7416102647?text=${encodedMessage}`, '_blank');
-    
-    // Close the form
-    setShowDemoForm(false);
-  };
-
   // Create a style object for responsiveness
   const styles = `
     .line-clamp-2 {
@@ -325,7 +278,7 @@ Interested in: ${caseStudy.title}`;
         <div className="bg-white rounded-xl sm:rounded-2xl shadow-md border border-gray-100 px-4 sm:px-6 md:px-8 lg:px-10 py-5 sm:py-6 md:py-8 lg:py-10 max-w-2xl sm:max-w-3xl md:max-w-4xl w-full text-center">
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold mb-2 sm:mb-3 md:mb-4">{t('ctaTitle')}</h2>
           <div className="text-sm sm:text-base md:text-lg text-gray-600 mb-4 sm:mb-5 md:mb-6 lg:mb-8">{t('ctaDescription')}</div>
-          <button onClick={() => setShowDemoForm(true)} className="border-2 border-purple-500 text-purple-600 rounded-lg px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 text-sm sm:text-base md:text-lg font-semibold hover:bg-purple-50 transition">{t('scheduleDemo')}</button>
+          <Link href="/#request-demo" className="inline-block border-2 border-purple-500 text-purple-600 rounded-lg px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 text-sm sm:text-base md:text-lg font-semibold hover:bg-purple-50 transition">{t('scheduleDemo')}</Link>
         </div>
       </section>
       
@@ -401,103 +354,6 @@ Interested in: ${caseStudy.title}`;
         </div>
       )}
       
-      {/* Schedule a Demo Form Modal - improved responsiveness */}
-      {showDemoForm && (
-        <div className="fixed inset-0 bg-black/40 flex items-start sm:items-center justify-center z-50 p-3 sm:p-4 md:p-6 pt-10 sm:pt-3 overflow-y-auto">
-          <form onSubmit={handleDemoFormSubmit} className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl p-4 sm:p-5 md:p-6 w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg shadow-xl flex flex-col gap-3 sm:gap-4 my-4 sm:my-0 overflow-y-auto max-h-[90vh]">
-            <div className="text-lg sm:text-xl md:text-2xl font-semibold mb-1 sm:mb-2 text-black">{t('scheduleDemo')}</div>
-            <input 
-              type="text" 
-              name="fullName" 
-              placeholder={t('form.fullName')} 
-              className="border rounded px-3 py-2 text-sm sm:text-base" 
-              required 
-              value={demoFormData.fullName}
-              onChange={handleDemoFormChange}
-            />
-            <input 
-              type="email" 
-              name="email" 
-              placeholder={t('form.email')} 
-              className="border rounded px-3 py-2 text-sm sm:text-base" 
-              required 
-              value={demoFormData.email}
-              onChange={handleDemoFormChange}
-            />
-            <div className="flex gap-2">
-              <select 
-                name="countryCode" 
-                className="border rounded px-2 py-2 text-sm sm:text-base w-20 sm:w-24"
-                value={demoFormData.countryCode}
-                onChange={handleDemoFormChange}
-              >
-                <option value="+1">+1</option>
-                <option value="+44">+44</option>
-                <option value="+91">+91</option>
-                <option value="+61">+61</option>
-                <option value="+81">+81</option>
-              </select>
-              <input 
-                type="tel" 
-                name="contactNumber" 
-                placeholder={t('form.contactNumber')} 
-                className="border rounded px-3 py-2 flex-1 text-sm sm:text-base" 
-                required 
-                value={demoFormData.contactNumber}
-                onChange={handleDemoFormChange}
-              />
-            </div>
-            <input 
-              type="text" 
-              name="organisation" 
-              placeholder={t('form.organisation')} 
-              className="border rounded px-3 py-2 text-sm sm:text-base" 
-              required 
-              value={demoFormData.organisation}
-              onChange={handleDemoFormChange}
-            />
-            <input 
-              type="text" 
-              name="designation" 
-              placeholder={t('form.designation')} 
-              className="border rounded px-3 py-2 text-sm sm:text-base" 
-              required 
-              value={demoFormData.designation}
-              onChange={handleDemoFormChange}
-            />
-            <div className="flex flex-col gap-2">
-              <div className="text-sm font-medium text-gray-700 mb-1">{t('form.preferredDateTime')}</div>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input 
-                  type="date" 
-                  name="preferredDate" 
-                  className="border rounded px-3 py-2 flex-1 text-sm sm:text-base" 
-                  value={demoFormData.preferredDate}
-                  onChange={handleDemoFormChange}
-                />
-                <input 
-                  type="time" 
-                  name="preferredTime" 
-                  className="border rounded px-3 py-2 flex-1 text-sm sm:text-base" 
-                  value={demoFormData.preferredTime}
-                  onChange={handleDemoFormChange}
-                />
-              </div>
-            </div>
-            <textarea 
-              name="specificTopics"
-              placeholder={t('form.topics')} 
-              className="border rounded px-3 py-2 text-sm sm:text-base min-h-[80px]"
-              value={demoFormData.specificTopics}
-              onChange={handleDemoFormChange}
-            ></textarea>
-            <div className="flex gap-2 mt-2 mb-2">
-              <button type="submit" className="flex-1 bg-purple-600 text-white rounded-lg px-3 py-2 text-sm sm:text-base font-semibold hover:bg-purple-700 transition">{t('form.submit')}</button>
-              <button type="button" className="flex-1 border border-gray-400 rounded-lg px-3 py-2 text-sm sm:text-base" onClick={() => setShowDemoForm(false)}>{t('form.cancel')}</button>
-            </div>
-          </form>
-        </div>
-      )}
     </section>
   );
 } 

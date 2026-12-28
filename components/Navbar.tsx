@@ -39,6 +39,9 @@ export function Navbar() {
 
         <div className="hidden items-center gap-4 xl:flex">
           <LanguageSwitcher />
+          <Link href="/#request-demo" className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-md border border-[#017f58] px-4 text-sm font-semibold text-[#017f58] transition-colors hover:bg-[#e6f5ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58]">
+            {t('requestDemo')}
+          </Link>
           <a href="https://dev.orixs.io/login" className="inline-flex h-10 items-center justify-center rounded-md bg-[#017f58] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#01694a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58]">
             {t('login')}
           </a>
@@ -66,6 +69,9 @@ export function Navbar() {
             <div className="px-3 py-3">
               <LanguageSwitcher />
             </div>
+            <Link href="/#request-demo" onClick={closeMenu} className="mt-3 inline-flex h-11 items-center justify-center rounded-md border border-[#017f58] px-4 text-sm font-semibold text-[#017f58] transition-colors hover:bg-[#e6f5ef]">
+              {t('requestDemo')}
+            </Link>
             <a href="https://dev.orixs.io/login" onClick={closeMenu} className="mt-3 inline-flex h-11 items-center justify-center rounded-md bg-[#017f58] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#01694a]">
               {t('login')}
             </a>
