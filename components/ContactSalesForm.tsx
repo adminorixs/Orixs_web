@@ -7,6 +7,8 @@ import { ArrowRight, CheckCircle2, Clock, Loader2, Mail, MessageCircle, Phone } 
 import { Link } from '@/i18n/navigation';
 import { countryOptions, dialCodeFor, dialCodeOptions } from '@/lib/data/countries';
 import { sendSalesEnquiry } from '@/lib/api/salesEnquiryApi';
+import { usePricing } from '@/hooks/api/usePricing';
+import { PRICE_CURRENCY, type PlatformPricing } from '@/lib/interface/pricing';
 
 /*
  * "Contact sales" form (2026-12-14). The visitor picks what they need and leaves their details; master stores the
@@ -24,9 +26,8 @@ const CONTACT_METHODS = [
   { key: 'whatsapp', Icon: MessageCircle },
 ] as const;
 const CONTACT_TIMES = ['any', 'morning', 'afternoon', 'evening'] as const;
-const PLAN_KEYS = ['starter', 'growth', 'enterprise'];
-// The currencies master sells (USD and INR since 2026-12-22; was USD and ZAR).
-const CURRENCIES = ['USD', 'INR'];
+// Named in messages (ContactSales.plans). A plan created on master later is recognised from the live plan list.
+const PLAN_KEYS = ['starter', 'growth', 'business', 'enterprise'];
 const SOURCES = ['pricing', 'app', 'website'];
 
 type FieldKey =
@@ -75,9 +76,13 @@ export function ContactSalesForm() {
   const locale = useLocale();
   const params = useSearchParams();
 
-  const plan = PLAN_KEYS.includes(params.get('plan') ?? '') ? (params.get('plan') as string) : undefined;
-  const currencyParam = (params.get('currency') ?? '').toUpperCase();
-  const currency = CURRENCIES.includes(currencyParam) ? currencyParam : undefined;
+  const { data: livePlans } = usePricing();
+  const wanted = params.get('plan') ?? '';
+  const livePlan = (Array.isArray(livePlans) ? (livePlans as unknown as PlatformPricing[]) : [])
+    .flatMap((platform) => platform.plans ?? [])
+    .find((item) => wanted !== '' && item.plan_key === wanted);
+  const plan = livePlan || PLAN_KEYS.includes(wanted) ? wanted : undefined;
+  const planName = PLAN_KEYS.includes(wanted) ? t(`plans.${wanted}`) : livePlan?.name ?? '';
   const source = SOURCES.includes(params.get('source') ?? '') ? (params.get('source') as string) : 'website';
 
   // Country names come from the browser's Intl data, which differs from the server's (e.g. "Hong Kong" vs
@@ -166,7 +171,7 @@ export function ContactSalesForm() {
       contact_time: form.contact_time,
       message: form.message.trim() || undefined,
       plan_key: plan,
-      currency,
+      currency: PRICE_CURRENCY,
       locale,
       source,
       consent: form.consent,
@@ -220,8 +225,7 @@ export function ContactSalesForm() {
 
           {plan && (
             <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#e6f5ef] px-3 py-1 text-sm font-semibold text-[#017f58]">
-              {t('planChip', { plan: t(`plans.${plan}`) })}
-              {currency && <span className="font-medium text-[#01694a]">· {currency}</span>}
+              {t('planChip', { plan: planName })}
             </p>
           )}
 

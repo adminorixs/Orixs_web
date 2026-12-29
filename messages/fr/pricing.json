@@ -2,7 +2,6 @@
   "eyebrow": "Tarifs",
   "title": "Choisissez l'offre qui vous convient",
   "subtitle": "Choisissez l'offre adaptée à votre entreprise. Pas de frais cachés, pas de surprises. Changez d'offre ou résiliez à tout moment.",
-  "currency": "Devise",
   "billing": "Facturation",
   "monthly": "Mensuelle",
   "yearly": "Annuelle",
@@ -29,7 +28,7 @@
   },
   "noPlans": {
     "title": "Aucune offre disponible",
-    "description": "Nous n'avons pas encore d'offre pour cette devise. Revenez plus tard ou essayez une autre devise."
+    "description": "Nos offres ne peuvent pas être affichées pour le moment. Revenez plus tard ou contactez-nous."
   },
   "noFeatures": {
     "title": "Aucune fonctionnalité",
@@ -156,7 +155,7 @@
       "unsupportedCountry": "Pays non pris en charge.",
       "pincodeValid": "Code postal valide."
     },
-    "upToEmployees": "Jusqu'à {count} employés",
+    "upToEmployees": "Jusqu'à {count} utilisateurs (employés)",
     "companyPrice": "Un seul prix pour toute votre entreprise, sans frais par utilisateur."
   },
   "planLimits": {
@@ -167,10 +166,11 @@
       "finance": "Finance",
       "work": "Travail",
       "commerce": "Commerce",
-      "ai": "IA"
+      "ai": "IA",
+      "storage": "Stockage"
     },
     "resources": {
-      "employees": "Employés",
+      "employees": "Utilisateurs (employés)",
       "job_postings": "Offres d'emploi ouvertes",
       "leads": "Prospects",
       "clients": "Clients",
@@ -187,10 +187,15 @@
       "orders": "Commandes clients",
       "stores": "Boutiques en ligne connectées",
       "ai_credits": "Crédits IA",
-      "ai_automations": "Automatisations IA actives"
+      "ai_automations": "Automatisations IA actives",
+      "storage": "Stockage de fichiers"
     },
     "upTo": "Jusqu'à {count}",
     "perMonth": "{count} / mois",
+    "size": "{count} {unit}",
+    "above": "Plus de {count}",
+    "quoted": "Sur devis",
+    "custom": "Sur mesure",
     "unlimited": "Illimité",
     "none": "Non inclus",
     "modulesTitle": "Modules",
@@ -225,6 +230,6 @@
     "title": "Souscrire à une offre",
     "back": "Retour aux tarifs",
     "notFoundTitle": "Cette offre n'est pas disponible",
-    "notFoundBody": "L'offre a peut-être changé ou n'a pas de prix dans cette devise. Choisissez de nouveau une offre sur la page des tarifs."
+    "notFoundBody": "L'offre a peut-être changé. Choisissez de nouveau une offre sur la page des tarifs."
   }
 }

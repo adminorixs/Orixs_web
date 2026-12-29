@@ -8,6 +8,7 @@
   "plans": {
     "starter": "Starter",
     "growth": "Growth",
+    "business": "Business",
     "enterprise": "Enterprise"
   },
   "next": {

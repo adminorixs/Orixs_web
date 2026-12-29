@@ -16,21 +16,19 @@ import { PlatformPricing, PricingPlan } from '@/lib/interface/pricing';
  *
  * The plan cards on /pricing used to open this form in a popup, and a click outside the popup closed it and threw
  * away everything typed. The form now has its own page: only Cancel or Back to pricing leave it. The pricing page
- * puts the chosen plan, currency, billing period and licence count in the address; the plan itself (price, limits,
- * trial) is read again from master, so the form always shows the current price.
+ * puts the chosen plan, billing period and licence count in the address; the plan itself (price, limits, trial) is
+ * read again from master, so the form always shows the current price. Prices are in USD only since 2026-12-29: an old
+ * link that names another currency opens the same plan in USD.
  */
 
-type Currency = 'USD' | 'INR' | 'GBP' | 'ZAR';
 type Billing = 'monthly' | 'yearly';
-
-const CURRENCIES: Currency[] = ['USD', 'INR', 'GBP', 'ZAR'];
 
 /** How a plan is named in the address: its Orixs plan key (starter, growth), else its master plan id. */
 const planRef = (plan: PricingPlan) => String(plan.planKey || plan.planId || plan.title);
 
 /** Address of the sign-up page for one plan card of the pricing page. */
-export function pricingSignUpHref(plan: PricingPlan, platform: string, currency: string, billing: Billing, licenses = 1): string {
-  const query = new URLSearchParams({ plan: planRef(plan), platform, currency, billing });
+export function pricingSignUpHref(plan: PricingPlan, platform: string, billing: Billing, licenses = 1): string {
+  const query = new URLSearchParams({ plan: planRef(plan), platform, billing });
   if (!plan.planKey && licenses > 1) query.set('licenses', String(licenses));
 
   return `/pricing/sign-up?${query.toString()}`;
@@ -43,8 +41,6 @@ export default function PricingSignUp() {
 
   const wanted = params.get('plan') ?? '';
   const platform = params.get('platform') || 'RINI';
-  const currencyParam = (params.get('currency') ?? '').toUpperCase() as Currency;
-  const currency: Currency = CURRENCIES.includes(currencyParam) ? currencyParam : 'USD';
   const billing: Billing = params.get('billing') === 'yearly' ? 'yearly' : 'monthly';
   const licenses = Math.max(1, Math.min(100, parseInt(params.get('licenses') ?? '1', 10) || 1));
 
@@ -52,11 +48,11 @@ export default function PricingSignUp() {
 
   const plan = useMemo(() => {
     if (!wanted || !Array.isArray(data) || data.length === 0 || !('platform' in data[0])) return null;
-    const plans = convertApiToPricingData(data as PlatformPricing[], currency)[platform] ?? [];
+    const plans = convertApiToPricingData(data as PlatformPricing[])[platform] ?? [];
 
-    // Only a plan with a price in this currency can be signed up for here; Enterprise goes to Contact sales.
+    // Only a plan with a price can be signed up for here; Enterprise goes to Contact sales.
     return plans.find((item) => planRef(item) === wanted && Number(item.price) > 0) ?? null;
-  }, [data, wanted, platform, currency]);
+  }, [data, wanted, platform]);
 
   return (
     <section className="bg-[#f8fbfc] pt-28 pb-16 sm:pt-32 sm:pb-20" aria-label={t('title')}>
@@ -73,11 +69,10 @@ export default function PricingSignUp() {
           <PageLoader />
         ) : plan ? (
           <PricingForm
-            key={`${planRef(plan)}-${currency}-${billing}`}
+            key={`${planRef(plan)}-${billing}`}
             onClose={() => router.push('/pricing')}
             selectedPlan={plan as any}
             selectedTab={plan.title}
-            currency={currency}
             billingPeriod={billing}
             initialLicenseCount={licenses}
           />

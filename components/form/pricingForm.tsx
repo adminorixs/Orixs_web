@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { CountryCode, HandlePricingParams, PincodeValidator, Plan, PricingActionType, PricingFormValidationErrorResponse, PricingSuccessResponse, ValidationErrorResponse } from "@/lib/interface/pricing";
+import { CountryCode, HandlePricingParams, PRICE_CURRENCY, PRICE_SYMBOL, PincodeValidator, Plan, PricingActionType, PricingFormValidationErrorResponse, PricingSuccessResponse, ValidationErrorResponse } from "@/lib/interface/pricing";
 import { usePopupMessage } from "@/hooks/usePopupMessage";
 import { useMutation } from "@tanstack/react-query";
 import { handlePricing } from "@/lib/api/tanstack/pricingApi";
@@ -30,25 +30,14 @@ type PricingFormProps = {
   selectedPlan: PricingPlan;
   selectedTab: string | null;
   onClose: (state: boolean) => void;
-  currency: 'USD' | 'EUR' | 'INR' | 'GBP' | 'ZAR';
   billingPeriod: 'monthly' | 'yearly';
   initialLicenseCount?: number;
 };
 
-const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, onClose, currency: initialCurrency, billingPeriod: initialBillingPeriod, initialLicenseCount }) => {
+const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, onClose, billingPeriod: initialBillingPeriod, initialLicenseCount }) => {
     const t = useTranslations('Pricing.form');
     const tPricing = useTranslations('Pricing');
     const locale = useLocale();
-     const currencyData = {
-        USD: { symbol: '$', rate: 1 },
-        EUR: { symbol: '€', rate: 0.93 },
-        INR: { symbol: '₹', rate: 83 },
-        GBP: { symbol: '£', rate: 0.79 },
-        ZAR: { symbol: 'R', rate: 18.5 },
-    };
-
-    
-    const [currency] = useState<'USD' | 'EUR' | 'INR' | 'GBP' | 'ZAR'>(initialCurrency);
     const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'yearly'>(initialBillingPeriod);
     const [showPassword, setShowPassword] = useState(false);
     const [licenseCounts, setLicenseCounts] = useState<number>(initialLicenseCount ?? 20);
@@ -476,7 +465,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
         custom_saas_prefix: "", // optional/custom field
         self_hosting_domain: "", // optional/custom field
         cname: "", // optional/custom field
-        currency:currency,
+        currency: PRICE_CURRENCY,
         licenses_limit: isCompanyPlan ? (Number(selectedPlan?.maxUserLimit) || 1) : licenseCounts,
         start_date: pricingFormData.startDate,
         allow_free_trial: 1,
@@ -638,10 +627,10 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                         </div>
                         <div className="text-end">
                         <div className="text-xl sm:text-2xl font-bold text-purple-700">
-                            {formatPrice(selectedPlan, currencyData[currency].symbol, billingPeriod, billedUnits)}
+                            {formatPrice(selectedPlan, PRICE_SYMBOL, billingPeriod, billedUnits)}
                         </div>
                         {/* <div className="text-xs sm:text-sm text-gray-600">
-                            {formatPerLicenseText(selectedPlan, currencyData[currency].symbol, billingPeriod)}
+                            {formatPerLicenseText(selectedPlan, PRICE_SYMBOL, billingPeriod)}
                         </div> */}
                         </div>
                     </div>

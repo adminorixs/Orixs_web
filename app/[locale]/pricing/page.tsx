@@ -14,7 +14,7 @@ import { pricingSignUpHref } from '@/components/pricing/PricingSignUp';
 import PlanIncludes from '@/components/pricing/PlanIncludes';
 import PlanAddons from '@/components/pricing/PlanAddons';
 import { convertApiToPricingData } from '@/lib/utils/convertApiToPricingData';
-import { PlatformPricing } from '@/lib/interface/pricing';
+import { PRICE_CURRENCY, PRICE_SYMBOL, PlatformPricing } from '@/lib/interface/pricing';
 import { handlePartner } from '@/lib/api/tanstack/partnerApi';
 import { ArrowRight, Bot, Check, CircleOff, User } from 'lucide-react';
 import PageLoader from '@/components/loader/PageLoader';
@@ -442,15 +442,6 @@ const boxDimensions: Record<TabKey, string> = {
   'Scene One': 'min-h-[420px] w-full',
 };
 
-const currencies = [
-  { value: 'USD', label: 'USD ($)' },
-  // Orixs plans are priced in the currencies master sells (config('subscription.currencies')): USD and ZAR from
-  // 2026-12-13, USD and INR from 2026-12-22 (ZAR switched off for now).
-  { value: 'INR', label: 'INR (₹)' },
-  // { value: 'GBP', label: 'GBP (£)' },
-  // { value: 'ZAR', label: 'ZAR (R)' },
-];
-
 export default function PricingPage() {
   const t = useTranslations('Pricing');
   const router = useRouter();
@@ -465,13 +456,6 @@ export default function PricingPage() {
   const [showFormModal, setShowFormModal] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const [showPassword, setShowPassword] = useState(false);
-  const [currency, setCurrency] = useState<Record<TabKey, 'USD' |'INR' | 'GBP' | 'ZAR'>>({
-    RINI: 'USD',
-    Insurance: 'USD',
-    Construction: 'USD',
-    'Scene One': 'USD',
-    'Intern Africa': 'USD',
-  });
   const [billingPeriod, setBillingPeriod] = useState<Record<TabKey, 'monthly' | 'yearly'>>({
     RINI: 'monthly',
     Insurance: 'monthly',
@@ -539,22 +523,6 @@ export default function PricingPage() {
   const preventScroll = (e: React.WheelEvent) => {
     e.preventDefault();
   };
-
-  interface CurrencyMeta {
-  symbol: string;
-  rate: number;
-}
-
-type CurrencyCode = 'USD' | 'INR' | 'GBP' | 'ZAR';
-
-
-const currencyData: Record<CurrencyCode, CurrencyMeta> = {
-  USD: { symbol: '$', rate: 1 },
-  INR: { symbol: '₹', rate: 83 },
-  GBP: { symbol: '£', rate: 0.79 },
-  ZAR: { symbol: 'R', rate: 18.5 },
-};
-  
 
   // Helper to convert price number to display string with currency
   // Deprecated: use getDiscountedYearlyPriceV2 instead
@@ -665,11 +633,11 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
 
   useEffect(() => {
     if (isSuccess && data && Array.isArray(data) && data.length > 0 && 'platform' in data[0]) {
-      const result = convertApiToPricingData(data as PlatformPricing[],currency[activeTab]) as Record<string, PricingPlan[]>;
+      const result = convertApiToPricingData(data as PlatformPricing[]) as Record<string, PricingPlan[]>;
       setPricingData(result);
     }
 
-  }, [isSuccess, data,currency]);
+  }, [isSuccess, data]);
 
   useEffect(() => {
     return copilotEventBus.on('switchTab', ({ tabGroup, tabValue }) => {
@@ -683,10 +651,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
   }, [activeTab]);
 
   useEffect(() => {
-    return copilotEventBus.on('filterChange', ({ currency: nextCurrency, billingPeriod: nextBillingPeriod }) => {
-      if (nextCurrency && currencies.some((item) => item.value === nextCurrency)) {
-        setCurrency(prev => ({ ...prev, [activeTab]: nextCurrency as 'USD' | 'INR' | 'GBP' | 'ZAR' }));
-      }
+    return copilotEventBus.on('filterChange', ({ billingPeriod: nextBillingPeriod }) => {
       if (nextBillingPeriod === 'monthly' || nextBillingPeriod === 'yearly') {
         setBillingPeriod(prev => ({ ...prev, [activeTab]: nextBillingPeriod }));
       }
@@ -696,7 +661,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
   // 2026-12-22: a plan opens its sign-up form on its own page (/pricing/sign-up). It was a popup here, and a click
   // outside the popup closed it and lost everything typed.
   const signUpHref = (plan: PricingPlan) =>
-    pricingSignUpHref(plan, activeTab, currency[activeTab], billingPeriod[activeTab], getLicenseCount(activeTab));
+    pricingSignUpHref(plan, activeTab, billingPeriod[activeTab], getLicenseCount(activeTab));
   const handlePricingModal = (plan:PricingPlan) =>{
     router.push(signUpHref(plan));
   }
@@ -709,7 +674,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
   // The plan cards use the Orixs site palette (navy #102a3f, green #017f58, mint #e6f5ef). The recommended plan,
   // or else the middle one, is featured in navy. Plan data, the copilot hooks (data-copilot-*) and the sign-up form
   // are unchanged. The previous purple layout is in git history before this change.
-  const currencySymbol = currencyData[currency[activeTab]].symbol;
+  const currencySymbol = PRICE_SYMBOL;
   const amountText = (value: number) =>
     Number.isInteger(value)
       ? value.toLocaleString('en-US')
@@ -735,14 +700,16 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
     return null;
   };
   const limitText = (value: number | string | null | undefined) => (String(value) === 'Unlimited' ? t('unlimited') : String(value));
-  // Priced plans first. A plan with no price in this currency (Enterprise) becomes a "Contact sales" card; it used
+  // Priced plans first. A plan with no price (Enterprise) becomes a "Contact sales" card; it used
   // to be hidden. With no priced plan at all the "No plans" message shows, as before.
   const plansForTab = pricingData[activeTab] ?? [];
   const pricedPlans = plansForTab.filter((plan) => Number(plan.price) > 0);
   const contactPlans = plansForTab.filter((plan) => !(Number(plan.price) > 0));
   const visiblePlans = pricedPlans.length ? [...pricedPlans, ...contactPlans] : [];
   const featuredTitle = (visiblePlans.find((plan) => plan.recommended === 'Yes') ?? visiblePlans.find((plan) => plan.highlight))?.title;
-  const gridCols = visiblePlans.length >= 3 ? 'md:grid-cols-3 max-w-6xl' : visiblePlans.length === 2 ? 'md:grid-cols-2 max-w-4xl' : 'max-w-md';
+  // 2026-12-29: four plans beside each other on a wide screen, two by two on a laptop or tablet.
+  const manyPlans = visiblePlans.length >= 4;
+  const gridCols = manyPlans ? 'md:grid-cols-2 xl:grid-cols-4 max-w-4xl xl:max-w-none' : visiblePlans.length === 3 ? 'md:grid-cols-3 max-w-6xl' : visiblePlans.length === 2 ? 'md:grid-cols-2 max-w-4xl' : 'max-w-md';
   const segmentClass = (active: boolean) =>
     `rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#017f58] ${
       active ? 'bg-[#017f58] text-white shadow-sm' : 'text-slate-600 hover:text-[#102a3f]'
@@ -751,12 +718,12 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
   return (
     <main className="flex min-h-screen flex-col bg-[#f8fbfc] pt-20">
       <Navbar />
-      <section data-copilot-section="pricing-plans" className="mx-auto flex w-full min-w-0 max-w-7xl flex-1 flex-col items-center px-5 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <section data-copilot-section="pricing-plans" className="mx-auto flex w-full min-w-0 max-w-[90rem] flex-1 flex-col items-center px-5 py-14 sm:px-6 sm:py-20 lg:px-8">
         <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#1f567d]">{t('eyebrow')}</p>
         <h1 className="mt-4 max-w-3xl text-center text-4xl font-semibold leading-[1.1] text-[#102a3f] sm:text-5xl">{t('title')}</h1>
         <p className="mt-5 max-w-2xl text-center text-lg leading-8 text-slate-600">{t('subtitle')}</p>
 
-        {/* Billing period and currency are two-option switches (were a select and a dropdown). */}
+        {/* Billing period is a two-option switch. The currency switch beside it went when Orixs became USD only (2026-12-29). */}
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
           <div data-copilot-id="pricing-billing" role="radiogroup" aria-label={t('billing')} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm">
             {(['monthly', 'yearly'] as const).map((period) => (
@@ -767,29 +734,11 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                 aria-checked={billingPeriod[activeTab] === period}
                 onClick={() => {
                   setBillingPeriod(prev => ({ ...prev, [activeTab]: period }));
-                  copilotEventBus.emit('filterChange', { filterGroup: 'pricing', currency: currency[activeTab], billingPeriod: period });
+                  copilotEventBus.emit('filterChange', { filterGroup: 'pricing', currency: PRICE_CURRENCY, billingPeriod: period });
                 }}
                 className={segmentClass(billingPeriod[activeTab] === period)}
               >
                 {t(period)}
-              </button>
-            ))}
-          </div>
-          <div data-copilot-id="pricing-currency" role="radiogroup" aria-label={t('currency')} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm">
-            {currencies.map((c) => (
-              <button
-                key={c.value}
-                type="button"
-                role="radio"
-                aria-checked={currency[activeTab] === c.value}
-                onClick={() => {
-                  const val = c.value as 'USD' | 'INR' | 'GBP' | 'ZAR';
-                  setCurrency(prev => ({ ...prev, [activeTab]: val }));
-                  copilotEventBus.emit('filterChange', { filterGroup: 'pricing', currency: val, billingPeriod: billingPeriod[activeTab] });
-                }}
-                className={segmentClass(currency[activeTab] === c.value)}
-              >
-                <span dir="ltr">{c.label}</span>
               </button>
             ))}
           </div>
@@ -826,7 +775,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
             <p className="max-w-md text-sm text-slate-500">{t('noPlans.description')}</p>
           </div>
         ) : (
-          <div className={`mt-14 grid w-full grid-cols-1 items-stretch gap-6 lg:gap-8 ${gridCols}`}>
+          <div className={`mt-14 grid w-full grid-cols-1 items-stretch gap-6 ${manyPlans ? 'md:gap-y-10 xl:gap-5' : 'lg:gap-8'} ${gridCols}`}>
             {visiblePlans.map((plan) => {
               const featured = plan.title === featuredTitle;
               const isContact = !(Number(plan.price) > 0);
@@ -851,9 +800,9 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                   data-copilot-plan-id={String(plan.planId ?? plan.title)}
                   data-copilot-plan-name={String(plan.title).toLowerCase()}
                   onClick={isContact ? undefined : () => handlePricingModal(plan)}
-                  className={`relative flex flex-col rounded-[28px] p-7 text-start transition-all duration-200 sm:p-8 ${isContact ? '' : 'cursor-pointer'} ${
+                  className={`relative flex flex-col rounded-[28px] p-7 text-start transition-all duration-200 sm:p-8 ${manyPlans ? 'xl:p-6' : ''} ${isContact ? '' : 'cursor-pointer'} ${
                     featured
-                      ? 'bg-[#102a3f] text-white shadow-2xl shadow-[#102a3f]/20 ring-2 ring-[#017f58] md:-translate-y-3'
+                      ? 'bg-[#102a3f] text-white shadow-2xl shadow-[#102a3f]/20 ring-2 ring-[#017f58] ' + (manyPlans ? 'xl:-translate-y-3' : 'md:-translate-y-3')
                       : 'border border-slate-200 bg-white text-[#102a3f] shadow-sm hover:-translate-y-1 hover:shadow-lg'
                   }`}
                 >
@@ -866,14 +815,14 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                     )}
                   </div>
                   {plan.description && (
-                    <div className={`mt-2 text-sm leading-6 ${muted}`} dangerouslySetInnerHTML={{ __html: plan.description }} />
+                    <div className={`mt-2 text-sm leading-6 ${manyPlans ? 'xl:min-h-[3rem]' : ''} ${muted}`} dangerouslySetInnerHTML={{ __html: plan.description }} />
                   )}
 
                   <div className="mt-6 flex flex-wrap items-baseline gap-x-1.5">
                     {isContact ? (
                       <span className="text-3xl font-semibold leading-tight tracking-tight">{price.amount}</span>
                     ) : (
-                      <span dir="ltr" className="text-5xl font-semibold tracking-tight">{price.amount}</span>
+                      <span dir="ltr" className={`text-5xl font-semibold tracking-tight ${manyPlans ? 'xl:text-4xl' : ''}`}>{price.amount}</span>
                     )}
                     {price.suffix && <span className={`text-base font-medium ${muted}`}>{price.suffix}</span>}
                   </div>
@@ -890,7 +839,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
 
                   {isContact ? (
                     <Link
-                      href={`/contact-sales?plan=enterprise&currency=${currency[activeTab]}&source=pricing`}
+                      href={`/contact-sales?plan=${encodeURIComponent(plan.planKey ?? 'enterprise')}&source=pricing`}
                       className={ctaClass}
                       onClick={(e) => e.stopPropagation()}
                     >
@@ -934,7 +883,7 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
                       modules={plan.moduleRows}
                       featured={featured}
                       freeTrial={plan.freeTrial}
-                      addonTargets={(plan.addonRows ?? []).filter((a) => a.kind === 'limit' && a.prices?.[currency[activeTab]] > 0).map((a) => a.target)}
+                      addonTargets={(plan.addonRows ?? []).filter((a) => a.kind === 'limit' && a.prices?.[PRICE_CURRENCY] > 0).map((a) => a.target)}
                     />
                   ) : features.length > 0 ? (
                     <div className="flex-grow">
@@ -981,8 +930,8 @@ const currencyData: Record<CurrencyCode, CurrencyMeta> = {
             })}
           </div>
         )}
-        {/* 2026-12-18: add-ons a paid plan can buy on top, priced per month in the chosen currency. */}
-        {visiblePlans.length > 0 ? <PlanAddons plans={visiblePlans} currency={currency[activeTab]} symbol={currencySymbol} /> : null}
+        {/* 2026-12-18: add-ons a paid plan can buy on top, priced per month. */}
+        {visiblePlans.length > 0 ? <PlanAddons plans={visiblePlans} /> : null}
       </section>
       <FooterSection />
       {/* 2026-12-22: the Business Details form popup that was here is the /pricing/sign-up page now. */}

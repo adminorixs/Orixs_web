@@ -6,10 +6,11 @@ import { PlanLimitRow, PlanModuleRow } from '@/lib/interface/pricing';
 
 /**
  * 2026-12-14: "What's included" for an Orixs plan, built from master's limits and modules (Plans menu), grouped by
- * area. Each limit reads "Up to 10" (counted at any time), "500 / month" or "Unlimited". A plan with a free trial
- * has a fold-out with the trial's limits and the modules it leaves out.
+ * area. Each limit reads "Up to 10" (counted at any time), "500 / month", "25 GB" or "Unlimited"; what a Contact
+ * sales plan agrees per company reads "Above 50", "Quoted" or "Custom" (2026-12-29). A plan with a free trial has a
+ * fold-out with the trial's limits and the modules it leaves out.
  */
-const GROUP_ORDER = ['team', 'sales', 'finance', 'work', 'commerce', 'ai'];
+const GROUP_ORDER = ['team', 'sales', 'finance', 'work', 'commerce', 'ai', 'storage'];
 
 export default function PlanIncludes({
   limits,
@@ -34,8 +35,13 @@ export default function PlanIncludes({
   const groupName = (group: string) => (t.has(`groups.${group}`) ? t(`groups.${group}`) : group);
   // A trial cannot buy add-ons, so only the plan's own values offer one.
   const value = (row: PlanLimitRow, limit: number | null, trial = false) => {
+    if (!trial && row.quoted) {
+      const { kind, value: count } = row.quoted;
+      return kind === 'above' ? t('above', { count: number.format(count ?? 0) }) : t(kind === 'custom' ? 'custom' : 'quoted');
+    }
     if (limit === null || limit === undefined) return t('unlimited');
     if (limit === 0) return !trial && addonTargets.includes(row.key) ? t('addon') : t('none');
+    if (row.type === 'size') return t('size', { count: number.format(limit), unit: row.unit ?? 'GB' });
     return row.type === 'monthly' ? t('perMonth', { count: number.format(limit) }) : t('upTo', { count: number.format(limit) });
   };
 
