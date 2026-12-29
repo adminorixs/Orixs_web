@@ -36,7 +36,6 @@ export const allowedElementIds = [
   'feature-smarter-mail-with-ai',
   'feature-strategic-decisions-backed-by-data',
   'feature-seamless-migrations',
-  'pricing-currency',
   'pricing-billing',
   'pricing-platform-tabs',
   'signup-form',
@@ -48,10 +47,8 @@ export const allowedUseCaseTabs = ['overview', 'customers', 'work', 'finance', '
 // export const allowedPricingTabs = ['RINI', 'Insurance', 'Construction', 'Scene One', 'Intern Africa'] as const;
 export const allowedPricingTabs = ['RINI'] as const;
 export const allowedBillingPeriods = ['monthly', 'yearly'] as const;
-// Orixs plans are priced in USD and INR since 2026-12-22 (USD and ZAR from 2026-12-13). Was:
-// export const allowedCurrencies = ['USD', 'INR', 'GBP', 'ZAR'] as const;
-// export const allowedCurrencies = ['USD', 'ZAR'] as const;
-export const allowedCurrencies = ['USD', 'INR'] as const;
+// Orixs plans are priced in USD only since 2026-12-29.
+export const allowedCurrencies = ['USD'] as const;
 export const allowedIndustries = ['overview', 'customers', 'work', 'finance', 'marketplace', 'people', 'service', 'settings'] as const;
 export const allowedModalIds = ['demo-request', 'newsletter', 'pricing-form'] as const;
 

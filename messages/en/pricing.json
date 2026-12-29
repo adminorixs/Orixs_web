@@ -2,7 +2,6 @@
   "eyebrow": "Pricing",
   "title": "Select Your Perfect Plan",
   "subtitle": "Choose the plan that fits your business. No hidden fees, no surprises. Upgrade, downgrade, or cancel anytime.",
-  "currency": "Currency",
   "billing": "Billing",
   "monthly": "Monthly",
   "yearly": "Yearly",
@@ -29,7 +28,7 @@
   },
   "noPlans": {
     "title": "No Plans Available",
-    "description": "We don't have any plans for this currency yet. Please check back later or try another currency."
+    "description": "Our plans can't be shown right now. Please check back later or contact us."
   },
   "noFeatures": {
     "title": "No features",
@@ -156,7 +155,7 @@
       "unsupportedCountry": "Unsupported country.",
       "pincodeValid": "Valid pincode."
     },
-    "upToEmployees": "Up to {count} employees",
+    "upToEmployees": "Up to {count} users (employees)",
     "companyPrice": "One price for your whole company, no per-user fees."
   },
   "planLimits": {
@@ -167,10 +166,11 @@
       "finance": "Finance",
       "work": "Work",
       "commerce": "Commerce",
-      "ai": "AI"
+      "ai": "AI",
+      "storage": "Storage"
     },
     "resources": {
-      "employees": "Employees",
+      "employees": "Users (employees)",
       "job_postings": "Open job postings",
       "leads": "Leads",
       "clients": "Clients",
@@ -187,10 +187,15 @@
       "orders": "Sales orders",
       "stores": "Connected online stores",
       "ai_credits": "AI credits",
-      "ai_automations": "Active AI automations"
+      "ai_automations": "Active AI automations",
+      "storage": "File storage"
     },
     "upTo": "Up to {count}",
     "perMonth": "{count} / month",
+    "size": "{count} {unit}",
+    "above": "Above {count}",
+    "quoted": "Quoted",
+    "custom": "Custom",
     "unlimited": "Unlimited",
     "none": "Not included",
     "modulesTitle": "Modules",
@@ -225,6 +230,6 @@
     "title": "Sign up for a plan",
     "back": "Back to pricing",
     "notFoundTitle": "This plan is not available",
-    "notFoundBody": "The plan may have changed or has no price in this currency. Choose a plan again on the pricing page."
+    "notFoundBody": "The plan may have changed. Choose a plan again on the pricing page."
   }
 }

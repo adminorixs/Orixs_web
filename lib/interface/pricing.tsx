@@ -115,6 +115,10 @@ export interface HandlePartnerParams {
   id?: string | number | null;
 }
 
+/** Orixs sells its plans and add-ons in USD only since 2026-12-29 (master: config('subscription.currencies')). */
+export const PRICE_CURRENCY = 'USD';
+export const PRICE_SYMBOL = '$';
+
 export interface PricingPlan {
   discount: number;
   discountType: string;
@@ -127,7 +131,7 @@ export interface PricingPlan {
   description?: string;
   currency_code:string;
   maxUserLimit?:number | null;
-  /** Set for Orixs subscription plans (starter, growth, enterprise): one flat price per company, no licences. */
+  /** Set for Orixs subscription plans (starter, growth, business, enterprise...): one flat price per company, no licences. */
   planKey?: string | null;
   recommended?:string | null;
   freeTrial: boolean;
@@ -144,13 +148,18 @@ export interface PricingPlan {
   addonRows?: PlanAddonRow[] | null;
 }
 
-/** One Orixs plan limit from master: null = unlimited; trial_limit only when the plan has a free trial. */
+/**
+ * One Orixs plan limit from master: null = unlimited; trial_limit only when the plan has a free trial.
+ * quoted (2026-12-29) = agreed per company on a Contact sales plan: "Above 50", "Quoted" or "Custom", not unlimited.
+ */
 export interface PlanLimitRow {
   key: string;
   label: string;
-  group: string;                // team, sales, finance, work, commerce, ai
-  type: string;                 // seat, total (counted at any time) or monthly
+  group: string;                // team, sales, finance, work, commerce, ai, storage
+  type: string;                 // seat, total, size (counted at any time) or monthly
+  unit?: string | null;         // "GB" for a size
   limit: number | null;
+  quoted?: { kind: 'above' | 'quoted' | 'custom'; value: number | null } | null;
   trial_limit: number | null;
 }
 

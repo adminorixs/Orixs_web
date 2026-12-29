@@ -1,5 +1,5 @@
 
-import { PlatformPricing, PricingPlan, Plan } from '../interface/pricing';
+import { PRICE_CURRENCY, PlatformPricing, PricingPlan, Plan } from '../interface/pricing';
 import { formatPlatformName } from './formatPlatformName';
 
 /**
@@ -13,8 +13,7 @@ import { formatPlatformName } from './formatPlatformName';
  *  • minLicenses / maxLicenses – licence boundaries (nullable → undefined)
  */
 export function convertApiToPricingData(
-  data: PlatformPricing[],
-  currency: string = 'INR'
+  data: PlatformPricing[]
 ): Record<string, PricingPlan[]> {
   const result: Record<string, PricingPlan[]> = {};
 
@@ -22,9 +21,9 @@ export function convertApiToPricingData(
     const tabKey = formatPlatformName(platformData.platform.name);
 
     result[tabKey] = platformData.plans.map((plan: Plan, index: number) => {
-      // price block for the requested currency
+      // the USD price block; a plan without one is a Contact sales plan
       const currencyData = plan.pricing?.find(
-        (p: PricingPlan) => p.currency_code === currency
+        (p: PricingPlan) => p.currency_code === PRICE_CURRENCY
       );
 
       /* ---------- core values ---------- */
@@ -60,7 +59,7 @@ export function convertApiToPricingData(
         highlight: index === 1,
         discount,
         discountType,
-        currency_code: currencyData?.currency_code || currency, // Add currency_code
+        currency_code: PRICE_CURRENCY,
         freeTrialUserLimit,
         freeTrialAiCreditLimit,
         /* new fields surfaced to UI */

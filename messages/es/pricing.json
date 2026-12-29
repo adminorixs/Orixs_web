@@ -2,7 +2,6 @@
   "eyebrow": "Precios",
   "title": "Elige el plan perfecto para ti",
   "subtitle": "Elige el plan que se ajuste a tu negocio. Sin tarifas ocultas ni sorpresas. Mejora, reduce o cancela cuando quieras.",
-  "currency": "Moneda",
   "billing": "Facturación",
   "monthly": "Mensual",
   "yearly": "Anual",
@@ -29,7 +28,7 @@
   },
   "noPlans": {
     "title": "No hay planes disponibles",
-    "description": "Todavía no tenemos planes para esta moneda. Vuelve a consultarlo más tarde o prueba con otra moneda."
+    "description": "Ahora mismo no podemos mostrar nuestros planes. Vuelve a consultarlo más tarde o contáctanos."
   },
   "noFeatures": {
     "title": "Sin funciones",
@@ -156,7 +155,7 @@
       "unsupportedCountry": "País no compatible.",
       "pincodeValid": "Código postal válido."
     },
-    "upToEmployees": "Hasta {count} empleados",
+    "upToEmployees": "Hasta {count} usuarios (empleados)",
     "companyPrice": "Un solo precio para toda su empresa, sin cargos por usuario."
   },
   "planLimits": {
@@ -167,10 +166,11 @@
       "finance": "Finanzas",
       "work": "Trabajo",
       "commerce": "Comercio",
-      "ai": "IA"
+      "ai": "IA",
+      "storage": "Almacenamiento"
     },
     "resources": {
-      "employees": "Empleados",
+      "employees": "Usuarios (empleados)",
       "job_postings": "Ofertas de empleo abiertas",
       "leads": "Clientes potenciales",
       "clients": "Clientes",
@@ -187,10 +187,15 @@
       "orders": "Pedidos de venta",
       "stores": "Tiendas en línea conectadas",
       "ai_credits": "Créditos de IA",
-      "ai_automations": "Automatizaciones de IA activas"
+      "ai_automations": "Automatizaciones de IA activas",
+      "storage": "Almacenamiento de archivos"
     },
     "upTo": "Hasta {count}",
     "perMonth": "{count} / mes",
+    "size": "{count} {unit}",
+    "above": "Más de {count}",
+    "quoted": "A cotizar",
+    "custom": "Personalizado",
     "unlimited": "Ilimitado",
     "none": "No incluido",
     "modulesTitle": "Módulos",
@@ -225,6 +230,6 @@
     "title": "Regístrate en un plan",
     "back": "Volver a precios",
     "notFoundTitle": "Este plan no está disponible",
-    "notFoundBody": "Puede que el plan haya cambiado o que no tenga precio en esta moneda. Vuelve a elegir un plan en la página de precios."
+    "notFoundBody": "Puede que el plan haya cambiado. Vuelve a elegir un plan en la página de precios."
   }
 }
