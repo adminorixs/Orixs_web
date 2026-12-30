@@ -2,7 +2,8 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { CountryCode, HandlePricingParams, PRICE_CURRENCY, PRICE_SYMBOL, PincodeValidator, Plan, PricingActionType, PricingFormValidationErrorResponse, PricingSuccessResponse, ValidationErrorResponse } from "@/lib/interface/pricing";
+import { CountryCode, HandlePricingParams, PincodeValidator, Plan, PricingActionType, PricingFormValidationErrorResponse, PricingSuccessResponse, ValidationErrorResponse } from "@/lib/interface/pricing";
+import { PriceCurrency, amountText } from "@/lib/utils/currency";
 import { usePopupMessage } from "@/hooks/usePopupMessage";
 import { useMutation } from "@tanstack/react-query";
 import { handlePricing } from "@/lib/api/tanstack/pricingApi";
@@ -32,11 +33,12 @@ type PricingFormProps = {
   selectedPlan: PricingPlan;
   selectedTab: string | null;
   onClose: (state: boolean) => void;
+  currency: PriceCurrency;
   billingPeriod: 'monthly' | 'yearly';
   initialLicenseCount?: number;
 };
 
-const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, onClose, billingPeriod: initialBillingPeriod, initialLicenseCount }) => {
+const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, onClose, currency, billingPeriod: initialBillingPeriod, initialLicenseCount }) => {
     const t = useTranslations('Pricing.form');
     const tPricing = useTranslations('Pricing');
     const locale = useLocale();
@@ -268,7 +270,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
       discountType == 'percent'
         ? tPricing('discount.percent', { value: discount })
         : discountType === 'value'
-        ? tPricing('discount.fixed', { value: `${symbol}${discount * licenses}` })
+        ? tPricing('discount.fixed', { value: `${symbol}${amountText(discount * licenses)}` })
         : null;
 
     return (
@@ -276,17 +278,11 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
         <div className="flex items-baseline gap-2 flex-nowrap">
           <span className={`text-2xl font-bold ${primaryColor}`}>
             {symbol}
-            {discountedTotal.toLocaleString(undefined, {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2
-            })}
+            {amountText(discountedTotal)}
             {discountLabel && (
               <span className={`ms-2 text-sm ${originalPriceColor} line-through`}>
                 {symbol}
-                {originalTotal.toLocaleString(undefined, {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2
-                })}
+                {amountText(originalTotal)}
               </span>
             )}
             <span className={`ms-1 text-lg font-medium ${secondaryColor}`}>
@@ -310,10 +306,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
     <div className="flex items-baseline gap-1">
       <span className={`text-2xl font-bold ${primaryColor}`}>
         {symbol}
-        {baseTotal.toLocaleString(undefined, {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        })}
+        {amountText(baseTotal)}
       </span>
       <span className={`text-lg font-medium ${secondaryColor}`}>
         {suffix}
@@ -467,7 +460,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
         custom_saas_prefix: "", // optional/custom field
         self_hosting_domain: "", // optional/custom field
         cname: "", // optional/custom field
-        currency: PRICE_CURRENCY,
+        currency: currency.code,
         licenses_limit: isCompanyPlan ? (Number(selectedPlan?.maxUserLimit) || 1) : licenseCounts,
         start_date: pricingFormData.startDate,
         allow_free_trial: 1,
@@ -629,10 +622,10 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                         </div>
                         <div className="text-end">
                         <div className="text-xl sm:text-2xl font-bold text-purple-700">
-                            {formatPrice(selectedPlan, PRICE_SYMBOL, billingPeriod, billedUnits)}
+                            {formatPrice(selectedPlan, currency.symbol, billingPeriod, billedUnits)}
                         </div>
                         {/* <div className="text-xs sm:text-sm text-gray-600">
-                            {formatPerLicenseText(selectedPlan, PRICE_SYMBOL, billingPeriod)}
+                            {formatPerLicenseText(selectedPlan, currency.symbol, billingPeriod)}
                         </div> */}
                         </div>
                     </div>

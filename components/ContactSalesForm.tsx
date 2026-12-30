@@ -8,7 +8,8 @@ import { Link } from '@/i18n/navigation';
 import { countryOptions, dialCodeFor, dialCodeOptions } from '@/lib/data/countries';
 import { sendSalesEnquiry } from '@/lib/api/salesEnquiryApi';
 import { usePricing } from '@/hooks/api/usePricing';
-import { PRICE_CURRENCY, type PlatformPricing } from '@/lib/interface/pricing';
+import { type PlatformPricing } from '@/lib/interface/pricing';
+import { DEFAULT_CURRENCY, soldCurrencies } from '@/lib/utils/currency';
 
 /*
  * "Contact sales" form (2026-12-14). The visitor picks what they need and leaves their details; master stores the
@@ -83,6 +84,8 @@ export function ContactSalesForm() {
     .find((item) => wanted !== '' && item.plan_key === wanted);
   const plan = livePlan || PLAN_KEYS.includes(wanted) ? wanted : undefined;
   const planName = PLAN_KEYS.includes(wanted) ? t(`plans.${wanted}`) : livePlan?.name ?? '';
+  // The currency the visitor was looking at on the pricing page (?currency=), when it is sold.
+  const currency = soldCurrencies(livePlans, 'RINI').find((item) => item.code === (params.get('currency') ?? '').toUpperCase()) ?? DEFAULT_CURRENCY;
   const source = SOURCES.includes(params.get('source') ?? '') ? (params.get('source') as string) : 'website';
 
   // Country names come from the browser's Intl data, which differs from the server's (e.g. "Hong Kong" vs
@@ -171,7 +174,7 @@ export function ContactSalesForm() {
       contact_time: form.contact_time,
       message: form.message.trim() || undefined,
       plan_key: plan,
-      currency: PRICE_CURRENCY,
+      currency: currency.code,
       locale,
       source,
       consent: form.consent,
