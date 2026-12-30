@@ -115,10 +115,6 @@ export interface HandlePartnerParams {
   id?: string | number | null;
 }
 
-/** Orixs sells its plans and add-ons in USD only since 2026-12-29 (master: config('subscription.currencies')). */
-export const PRICE_CURRENCY = 'USD';
-export const PRICE_SYMBOL = '$';
-
 export interface PricingPlan {
   discount: number;
   discountType: string;

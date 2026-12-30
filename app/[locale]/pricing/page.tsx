@@ -1,7 +1,7 @@
 ﻿'use client';
 import { Navbar } from '@/components/Navbar';
 import { FooterSection } from '@/components/FooterSection';
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 // 2026-12-13: FaShieldAlt, FaHardHat, FaFilm, FaGraduationCap were the closed apps' tab icons (see navTabs).
 // import { FaBriefcase, FaShieldAlt, FaHardHat, FaFilm, FaGraduationCap, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { FaBriefcase, FaEye, FaEyeSlash } from 'react-icons/fa';
@@ -14,7 +14,8 @@ import { pricingSignUpHref } from '@/components/pricing/PricingSignUp';
 import PlanIncludes from '@/components/pricing/PlanIncludes';
 import PlanAddons from '@/components/pricing/PlanAddons';
 import { convertApiToPricingData } from '@/lib/utils/convertApiToPricingData';
-import { PRICE_CURRENCY, PRICE_SYMBOL, PlatformPricing } from '@/lib/interface/pricing';
+import { PlatformPricing } from '@/lib/interface/pricing';
+import { amountText, pickCurrency, soldCurrencies } from '@/lib/utils/currency';
 import { handlePartner } from '@/lib/api/tanstack/partnerApi';
 import { ArrowRight, Bot, Check, CircleOff, User } from 'lucide-react';
 import PageLoader from '@/components/loader/PageLoader';
@@ -484,6 +485,11 @@ export default function PricingPage() {
     password: '',
   });
   const {data,isSuccess,isLoading} = usePricing();
+  // 2026-12-30: the visitor's own choice, or ?currency= in the address; until then the currency of their country.
+  const [chosenCurrency, setChosenCurrency] = useState<string | null>(null);
+  useEffect(() => setChosenCurrency(new URLSearchParams(window.location.search).get('currency')), []);
+  const currencies = useMemo(() => soldCurrencies(data, activeTab), [data, activeTab]);
+  const currency = useMemo(() => pickCurrency(currencies, chosenCurrency), [currencies, chosenCurrency]);
 
   // Before the modal and main input fields, define selectedTab
   const selectedTab = selectedPlan ? (selectedPlan?.title as TabKey) : activeTab;
@@ -633,11 +639,11 @@ export default function PricingPage() {
 
   useEffect(() => {
     if (isSuccess && data && Array.isArray(data) && data.length > 0 && 'platform' in data[0]) {
-      const result = convertApiToPricingData(data as PlatformPricing[]) as Record<string, PricingPlan[]>;
+      const result = convertApiToPricingData(data as PlatformPricing[], currency.code) as Record<string, PricingPlan[]>;
       setPricingData(result);
     }
 
-  }, [isSuccess, data]);
+  }, [isSuccess, data, currency.code]);
 
   useEffect(() => {
     return copilotEventBus.on('switchTab', ({ tabGroup, tabValue }) => {
@@ -651,7 +657,8 @@ export default function PricingPage() {
   }, [activeTab]);
 
   useEffect(() => {
-    return copilotEventBus.on('filterChange', ({ billingPeriod: nextBillingPeriod }) => {
+    return copilotEventBus.on('filterChange', ({ currency: nextCurrency, billingPeriod: nextBillingPeriod }) => {
+      if (nextCurrency) setChosenCurrency(nextCurrency);
       if (nextBillingPeriod === 'monthly' || nextBillingPeriod === 'yearly') {
         setBillingPeriod(prev => ({ ...prev, [activeTab]: nextBillingPeriod }));
       }
@@ -661,7 +668,7 @@ export default function PricingPage() {
   // 2026-12-22: a plan opens its sign-up form on its own page (/pricing/sign-up). It was a popup here, and a click
   // outside the popup closed it and lost everything typed.
   const signUpHref = (plan: PricingPlan) =>
-    pricingSignUpHref(plan, activeTab, billingPeriod[activeTab], getLicenseCount(activeTab));
+    pricingSignUpHref(plan, activeTab, currency.code, billingPeriod[activeTab], getLicenseCount(activeTab));
   const handlePricingModal = (plan:PricingPlan) =>{
     router.push(signUpHref(plan));
   }
@@ -674,11 +681,7 @@ export default function PricingPage() {
   // The plan cards use the Orixs site palette (navy #102a3f, green #017f58, mint #e6f5ef). The recommended plan,
   // or else the middle one, is featured in navy. Plan data, the copilot hooks (data-copilot-*) and the sign-up form
   // are unchanged. The previous purple layout is in git history before this change.
-  const currencySymbol = PRICE_SYMBOL;
-  const amountText = (value: number) =>
-    Number.isInteger(value)
-      ? value.toLocaleString('en-US')
-      : value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const currencySymbol = currency.symbol;
   const priceParts = (plan: PricingPlan) => {
     const base = Number(plan.price);
     // 2026-12-13: a plan without a price reads "Request for quote" (was t('price.custom'), "Custom").
@@ -723,7 +726,7 @@ export default function PricingPage() {
         <h1 className="mt-4 max-w-3xl text-center text-4xl font-semibold leading-[1.1] text-[#102a3f] sm:text-5xl">{t('title')}</h1>
         <p className="mt-5 max-w-2xl text-center text-lg leading-8 text-slate-600">{t('subtitle')}</p>
 
-        {/* Billing period is a two-option switch. The currency switch beside it went when Orixs became USD only (2026-12-29). */}
+        {/* Billing period and currency are two-option switches. The currency one shows only while master sells more than one. */}
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
           <div data-copilot-id="pricing-billing" role="radiogroup" aria-label={t('billing')} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm">
             {(['monthly', 'yearly'] as const).map((period) => (
@@ -734,7 +737,7 @@ export default function PricingPage() {
                 aria-checked={billingPeriod[activeTab] === period}
                 onClick={() => {
                   setBillingPeriod(prev => ({ ...prev, [activeTab]: period }));
-                  copilotEventBus.emit('filterChange', { filterGroup: 'pricing', currency: PRICE_CURRENCY, billingPeriod: period });
+                  copilotEventBus.emit('filterChange', { filterGroup: 'pricing', currency: currency.code, billingPeriod: period });
                 }}
                 className={segmentClass(billingPeriod[activeTab] === period)}
               >
@@ -742,6 +745,25 @@ export default function PricingPage() {
               </button>
             ))}
           </div>
+          {currencies.length > 1 && (
+            <div data-copilot-id="pricing-currency" role="radiogroup" aria-label={t('currency')} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm">
+              {currencies.map((item) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  role="radio"
+                  aria-checked={currency.code === item.code}
+                  onClick={() => {
+                    setChosenCurrency(item.code);
+                    copilotEventBus.emit('filterChange', { filterGroup: 'pricing', currency: item.code, billingPeriod: billingPeriod[activeTab] });
+                  }}
+                  className={segmentClass(currency.code === item.code)}
+                >
+                  <span dir="ltr">{`${item.code} (${item.symbol.trim()})`}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* 2026-12-13: only the Orixs app is published, so its single "Orixs" tab box is not shown. The switcher comes
@@ -839,7 +861,7 @@ export default function PricingPage() {
 
                   {isContact ? (
                     <Link
-                      href={`/contact-sales?plan=${encodeURIComponent(plan.planKey ?? 'enterprise')}&source=pricing`}
+                      href={`/contact-sales?plan=${encodeURIComponent(plan.planKey ?? 'enterprise')}&currency=${currency.code}&source=pricing`}
                       className={ctaClass}
                       onClick={(e) => e.stopPropagation()}
                     >
@@ -887,7 +909,7 @@ export default function PricingPage() {
                       modules={plan.moduleRows}
                       featured={featured}
                       freeTrial={plan.freeTrial}
-                      addonTargets={(plan.addonRows ?? []).filter((a) => a.kind === 'limit' && a.prices?.[PRICE_CURRENCY] > 0).map((a) => a.target)}
+                      addonTargets={(plan.addonRows ?? []).filter((a) => a.kind === 'limit' && a.prices?.[currency.code] > 0).map((a) => a.target)}
                     />
                   ) : features.length > 0 ? (
                     <div className="flex-grow">
@@ -934,8 +956,8 @@ export default function PricingPage() {
             })}
           </div>
         )}
-        {/* 2026-12-18: add-ons a paid plan can buy on top, priced per month. */}
-        {visiblePlans.length > 0 ? <PlanAddons plans={visiblePlans} /> : null}
+        {/* 2026-12-18: add-ons a paid plan can buy on top, priced per month in the chosen currency. */}
+        {visiblePlans.length > 0 ? <PlanAddons plans={visiblePlans} currency={currency} /> : null}
       </section>
       <FooterSection />
       {/* 2026-12-22: the Business Details form popup that was here is the /pricing/sign-up page now. */}
