@@ -857,6 +857,10 @@ export default function PricingPage() {
                       <ArrowRight aria-hidden="true" size={17} className="rtl:rotate-180" />
                     </Link>
                   )}
+                  {/* 2026-12-30: how long the trial is (master's number_of_days). */}
+                  {!isContact && plan.freeTrial && plan.trialDays > 0 ? (
+                    <p className={`mt-3 text-center text-sm font-medium ${featured ? 'text-[#b9ebd5]' : 'text-[#017f58]'}`}>{t('trial.note', { days: plan.trialDays })}</p>
+                  ) : null}
 
                   {!limitRows && (plan.maxUserLimit || plan.aiCreditsLimit) ? (
                     <div className="mt-5 flex flex-wrap gap-2">

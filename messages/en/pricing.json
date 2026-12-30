@@ -40,6 +40,7 @@
     "credits": "{count} credits",
     "tryFree": "Try {days} Days Free",
     "tryForFree": "Try for free",
+    "note": "{days, plural, one {# day free} other {# days free}}. No payment needed.",
     "ctaNow": "Get Started Now"
   },
   "errors": {
@@ -88,6 +89,8 @@
   "form": {
     "title": "Pricing Plan",
     "trialStarted": "Your free trial has started. Sign in with the admin email and password you just chose.",
+    "trialTitle": "{days, plural, one {Free for # day} other {Free for # days}}. You pay nothing now.",
+    "trialText": "To keep using Orixs after that, choose a plan on the Billing page. If this email already had a free trial, you go to payment instead.",
     "licenseOne": "license",
     "licenseMany": "licenses",
     "maxLicense": "Max License:",

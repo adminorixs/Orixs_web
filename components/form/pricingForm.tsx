@@ -24,6 +24,8 @@ type PricingPlan = {
   planKey?: string | null;
   discount?: number;
   discountType?: 'percentage' | 'fixed' | 'none';
+  freeTrial?: boolean;
+  trialDays?: number;
 };
 
 type PricingFormProps = {
@@ -634,6 +636,13 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                         </div> */}
                         </div>
                     </div>
+                    {/* 2026-12-30: the price above is what the plan costs after the free trial. */}
+                    {selectedPlan?.freeTrial && Number(selectedPlan?.trialDays) > 0 ? (
+                        <div className="mt-3 rounded-md bg-[#e6f5ef] px-3 py-2 text-sm text-[#17405f]">
+                            <p className="font-semibold text-[#017f58]">{t('trialTitle', { days: Number(selectedPlan.trialDays) })}</p>
+                            <p className="mt-0.5">{t('trialText')}</p>
+                        </div>
+                    ) : null}
                     </div>
                     <div className="flex justify-between items-center">
 
@@ -649,6 +658,9 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                                 <option value="yearly">{t('yearly')}</option>
                             </select>
                             </div>
+                            {/* 2026-12-30: a free trial starts at sign-up and a paid Orixs plan when it is paid, so a chosen date
+                                would do nothing. Only older per-licence plans use it. */}
+                            {!isCompanyPlan && (
                             <div>
                                 <label className="block font-medium mb-1">{t('startDate')}</label>
                                 <div className="flex">
@@ -664,6 +676,7 @@ const PricingForm: React.FC<PricingFormProps> = ({ selectedPlan, selectedTab, on
                                 />
                                 </div>
                             </div>
+                            )}
                             {/* <div>
                                 <label className="block font-medium mb-1">Amount</label>
                                 <div className="flex">

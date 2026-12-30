@@ -40,6 +40,7 @@
     "credits": "{count} crédits",
     "tryFree": "Essayer gratuitement {days} jours",
     "tryForFree": "Essai gratuit",
+    "note": "{days, plural, one {# jour gratuit} other {# jours gratuits}}. Aucun paiement requis.",
     "ctaNow": "Commencer maintenant"
   },
   "errors": {
@@ -88,6 +89,8 @@
   "form": {
     "title": "Offre tarifaire",
     "trialStarted": "Votre essai gratuit a commencé. Connectez-vous avec l'e-mail et le mot de passe administrateur que vous venez de choisir.",
+    "trialTitle": "{days, plural, one {Gratuit pendant # jour} other {Gratuit pendant # jours}}. Vous ne payez rien maintenant.",
+    "trialText": "Pour continuer à utiliser Orixs ensuite, choisissez un forfait sur la page de facturation. Si cette adresse a déjà eu un essai gratuit, vous passerez au paiement.",
     "licenseOne": "licence",
     "licenseMany": "licences",
     "maxLicense": "Licences max. :",

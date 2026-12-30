@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'Is there a free trial?',
-    a: 'We offer a guided demo and a personalized pilot program so you can see Orixs working with your real data before committing. No credit card required.',
+    a: 'Yes. The Starter plan is free for 3 days, with no payment needed to start. You can also ask us for a guided demo.',
   },
 ];
 
